@@ -1,3 +1,4 @@
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
 import { useState } from 'react';
 import { Link } from '@/lib/router-compat';
@@ -17,7 +18,7 @@ const ContactSection = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.name === 'phone' ? formatUSPhoneInput(e.target.value) : e.target.value }));
     if (errors[e.target.name]) setErrors(prev => ({ ...prev, [e.target.name]: '' }));
   };
 
@@ -26,7 +27,7 @@ const ContactSection = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.name.trim()) newErrors['name'] = 'Name is required';
     if (!formData.email.trim()) newErrors['email'] = 'Email is required';
-    if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 10) newErrors['phone'] = 'Valid phone required';
+    if (!normalizeUSPhone(formData.phone)) newErrors['phone'] = US_PHONE_ERROR;
     if (Object.keys(newErrors).length > 0) { setErrors(newErrors); return; }
 
     setIsSubmitting(true);
@@ -39,7 +40,7 @@ const ContactSection = () => {
           first_name: firstName,
           last_name: lastName,
           email: formData.email,
-          phone: formData.phone,
+          phone: normalizeUSPhone(formData.phone) ?? formData.phone,
           source: 'contact_section_form',
           campaign_type: 'contact_page',
           event_name: 'Contact Form Submission',
@@ -113,7 +114,10 @@ const ContactSection = () => {
                     <input
                       name="phone"
                       type="tel"
-                      placeholder="Phone*"
+                      placeholder="US Phone*"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      maxLength={20}
                       value={formData.phone}
                       onChange={handleChange}
                       required

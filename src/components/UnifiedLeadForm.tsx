@@ -1,3 +1,4 @@
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
@@ -14,7 +15,7 @@ const leadSchema = z.object({
   first_name: z.string().trim().min(1, "First name is required").max(50, "First name too long"),
   last_name: z.string().trim().min(1, "Last name is required").max(50, "Last name too long"),
   email: z.string().trim().email("Invalid email address").max(100, "Email too long"),
-  phone: z.string().trim().min(10, "Phone number is required").max(20, "Phone number too long"),
+  phone: z.string().trim().refine((v) => normalizeUSPhone(v) !== null, US_PHONE_ERROR),
   address: z.string().trim().max(200, "Address too long").optional(),
 });
 
@@ -82,7 +83,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData(prev => ({ ...prev, [name]: name === 'phone' ? formatUSPhoneInput(value) : value }));
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
     // Reset phone verification if phone changes
     if (name === 'phone') setPhoneVerified(false);
@@ -122,7 +123,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
         first_name: validatedData.first_name,
         last_name: validatedData.last_name,
         email: validatedData.email,
-        phone: validatedData.phone,
+        phone: normalizeUSPhone(validatedData.phone) ?? validatedData.phone,
         address: validatedData.address || null,
         campaign_type: campaignType,
         event_name: eventName || null,
@@ -248,7 +249,10 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
             type="tel"
             value={formData.phone}
             onChange={handleChange}
-            placeholder="(555) 123-4567"
+            placeholder="(717) 555-0123"
+            inputMode="tel"
+            autoComplete="tel-national"
+            maxLength={20}
             className={`bg-background/50 border-border ${errors['phone'] ? 'border-destructive' : ''} ${phoneVerified ? 'border-green-500 pr-8' : ''}`}
           />
           {phoneVerified && (

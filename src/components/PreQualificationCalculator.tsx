@@ -1,3 +1,4 @@
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import { useState } from 'react';
 import { Link } from '@/lib/router-compat';
 import { Card } from '@/components/ui/card';
@@ -45,7 +46,7 @@ const PreQualificationCalculator = () => {
   const progress = (step / totalSteps) * 100;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.name === 'phone' ? formatUSPhoneInput(e.target.value) : e.target.value }));
     if (contactErrors[e.target.name]) setContactErrors(prev => ({ ...prev, [e.target.name]: '' }));
   };
 
@@ -79,7 +80,7 @@ const PreQualificationCalculator = () => {
     if (!formData.firstName.trim()) newErrors['firstName'] = 'Required';
     if (!formData.lastName.trim()) newErrors['lastName'] = 'Required';
     if (!formData.email.trim()) newErrors['email'] = 'Required';
-    if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 10) newErrors['phone'] = 'Valid phone required';
+    if (!normalizeUSPhone(formData.phone)) newErrors['phone'] = US_PHONE_ERROR;
     if (!formData.consent) newErrors['consent'] = 'Please agree to continue';
     if (Object.keys(newErrors).length > 0) { setContactErrors(newErrors); return; }
     void handlePhoneVerified();
@@ -93,7 +94,7 @@ const PreQualificationCalculator = () => {
           first_name: formData.firstName,
           last_name: formData.lastName,
           email: formData.email,
-          phone: formData.phone,
+          phone: normalizeUSPhone(formData.phone) ?? formData.phone,
           source: 'prequalification_calculator_tool',
           campaign_type: 'mortgage_calculator',
           event_name: `PreQual Calculator: Income $${formData.annualIncome}, Credit ${formData.creditScore}, Down $${formData.downPayment}`,
@@ -209,7 +210,7 @@ const PreQualificationCalculator = () => {
             </div>
             <div>
               <Label htmlFor="phone">Phone Number *</Label>
-              <Input id="phone" name="phone" type="tel" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} className={contactErrors['phone'] ? 'border-destructive' : ''} />
+              <Input id="phone" name="phone" type="tel" placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} value={formData.phone} onChange={handleChange} className={contactErrors['phone'] ? 'border-destructive' : ''} />
               {contactErrors['phone'] && <p className="text-xs text-destructive mt-1">{contactErrors['phone']}</p>}
             </div>
             <div className="flex items-start gap-2 pt-2">

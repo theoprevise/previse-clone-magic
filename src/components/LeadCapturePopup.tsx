@@ -1,3 +1,4 @@
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
 import { useState, useEffect } from "react";
 import { Link } from "@/lib/router-compat";
@@ -42,7 +43,7 @@ const LeadCapturePopup = () => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData(prev => ({ ...prev, [e.target.name]: e.target.name === 'phone' ? formatUSPhoneInput(e.target.value) : e.target.value }));
   };
 
   const handleFormNext = (e: React.FormEvent) => {
@@ -55,8 +56,8 @@ const LeadCapturePopup = () => {
       });
       return;
     }
-    if (formData.phone.replace(/\D/g, '').length < 10) {
-      toast({ title: "Invalid Phone", description: "Please enter a valid phone number.", variant: "destructive" });
+    if (!normalizeUSPhone(formData.phone)) {
+      toast({ title: "Invalid Phone", description: US_PHONE_ERROR, variant: "destructive" });
       return;
     }
     void handlePhoneVerified();
@@ -69,7 +70,7 @@ const LeadCapturePopup = () => {
         first_name: formData.first_name.trim(),
         last_name: formData.last_name.trim(),
         email: formData.email.trim(),
-        phone: formData.phone.trim(),
+        phone: normalizeUSPhone(formData.phone) ?? formData.phone.trim(),
         source: "timed_lead_capture_popup",
         campaign_type: "website_popup_offer",
         event_name: "Timed popup displayed after page load",
@@ -163,7 +164,7 @@ const LeadCapturePopup = () => {
             </div>
             <div className="space-y-1">
               <Label htmlFor="phone" className="text-sm">Phone Number *</Label>
-              <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="(555) 123-4567" required className="h-9" />
+              <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} required className="h-9" />
             </div>
             <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
             <p className="text-xs text-muted-foreground leading-relaxed">

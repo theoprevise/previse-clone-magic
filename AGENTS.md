@@ -9,3 +9,4 @@
 - Blog routes share public server-function queries and a DOM-independent HTML sanitizer; never use a browser DOM sanitizer during SSR because published article bodies must render before JavaScript.
 - The root head owns the single FinancialService business identity; page schemas reference its stable ID rather than appending competing business entities after hydration.
 - The rates page uses a dated, source-linked PMMS snapshot module rather than fabricated product quotes/APRs; explicit attribution keeps market averages separate from lender offers.
+- Lead phone numbers are validated as US-only by `src/lib/us-phone.ts` in every form, and `send-to-zapier` repeats the same check inline — foreign numbers must be refused even if a form is bypassed; keep both lists in sync.

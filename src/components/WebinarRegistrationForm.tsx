@@ -1,3 +1,4 @@
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
 import { useState } from "react";
 import { useNavigate, Link } from "@/lib/router-compat";
@@ -13,7 +14,7 @@ const registrationSchema = z.object({
   firstName: z.string().trim().min(1, "First name is required").max(50),
   lastName: z.string().trim().min(1, "Last name is required").max(50),
   email: z.string().trim().email("Please enter a valid email").max(255),
-  phone: z.string().trim().min(10, "Phone number is required").max(20, "Phone number too long"),
+  phone: z.string().trim().refine((v) => normalizeUSPhone(v) !== null, US_PHONE_ERROR),
 });
 
 interface WebinarRegistrationFormProps {
@@ -56,7 +57,7 @@ const WebinarRegistrationForm = ({ webinarDate }: WebinarRegistrationFormProps) 
           first_name: firstName,
           last_name: lastName,
           email,
-          phone: phone || null,
+          phone: normalizeUSPhone(phone) ?? (phone || null),
           webinar_date: webinarDate.toISOString()
         });
       if (dbError) throw dbError;
@@ -66,7 +67,7 @@ const WebinarRegistrationForm = ({ webinarDate }: WebinarRegistrationFormProps) 
           first_name: firstName,
           last_name: lastName,
           email,
-          phone,
+          phone: normalizeUSPhone(phone) ?? phone,
           campaign_type: 'webinar_registration',
           source: 'webinar_registration_form',
           event_name: `Webinar Registration: First-Time Homebuyer - ${new Date(webinarDate).toLocaleDateString()}`,
@@ -121,7 +122,7 @@ const WebinarRegistrationForm = ({ webinarDate }: WebinarRegistrationFormProps) 
 
       <div className="space-y-2">
         <Label htmlFor="phone" className="text-white">Phone Number *</Label>
-        <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(555) 123-4567" className="bg-white/10 border-white/20 text-white placeholder:text-white/50" />
+        <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(formatUSPhoneInput(e.target.value))} placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} className="bg-white/10 border-white/20 text-white placeholder:text-white/50" />
         {errors['phone'] && <p className="text-red-400 text-sm">{errors['phone']}</p>}
       </div>
 

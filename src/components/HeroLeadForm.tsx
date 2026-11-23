@@ -1,3 +1,4 @@
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
 import { useState } from 'react';
 import { useNavigate, Link } from '@/lib/router-compat';
@@ -26,7 +27,7 @@ const HeroLeadForm = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    setFormData(prev => ({ ...prev, [name]: name === 'phone' ? formatUSPhoneInput(value) : value }));
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
   };
 
@@ -35,8 +36,8 @@ const HeroLeadForm = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.firstName.trim()) newErrors['firstName'] = 'First name is required';
     if (!formData.email.trim()) newErrors['email'] = 'Email is required';
-    if (!formData.phone.trim() || formData.phone.replace(/\D/g, '').length < 10) {
-      newErrors['phone'] = 'A valid phone number is required';
+    if (!normalizeUSPhone(formData.phone)) {
+      newErrors['phone'] = US_PHONE_ERROR;
     }
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -53,7 +54,7 @@ const HeroLeadForm = () => {
         first_name: formData.firstName,
         last_name: formData.lastName,
         email: formData.email,
-        phone: formData.phone,
+        phone: normalizeUSPhone(formData.phone) ?? formData.phone,
         campaign_type: 'homepage_hero_form',
         event_name: `Interest: ${formData.helpType || 'General Inquiry'}`,
         source: 'homepage_hero_contact_form',
@@ -113,7 +114,10 @@ const HeroLeadForm = () => {
             <Input
               name="phone"
               type="tel"
-              placeholder="Phone*"
+              placeholder="US Phone*"
+              inputMode="tel"
+              autoComplete="tel-national"
+              maxLength={20}
               value={formData.phone}
               onChange={handleChange}
               className={`bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 ${errors['phone'] ? 'border-red-400' : ''}`}

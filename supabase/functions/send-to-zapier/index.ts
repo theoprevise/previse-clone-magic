@@ -6,6 +6,34 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+
+// US-only phone check (mirrors src/lib/us-phone.ts). Leads with foreign or
+// invalid numbers are refused so only dialable US contacts reach the CRM.
+const NON_US_AREA_CODES = new Set([
+  "204","226","236","249","250","257","263","289","306","343","354","365","367","368","382","387",
+  "403","416","418","428","431","437","438","450","460","468","474","506","514","519","548","579",
+  "581","584","587","600","604","613","622","639","647","672","683","705","709","742","753","778",
+  "780","782","807","819","825","867","873","879","902","905","942",
+  "242","246","264","268","284","345","441","473","649","658","664","721","758","767","784",
+  "809","829","849","868","869","876",
+]);
+function normalizeUSPhone(input: string): string | null {
+  const raw = (input ?? "").trim();
+  if (/^\+(?!1)/.test(raw) || /^00(?!1)/.test(raw)) return null;
+  let digits = raw.replace(/\D/g, "");
+  if (digits.length === 13 && digits.startsWith("001")) digits = digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("1")) digits = digits.slice(1);
+  if (digits.length !== 10) return null;
+  const area = digits.slice(0, 3);
+  const exchange = digits.slice(3, 6);
+  if (!/^[2-9]/.test(area) || !/^[2-9]/.test(exchange)) return null;
+  if (area[1] === "1" && area[2] === "1") return null;
+  if (exchange[1] === "1" && exchange[2] === "1") return null;
+  if (NON_US_AREA_CODES.has(area)) return null;
+  if (/^(\d)\1{9}$/.test(digits)) return null;
+  return `+1${digits}`;
+}
+
 interface LeadData {
   id?: string;
   first_name: string;
@@ -53,12 +81,19 @@ serve(async (req) => {
     const first_name = (incoming.first_name ?? "").toString().trim();
     const last_name = (incoming.last_name ?? "").toString().trim();
     const email = (incoming.email ?? "").toString().trim();
-    const phone = (incoming.phone ?? "").toString().trim();
+    const phone = normalizeUSPhone((incoming.phone ?? "").toString()) ?? "";
     const campaign_type = (incoming.campaign_type ?? "").toString().trim();
 
     if (!first_name || !last_name || !email || !phone || !campaign_type) {
       return new Response(
         JSON.stringify({ success: false, error: "Missing required fields" }),
+        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    if (!phone) {
+      return new Response(
+        JSON.stringify({ success: false, error: "A valid US phone number is required" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }

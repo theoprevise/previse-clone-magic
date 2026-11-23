@@ -8,6 +8,7 @@ import { useNavigate, useParams } from "@/lib/router-compat";
 import SEOHead from "@/components/SEOHead";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from "@/lib/us-phone";
 
 const Application = () => {
   const navigate = useNavigate();
@@ -251,7 +252,7 @@ const Application = () => {
           email: formData.email,
           first_name: formData.firstName,
           last_name: formData.lastName,
-          phone: formData.phone
+          phone: normalizeUSPhone(formData.phone) ?? formData.phone
         };
         
         console.log('About to insert application data:', JSON.stringify(applicationData, null, 2));
@@ -318,7 +319,7 @@ const Application = () => {
     } else if (question.type === "name-input") {
       return formData.firstName && formData.lastName;
     } else if (question.type === "phone-input") {
-      return !!formData.phone;
+      return normalizeUSPhone(formData.phone) !== null;
     }
     
     return false;
@@ -507,9 +508,12 @@ const Application = () => {
                   <div className="relative animate-slide-up" style={{animationDelay: '0.8s'}}>
                     <Input
                       type="tel"
-                      placeholder="(555) 123-4567"
+                      placeholder="(717) 555-0123"
                       value={formData.phone}
-                      onChange={(e) => handleInputChange("phone", e.target.value)}
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      maxLength={20}
+                      onChange={(e) => handleInputChange("phone", formatUSPhoneInput(e.target.value))}
                       className="w-full bg-white/10 border-white/20 text-white placeholder:text-white/50 text-lg py-6 px-4 rounded-xl focus:bg-white/15 focus:border-accent transition-all duration-300 shadow-medium backdrop-blur-sm hover:shadow-glow focus:shadow-accent"
                       autoFocus
                     />
@@ -518,6 +522,9 @@ const Application = () => {
                       SECURE
                     </div>
                   </div>
+                  {formData.phone.replace(/\D/g, "").length >= 10 && normalizeUSPhone(formData.phone) === null && (
+                    <p className="text-sm text-destructive">{US_PHONE_ERROR}</p>
+                  )}
 
                   <Button
                     onClick={handleNext}

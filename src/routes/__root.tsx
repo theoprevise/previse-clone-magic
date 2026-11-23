@@ -104,7 +104,7 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 const PAGES_WITH_FORMS = [
-  "/", "/webinar", "/webinar-replay", "/open-house", "/events", "/youtube", "/social",
+  "/", "/open-house", "/events", "/youtube", "/social",
   "/homebuyer-guide", "/offer", "/lp", "/pre-qualify", "/first-time-homebuyer", "/schedule",
   "/refinance", "/va-loans", "/fha-loans", "/conventional-loans", "/usda-loans", "/dscr-loans",
   "/colorado-dscr-loans", "/dscr-loan-guide", "/investors", "/mortgage-calculator", "/ai-readiness",

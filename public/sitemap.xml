@@ -178,16 +178,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://previsemortgage.com/webinar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://previsemortgage.com/webinar-replay</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://previsemortgage.com/learn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

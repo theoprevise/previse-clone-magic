@@ -54,9 +54,6 @@ import { Route as TermsOfServiceRouteImport } from './routes/terms-of-service'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as UsdaLoansRouteImport } from './routes/usda-loans'
 import { Route as VaLoansRouteImport } from './routes/va-loans'
-import { Route as WebinarRouteImport } from './routes/webinar'
-import { Route as WebinarReplayRouteImport } from './routes/webinar-replay'
-import { Route as WebinarThankYouRouteImport } from './routes/webinar-thank-you'
 import { Route as YoutubeRouteImport } from './routes/youtube'
 import { Route as YoutubeThankYouRouteImport } from './routes/youtube-thank-you'
 import { Route as ApplicationLoanTypeRouteImport } from './routes/application/$loanType'
@@ -293,21 +290,6 @@ const VaLoansRoute = VaLoansRouteImport.update({
   path: '/va-loans',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WebinarRoute = WebinarRouteImport.update({
-  id: '/webinar',
-  path: '/webinar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebinarReplayRoute = WebinarReplayRouteImport.update({
-  id: '/webinar-replay',
-  path: '/webinar-replay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const WebinarThankYouRoute = WebinarThankYouRouteImport.update({
-  id: '/webinar-thank-you',
-  path: '/webinar-thank-you',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const YoutubeRoute = YoutubeRouteImport.update({
   id: '/youtube',
   path: '/youtube',
@@ -390,9 +372,6 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/usda-loans': typeof UsdaLoansRoute
   '/va-loans': typeof VaLoansRoute
-  '/webinar': typeof WebinarRoute
-  '/webinar-replay': typeof WebinarReplayRoute
-  '/webinar-thank-you': typeof WebinarThankYouRoute
   '/youtube': typeof YoutubeRoute
   '/youtube-thank-you': typeof YoutubeThankYouRoute
   '/application/$loanType': typeof ApplicationLoanTypeRoute
@@ -447,9 +426,6 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/usda-loans': typeof UsdaLoansRoute
   '/va-loans': typeof VaLoansRoute
-  '/webinar': typeof WebinarRoute
-  '/webinar-replay': typeof WebinarReplayRoute
-  '/webinar-thank-you': typeof WebinarThankYouRoute
   '/youtube': typeof YoutubeRoute
   '/youtube-thank-you': typeof YoutubeThankYouRoute
   '/application/$loanType': typeof ApplicationLoanTypeRoute
@@ -505,9 +481,6 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/usda-loans': typeof UsdaLoansRoute
   '/va-loans': typeof VaLoansRoute
-  '/webinar': typeof WebinarRoute
-  '/webinar-replay': typeof WebinarReplayRoute
-  '/webinar-thank-you': typeof WebinarThankYouRoute
   '/youtube': typeof YoutubeRoute
   '/youtube-thank-you': typeof YoutubeThankYouRoute
   '/application/$loanType': typeof ApplicationLoanTypeRoute
@@ -564,9 +537,6 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/usda-loans'
     | '/va-loans'
-    | '/webinar'
-    | '/webinar-replay'
-    | '/webinar-thank-you'
     | '/youtube'
     | '/youtube-thank-you'
     | '/application/$loanType'
@@ -621,9 +591,6 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/usda-loans'
     | '/va-loans'
-    | '/webinar'
-    | '/webinar-replay'
-    | '/webinar-thank-you'
     | '/youtube'
     | '/youtube-thank-you'
     | '/application/$loanType'
@@ -678,9 +645,6 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/usda-loans'
     | '/va-loans'
-    | '/webinar'
-    | '/webinar-replay'
-    | '/webinar-thank-you'
     | '/youtube'
     | '/youtube-thank-you'
     | '/application/$loanType'
@@ -736,9 +700,6 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   UsdaLoansRoute: typeof UsdaLoansRoute
   VaLoansRoute: typeof VaLoansRoute
-  WebinarRoute: typeof WebinarRoute
-  WebinarReplayRoute: typeof WebinarReplayRoute
-  WebinarThankYouRoute: typeof WebinarThankYouRoute
   YoutubeRoute: typeof YoutubeRoute
   YoutubeThankYouRoute: typeof YoutubeThankYouRoute
   ApplicationLoanTypeRoute: typeof ApplicationLoanTypeRoute
@@ -1065,27 +1026,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VaLoansRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/webinar': {
-      id: '/webinar'
-      path: '/webinar'
-      fullPath: '/webinar'
-      preLoaderRoute: typeof WebinarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/webinar-replay': {
-      id: '/webinar-replay'
-      path: '/webinar-replay'
-      fullPath: '/webinar-replay'
-      preLoaderRoute: typeof WebinarReplayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/webinar-thank-you': {
-      id: '/webinar-thank-you'
-      path: '/webinar-thank-you'
-      fullPath: '/webinar-thank-you'
-      preLoaderRoute: typeof WebinarThankYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/youtube': {
       id: '/youtube'
       path: '/youtube'
@@ -1184,9 +1124,6 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   UsdaLoansRoute: UsdaLoansRoute,
   VaLoansRoute: VaLoansRoute,
-  WebinarRoute: WebinarRoute,
-  WebinarReplayRoute: WebinarReplayRoute,
-  WebinarThankYouRoute: WebinarThankYouRoute,
   YoutubeRoute: YoutubeRoute,
   YoutubeThankYouRoute: YoutubeThankYouRoute,
   ApplicationLoanTypeRoute: ApplicationLoanTypeRoute,

@@ -52,7 +52,7 @@ const PreQualify = () => {
               </div>
 
               <Card className="bg-white/5 border-white/10 p-6 mt-8">
-                <h3 className="text-lg font-semibold text-white mb-3">Why Pre-Qualify First?</h3>
+                <h2 className="text-lg font-semibold text-white mb-3">Why Pre-Qualify First?</h2>
                 <ul className="space-y-2 text-white/70 text-sm">
                   <li>• Know your budget before house hunting</li>
                   <li>• Strengthen your offer when you find the right home</li>

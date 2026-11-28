@@ -72,7 +72,7 @@ const CalendlySection = () => {
                       <item.icon className="text-accent" size={16} />
                     </div>
                     <div>
-                      <h4 className="text-primary-foreground font-semibold text-sm">{item.title}</h4>
+                      <h3 className="text-primary-foreground font-semibold text-sm">{item.title}</h3>
                       <p className="text-primary-foreground/55 text-xs leading-relaxed mt-0.5">{item.desc}</p>
                     </div>
                   </div>

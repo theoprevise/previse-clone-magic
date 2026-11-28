@@ -137,9 +137,9 @@ const MortgageSolutions = () => {
                     <div className="absolute inset-0 bg-accent/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-accent transition-colors duration-300">
+                  <h2 className="text-2xl font-bold text-white mb-4 group-hover:text-accent transition-colors duration-300">
                     {mortgage.title}
-                  </h3>
+                  </h2>
                   <p className="text-white/70 mb-6 leading-relaxed">
                     {mortgage.description}
                   </p>

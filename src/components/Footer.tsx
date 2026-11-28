@@ -57,7 +57,7 @@ const Footer = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">{category}</h4>
+              <h2 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">{category}</h2>
               <ul className="space-y-2">
                 {links.map((link) => (
                   <li key={link.path}>

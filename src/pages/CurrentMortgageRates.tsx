@@ -112,7 +112,7 @@ const CurrentMortgageRates = () => {
                   <div className="grid md:grid-cols-12 gap-4 items-center">
                     {/* Loan Type */}
                     <div className="md:col-span-3">
-                      <h3 className="text-xl font-bold text-white">{rate.type}</h3>
+                      <h2 className="text-xl font-bold text-white">{rate.type}</h2>
                       <p className="text-white/60 text-sm">{rate.description}</p>
                     </div>
                     

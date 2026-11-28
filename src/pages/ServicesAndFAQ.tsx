@@ -1,16 +1,16 @@
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useNavigate } from "@/lib/router-compat";
+import { Link } from "@/lib/router-compat";
 import { ArrowLeft, Clock, Shield, TrendingUp, Home, RefreshCw, Building, CheckCircle, Phone, Calendar } from "lucide-react";
 
 const ServicesAndFAQ = () => {
-  const navigate = useNavigate();
 
   const services = [
     {
       icon: CheckCircle,
       headline: "Mortgage Pre-Qualification",
+      link: "/pre-qualify",
       keyBenefits: [
         "Get pre-qualified in as little as 24-48 hours*",
         "Understand your potential budget before house hunting",
@@ -23,6 +23,7 @@ const ServicesAndFAQ = () => {
     {
       icon: RefreshCw,
       headline: "Refinancing Services",
+      link: "/refinance",
       keyBenefits: [
         "Potentially lower monthly payments*",
         "Explore reduced interest rate options",
@@ -35,6 +36,7 @@ const ServicesAndFAQ = () => {
     {
       icon: Home,
       headline: "First-Time Homebuyer Programs",
+      link: "/first-time-homebuyer",
       keyBenefits: [
         "Down payments as low as 3% for qualified borrowers",
         "FHA, USDA loan options",
@@ -47,6 +49,7 @@ const ServicesAndFAQ = () => {
     {
       icon: Building,
       headline: "Investment Property Loans",
+      link: "/dscr-loans",
       keyBenefits: [
         "Finance up to 4 units for qualified borrowers",
         "DSCR loans for investors",
@@ -59,6 +62,7 @@ const ServicesAndFAQ = () => {
     {
       icon: TrendingUp,
       headline: "Jumbo Loans",
+      link: "/mortgage-programs",
       keyBenefits: [
         "Loans up to $3M+",
         "Luxury home financing",
@@ -71,6 +75,7 @@ const ServicesAndFAQ = () => {
     {
       icon: Shield,
       headline: "Construction Loans",
+      link: "/mortgage-programs",
       keyBenefits: [
         "One-time close convenience",
         "Interest-only during construction",
@@ -126,13 +131,11 @@ const ServicesAndFAQ = () => {
       />
       {/* Header */}
       <div className="container mx-auto px-4 pt-8">
-        <Button 
-          variant="ghost" 
-          onClick={() => navigate('/')}
-          className="mb-6 text-foreground hover:bg-muted"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Home
+        <Button asChild variant="ghost" className="mb-6 text-foreground hover:bg-muted">
+          <Link to="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to Home
+          </Link>
         </Button>
       </div>
 
@@ -144,6 +147,18 @@ const ServicesAndFAQ = () => {
           </h1>
           <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto">
             Complete mortgage solutions with transparent answers to help you make informed decisions about your home financing.
+          </p>
+          <p className="text-primary-foreground/90 max-w-3xl mx-auto mt-6">
+            Investing in rental property? Explore our{" "}
+            <Link to="/dscr-loans" className="underline font-semibold text-white">DSCR loans</Link>{" "}
+            and{" "}
+            <Link to="/investors" className="underline font-semibold text-white">real estate investor financing</Link>
+            , or see{" "}
+            <Link to="/real-estate-investment-loans" className="underline font-semibold text-white">investment loans by state</Link>
+            . Buying or refinancing a home in PA or CO? Compare our{" "}
+            <Link to="/mortgage-programs" className="underline font-semibold text-white">mortgage programs</Link>{" "}
+            or{" "}
+            <Link to="/schedule" className="underline font-semibold text-white">schedule a consultation</Link>.
           </p>
         </div>
       </section>
@@ -191,8 +206,8 @@ const ServicesAndFAQ = () => {
                   <div className="border-t pt-4">
                     <h4 className="font-semibold text-foreground mb-2">Next Step:</h4>
                     <p className="text-sm text-muted-foreground mb-3">{service.nextStep}</p>
-                    <Button size="sm" className="w-full">
-                      Get Started
+                    <Button asChild size="sm" className="w-full">
+                      <Link to={service.link}>Learn about {service.headline}</Link>
                     </Button>
                   </div>
                 </CardContent>
@@ -238,13 +253,17 @@ const ServicesAndFAQ = () => {
               Schedule a consultation to discuss your mortgage needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="inline-flex items-center">
-                <Phone className="mr-2 h-4 w-4" />
-                Call Now
+              <Button asChild size="lg" className="inline-flex items-center">
+                <a href="tel:+17178195196">
+                  <Phone className="mr-2 h-4 w-4" />
+                  Call 717-819-5196
+                </a>
               </Button>
-              <Button size="lg" variant="outline" className="inline-flex items-center">
-                <Calendar className="mr-2 h-4 w-4" />
-                Schedule Consultation
+              <Button asChild size="lg" variant="outline" className="inline-flex items-center">
+                <Link to="/schedule">
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Schedule Consultation
+                </Link>
               </Button>
             </div>
           </div>

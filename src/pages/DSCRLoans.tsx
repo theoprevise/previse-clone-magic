@@ -7,6 +7,7 @@ import SEOHead from "@/components/SEOHead";
 import FAQStructuredData from "@/components/FAQStructuredData";
 import UnifiedLeadForm from "@/components/UnifiedLeadForm";
 import { Building2, ArrowRight, ArrowLeft, CheckCircle2, DollarSign, Briefcase, RefreshCw, Home, MapPin } from "lucide-react";
+import InvestorResources from "@/components/InvestorResources";
 import { INVESTMENT_STATES } from "@/lib/service-areas";
 
 const BROKER_STATEMENT =
@@ -157,13 +158,15 @@ const DSCRLoans = () => {
           <div className="mt-10 p-6 bg-white/5 border border-white/10 rounded-xl">
             <h3 className="text-lg font-bold text-white mb-4">Explore More Investment Financing</h3>
             <div className="flex flex-wrap gap-3">
-              {([["Investor Hub", "/investors"], ["DSCR Loan Guide", "/dscr-loan-guide"], ["Mortgage Calculator", "/mortgage-calculator"], ["Current Rates", "/current-mortgage-rates"]] as const).map(([l, h]) => (
+              {([["Compare All Investor Loan Options", "/investors"], ["DSCR Loan Guide", "/dscr-loan-guide"], ["Mortgage Calculator", "/mortgage-calculator"], ["Current Rates", "/current-mortgage-rates"]] as const).map(([l, h]) => (
                 <Button key={h} variant="outline" className="border-accent/30 text-accent hover:bg-accent/10" asChild><Link to={h}>{l}</Link></Button>
               ))}
             </div>
           </div>
         </div>
       </section>
+
+      <InvestorResources exclude="/dscr-loans" />
 
       <section className="py-16">
         <div className="container mx-auto px-4">

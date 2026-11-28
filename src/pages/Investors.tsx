@@ -1,4 +1,5 @@
-import { useNavigate } from "@/lib/router-compat";
+import { Link } from "@/lib/router-compat";
+import InvestorResources from "@/components/InvestorResources";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Header from "@/components/Header";
@@ -89,7 +90,6 @@ const investorBenefits = [
 ];
 
 const Investors = () => {
-  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
@@ -166,13 +166,13 @@ const Investors = () => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {investorPrograms.map((program, idx) => (
+            {investorPrograms.map((program, idx) => {
+              const card = (
               <Card 
                 key={idx}
                 className={`bg-white/5 backdrop-blur-xl border p-6 transition-all duration-500 ${
                   program.featured ? 'border-accent/40 ring-1 ring-accent/20' : 'border-white/10'
                 } ${program.path ? 'hover:bg-white/10 hover:-translate-y-1 cursor-pointer' : ''}`}
-                onClick={() => program.path && navigate(program.path)}
               >
                 {program.featured && (
                   <span className="inline-block px-3 py-1 bg-accent/20 text-accent text-xs font-bold rounded-full mb-4">
@@ -200,7 +200,11 @@ const Investors = () => {
                   <ArrowRight className="h-5 w-5 text-accent flex-shrink-0" />
                 </div>
               </Card>
-            ))}
+              );
+              return program.path ? (
+                <Link key={idx} to={program.path} aria-label={`Learn about ${program.title}`} className="block">{card}</Link>
+              ) : card;
+            })}
           </div>
         </div>
       </section>
@@ -276,6 +280,8 @@ const Investors = () => {
         </div>
       </section>
 
+      <InvestorResources exclude="/investors" />
+
       {/* CTA Section */}
       <section className="py-20 relative">
         <div className="container mx-auto px-4">
@@ -291,18 +297,20 @@ const Investors = () => {
                 size="lg" 
                 variant="hero"
                 className="group"
-                onClick={() => navigate('/dscr-loans')}
+                asChild
               >
-                Explore DSCR Loans
-                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                <Link to="/dscr-loans">
+                  Explore DSCR Loans for Rental Properties
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </Button>
               <Button 
                 size="lg" 
                 variant="outline"
                 className="border-white/30 text-white hover:bg-white/10"
-                onClick={() => navigate('/schedule')}
+                asChild
               >
-                Schedule a Call
+                <Link to="/schedule">Schedule a Call with an Investor Loan Specialist</Link>
               </Button>
             </div>
           </Card>

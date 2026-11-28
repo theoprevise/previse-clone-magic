@@ -5,6 +5,8 @@ import UnifiedLeadForm from '@/components/UnifiedLeadForm';
 import { Card } from '@/components/ui/card';
 import { Play, Bell, FileText, Video, TrendingUp, Gift } from 'lucide-react';
 import teddyImage from '@/assets/teddy-carbone.jpg';
+import { Link } from '@/lib/router-compat';
+import { Button } from '@/components/ui/button';
 
 const YouTube = () => {
   const benefits = [
@@ -87,6 +89,49 @@ const YouTube = () => {
     </section>
   );
 
+  const exploreLinks = [
+    { label: "DSCR Loans", path: "/dscr-loans", desc: "Qualify on a rental property's income instead of your personal income." },
+    { label: "Investment Loans Nationwide", path: "/real-estate-investment-loans", desc: "Business-purpose financing in our 29 approved states." },
+    { label: "First-Time Homebuyer Guide", path: "/first-time-homebuyer", desc: "Steps to buying your first home in Pennsylvania or Colorado." },
+    { label: "Refinance Options", path: "/refinance", desc: "Rate-and-term and cash-out refinance basics." },
+    { label: "Mortgage Calculator", path: "/mortgage-calculator", desc: "Estimate a monthly payment before you talk to us." },
+    { label: "Mortgage Learning Center", path: "/learn", desc: "Plain-language answers to common mortgage questions." },
+  ];
+
+  const ExploreSection = () => (
+    <section className="py-16 md:py-20">
+      <div className="container mx-auto px-4 max-w-5xl">
+        <h2 className="heading-section text-center text-foreground mb-4">
+          Keep Learning on Our Website
+        </h2>
+        <p className="text-center text-muted-foreground mb-10">
+          Go deeper on the topics we cover in our videos.
+        </p>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {exploreLinks.map((item) => (
+            <li key={item.path}>
+              <Link
+                to={item.path}
+                className="block h-full rounded-xl border border-border bg-card p-5 transition-colors hover:border-accent"
+              >
+                <h3 className="font-semibold text-accent mb-1">{item.label}</h3>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Link to="/mortgage-programs">Explore Mortgage Programs</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="bg-white text-black hover:bg-white/90">
+            <Link to="/schedule">Schedule a Consultation</Link>
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <>
       <SEOHead
@@ -117,7 +162,7 @@ const YouTube = () => {
       ctaDescription="Join our growing community of informed homebuyers and stay ahead of the market."
       backLink="/"
       backLinkText="Back to Home"
-      additionalSections={<FeaturedVideo />}
+      additionalSections={<><FeaturedVideo /><ExploreSection /></>}
     />
     </>
   );

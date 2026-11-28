@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import NationwideInvestmentLoans from "@/pages/NationwideInvestmentLoans";
 
 const TITLE = "Real Estate Investment Loans, 29 States | Previse Mortgage";
-const DESC = "DSCR, fix-and-flip, multifamily and cash-out refinance loans for real estate investors in 29 states. Residential home loans in PA and CO only. Previse Mortgage LLC.";
+const DESC = "DSCR, fix-and-flip, multifamily and cash-out refi loans for real estate investors in 29 states. PA & CO home loans only. Get your investor quote today.";
 const URL = "https://previsemortgage.com/real-estate-investment-loans";
 
 export const Route = createFileRoute("/real-estate-investment-loans")({

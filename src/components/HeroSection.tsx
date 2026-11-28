@@ -20,7 +20,7 @@ const HeroSection = () => {
         
         {/* Background Image - using img tag for better LCP performance */}
         <img 
-          src="/lovable-uploads/d7d9e1d7-4741-4705-97a2-a94043e38964.png"
+          src="/hero-bg.webp"
           alt=""
           fetchPriority="high"
           decoding="async"
@@ -35,7 +35,7 @@ const HeroSection = () => {
             {/* Left Column - Text & Image */}
             <div className="text-center lg:text-left">
               {/* Main heading */}
-              <div className="mb-6 animate-fade-in">
+              <div className="mb-6">
                 <span className="inline-block mb-4 text-lg md:text-xl font-medium text-accent tracking-wide">Investment Property Lending</span>
                 <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white mb-4" itemProp="name">
                   <span className="block mb-2">Financing That Grows</span>
@@ -52,7 +52,7 @@ const HeroSection = () => {
                 <div className="w-16 h-0.5 bg-gradient-to-r from-accent to-transparent"></div>
               </div>
               
-              <p className="text-lg md:text-xl text-white/90 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed animate-fade-in delay-500" itemProp="description">
+              <p className="text-lg md:text-xl text-white/90 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed" itemProp="description">
                 Previse Mortgage specializes in investment property loans — DSCR, fix-and-flip, multifamily, and portfolio financing that qualify on the deal, not your tax returns. Close in an LLC and scale without loan caps. We arrange investment property financing in 29 states. Primary-home purchase and refinance loans are offered in Pennsylvania and Colorado only.
               </p>
 

@@ -73,7 +73,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://backend.leadconnectorhq.com" },
       { rel: "preconnect", href: "https://widgets.leadconnectorhq.com" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" },
-      { rel: "stylesheet", href: "https://assets.calendly.com/assets/external/widget.css" },
     ],
     scripts: [...HEAD_SCRIPTS, ...[BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA].map((schema) => ({ type: "application/ld+json", children: serializeSchema(schema) }))],
   }),

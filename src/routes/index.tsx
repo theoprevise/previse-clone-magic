@@ -40,7 +40,10 @@ export const Route = createFileRoute("/")({
         "content": "https://previsemortgage.com/"
       }
     ],
-    links: [{"rel": "canonical", "href": "https://previsemortgage.com/"}],
+    links: [
+      { rel: "preload", as: "image", href: "/hero-bg.webp", fetchPriority: "high" },
+      { rel: "canonical", href: "https://previsemortgage.com/" },
+    ],
   }),
   component: Index,
 });

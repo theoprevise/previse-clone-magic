@@ -168,16 +168,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://previsemortgage.com/events</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://previsemortgage.com/open-house</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://previsemortgage.com/learn</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -206,10 +196,5 @@
     <loc>https://previsemortgage.com/learn/how-to-finance-a-rental-property-in-pennsylvania</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://previsemortgage.com/youtube</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
   </url>
 </urlset>

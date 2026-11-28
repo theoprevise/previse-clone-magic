@@ -17,15 +17,15 @@ export const Route = createFileRoute("/refinance")({
       },
       {
         "name": "description",
-        "content": "Refinance your Pennsylvania mortgage to lower your rate, reduce monthly payments, or access home equity. Cash-out and rate-and-term refinancing with competitive rates."
+        "content": "Refinance your Pennsylvania mortgage to lower your payment or tap home equity. Cash-out and rate-and-term options at competitive rates. Get your quote."
       },
       {
         "property": "og:description",
-        "content": "Refinance your Pennsylvania mortgage to lower your rate, reduce monthly payments, or access home equity. Cash-out and rate-and-term refinancing with competitive rates."
+        "content": "Refinance your Pennsylvania mortgage to lower your payment or tap home equity. Cash-out and rate-and-term options at competitive rates. Get your quote."
       },
       {
         "name": "twitter:description",
-        "content": "Refinance your Pennsylvania mortgage to lower your rate, reduce monthly payments, or access home equity. Cash-out and rate-and-term refinancing with competitive rates."
+        "content": "Refinance your Pennsylvania mortgage to lower your payment or tap home equity. Cash-out and rate-and-term options at competitive rates. Get your quote."
       },
       {
         "name": "keywords",

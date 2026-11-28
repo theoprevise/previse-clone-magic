@@ -17,15 +17,15 @@ export const Route = createFileRoute("/mortgage-lender-york-pa")({
       },
       {
         "name": "description",
-        "content": "Local mortgage lender serving York, PA and York County. FHA, conventional, USDA, and investment property loans with competitive rates. Based in nearby Spring Grove, PA."
+        "content": "York, PA mortgage lender for FHA, conventional, USDA and investment loans, based in nearby Spring Grove. Competitive rates. Start your pre-approval today."
       },
       {
         "property": "og:description",
-        "content": "Local mortgage lender serving York, PA and York County. FHA, conventional, USDA, and investment property loans with competitive rates. Based in nearby Spring Grove, PA."
+        "content": "York, PA mortgage lender for FHA, conventional, USDA and investment loans, based in nearby Spring Grove. Competitive rates. Start your pre-approval today."
       },
       {
         "name": "twitter:description",
-        "content": "Local mortgage lender serving York, PA and York County. FHA, conventional, USDA, and investment property loans with competitive rates. Based in nearby Spring Grove, PA."
+        "content": "York, PA mortgage lender for FHA, conventional, USDA and investment loans, based in nearby Spring Grove. Competitive rates. Start your pre-approval today."
       },
       {
         "name": "keywords",

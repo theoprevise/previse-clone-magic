@@ -17,15 +17,15 @@ export const Route = createFileRoute("/how-the-mortgage-process-works")({
       },
       {
         "name": "description",
-        "content": "Understand how mortgages work with our complete step-by-step guide. From pre-approval to closing day, learn what to expect at every stage of getting a home loan."
+        "content": "See how the mortgage process works, step by step, from pre-approval to closing day. Know what to expect at every stage. Read the guide and get started."
       },
       {
         "property": "og:description",
-        "content": "Understand how mortgages work with our complete step-by-step guide. From pre-approval to closing day, learn what to expect at every stage of getting a home loan."
+        "content": "See how the mortgage process works, step by step, from pre-approval to closing day. Know what to expect at every stage. Read the guide and get started."
       },
       {
         "name": "twitter:description",
-        "content": "Understand how mortgages work with our complete step-by-step guide. From pre-approval to closing day, learn what to expect at every stage of getting a home loan."
+        "content": "See how the mortgage process works, step by step, from pre-approval to closing day. Know what to expect at every stage. Read the guide and get started."
       },
       {
         "name": "keywords",

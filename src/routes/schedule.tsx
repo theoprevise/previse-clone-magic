@@ -17,15 +17,15 @@ export const Route = createFileRoute("/schedule")({
       },
       {
         "name": "description",
-        "content": "Book a free 30-minute mortgage consultation with Previse Mortgage. Get expert advice on home loans, refinancing, and investment property financing in Pennsylvania."
+        "content": "Book a free 30-minute mortgage consultation with Previse Mortgage. Get clear advice on home, refinance and investment loans. Pick a time that suits you."
       },
       {
         "property": "og:description",
-        "content": "Book a free 30-minute mortgage consultation with Previse Mortgage. Get expert advice on home loans, refinancing, and investment property financing in Pennsylvania."
+        "content": "Book a free 30-minute mortgage consultation with Previse Mortgage. Get clear advice on home, refinance and investment loans. Pick a time that suits you."
       },
       {
         "name": "twitter:description",
-        "content": "Book a free 30-minute mortgage consultation with Previse Mortgage. Get expert advice on home loans, refinancing, and investment property financing in Pennsylvania."
+        "content": "Book a free 30-minute mortgage consultation with Previse Mortgage. Get clear advice on home, refinance and investment loans. Pick a time that suits you."
       },
       {
         "name": "keywords",

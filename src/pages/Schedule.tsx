@@ -29,7 +29,7 @@ const Schedule = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary-dark via-primary to-primary-dark">
         <SEOHead 
           title="Schedule a Free Mortgage Consultation | Previse Mortgage"
-          description="Book a free 30-minute mortgage consultation with Previse Mortgage. Get expert advice on home loans, refinancing, and investment property financing in Pennsylvania."
+          description="Book a free 30-minute mortgage consultation with Previse Mortgage. Get clear advice on home, refinance and investment loans. Pick a time that suits you."
           keywords="mortgage consultation, free mortgage advice, schedule mortgage appointment, Pennsylvania mortgage advisor"
           canonicalUrl="https://previsemortgage.com/schedule"
         />

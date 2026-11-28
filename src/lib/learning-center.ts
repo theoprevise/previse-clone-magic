@@ -164,7 +164,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "self-employed-mortgage-options",
     category: "self-employed",
     title: "Self-Employed & Bank Statement Loans | Previse Mortgage",
-    description: "Compare mortgage options for self-employed borrowers: conventional with tax returns, bank statement loans, 1099, P&L and asset-based programs, plus DSCR for rentals.",
+    description: "Self-employed mortgage options compared: tax-return, bank statement, 1099, P&L and asset-based loans, plus DSCR for rentals. Find the right program.",
     h1: "What Mortgage Options Are Available to Self-Employed Borrowers?",
     answer:
       "Self-employed borrowers can qualify for a conventional or government-backed mortgage using tax returns, or for non-QM programs that document income differently, such as bank statement loans, 1099-only loans, profit-and-loss statement loans and asset-based loans. Investors buying rentals can also use DSCR loans that rely on the property's rent. The best fit depends on how your income appears on paper and how long you have been in business.",
@@ -283,7 +283,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "how-to-finance-a-rental-property-in-pennsylvania",
     category: "real-estate-investing",
     title: "How to Finance a Rental Property in PA | Previse Mortgage",
-    description: "Ways to finance a Pennsylvania rental property: conventional investment loans, DSCR loans, owner-occupied multi-unit, cash-out refinance and portfolio loans.",
+    description: "How to finance a Pennsylvania rental property: conventional, DSCR, multi-unit owner-occupied, cash-out refinance and portfolio loans. Compare your options.",
     h1: "How Can I Finance a Rental Property in Pennsylvania?",
     answer:
       "You can finance a Pennsylvania rental property with a conventional investment property loan, a DSCR loan qualified on the property's rent, an owner-occupied 2–4 unit loan where you live in one unit, a cash-out refinance or home equity loan on property you already own, or a portfolio or blanket loan for multiple properties. Investment loans usually need a larger down payment and reserves than a primary-home mortgage, so start by comparing which option fits your income documentation and goals.",

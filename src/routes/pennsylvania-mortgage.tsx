@@ -17,15 +17,15 @@ export const Route = createFileRoute("/pennsylvania-mortgage")({
       },
       {
         "name": "description",
-        "content": "Licensed Pennsylvania mortgage lender offering FHA, conventional, USDA, and DSCR loans across all PA counties. Competitive rates, fast closings, and personalized service from Spring Grove, PA."
+        "content": "Licensed Pennsylvania mortgage lender for FHA, conventional, USDA and DSCR loans in every PA county. Competitive rates, personal service. Get started now."
       },
       {
         "property": "og:description",
-        "content": "Licensed Pennsylvania mortgage lender offering FHA, conventional, USDA, and DSCR loans across all PA counties. Competitive rates, fast closings, and personalized service from Spring Grove, PA."
+        "content": "Licensed Pennsylvania mortgage lender for FHA, conventional, USDA and DSCR loans in every PA county. Competitive rates, personal service. Get started now."
       },
       {
         "name": "twitter:description",
-        "content": "Licensed Pennsylvania mortgage lender offering FHA, conventional, USDA, and DSCR loans across all PA counties. Competitive rates, fast closings, and personalized service from Spring Grove, PA."
+        "content": "Licensed Pennsylvania mortgage lender for FHA, conventional, USDA and DSCR loans in every PA county. Competitive rates, personal service. Get started now."
       },
       {
         "name": "keywords",

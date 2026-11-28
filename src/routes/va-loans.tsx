@@ -17,15 +17,15 @@ export const Route = createFileRoute("/va-loans")({
       },
       {
         "name": "description",
-        "content": "VA home loans for veterans, active-duty military, and surviving spouses in Pennsylvania. Zero down payment, no PMI, and competitive rates. Expert VA loan guidance."
+        "content": "VA home loans in Pennsylvania for veterans, service members and surviving spouses. Zero down, no PMI, competitive rates. Check your VA eligibility today."
       },
       {
         "property": "og:description",
-        "content": "VA home loans for veterans, active-duty military, and surviving spouses in Pennsylvania. Zero down payment, no PMI, and competitive rates. Expert VA loan guidance."
+        "content": "VA home loans in Pennsylvania for veterans, service members and surviving spouses. Zero down, no PMI, competitive rates. Check your VA eligibility today."
       },
       {
         "name": "twitter:description",
-        "content": "VA home loans for veterans, active-duty military, and surviving spouses in Pennsylvania. Zero down payment, no PMI, and competitive rates. Expert VA loan guidance."
+        "content": "VA home loans in Pennsylvania for veterans, service members and surviving spouses. Zero down, no PMI, competitive rates. Check your VA eligibility today."
       },
       {
         "name": "keywords",

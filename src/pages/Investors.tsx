@@ -95,7 +95,7 @@ const Investors = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead 
         title="Real Estate Investor & DSCR Loans | Previse Mortgage"
-        description="Financing solutions for real estate investors. DSCR loans, cash-out refinancing, portfolio loans, and bank statement programs. Qualify on rental income, not personal income."
+        description="Real estate investor loans: DSCR, cash-out refinance, portfolio and bank statement programs. Qualify on rental income. Talk to Previse about your deal."
         keywords="investor loans, DSCR loans, investment property financing, rental property loans, real estate investor mortgage, cash-out refinance, portfolio loans, bank statement loans"
         canonicalUrl="https://previsemortgage.com/investors"
         ogType="product"

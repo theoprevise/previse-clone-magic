@@ -153,7 +153,7 @@ const FirstTimeHomebuyer = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead 
         title="First-Time Homebuyer Steps & Loans | Previse Mortgage"
-        description="Complete first-time homebuyer guide: learn about down payment assistance, FHA loans, pre-approval steps, and how to buy your first home with confidence. Expert guidance from Previse Mortgage."
+        description="First-time homebuyer guide: down payment assistance, FHA loans and pre-approval steps explained. Buy your first home with confidence. Start your plan now."
         keywords="first time homebuyer, buying first home, down payment assistance, FHA loan first time buyer, how to buy a house, homebuyer guide, pre-approval, mortgage for first time buyers"
         canonicalUrl="https://previsemortgage.com/first-time-homebuyer"
       />

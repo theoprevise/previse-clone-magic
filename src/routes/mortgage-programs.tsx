@@ -17,15 +17,15 @@ export const Route = createFileRoute("/mortgage-programs")({
       },
       {
         "name": "description",
-        "content": "Explore mortgage loan programs at Previse Mortgage. Compare FHA, VA, Conventional, USDA, and Jumbo loans. Find the perfect home financing solution in Pennsylvania."
+        "content": "Compare FHA, VA, conventional, USDA and jumbo loans at Previse Mortgage. Find the home financing program that fits your goals in PA. Explore programs now."
       },
       {
         "property": "og:description",
-        "content": "Explore mortgage loan programs at Previse Mortgage. Compare FHA, VA, Conventional, USDA, and Jumbo loans. Find the perfect home financing solution in Pennsylvania."
+        "content": "Compare FHA, VA, conventional, USDA and jumbo loans at Previse Mortgage. Find the home financing program that fits your goals in PA. Explore programs now."
       },
       {
         "name": "twitter:description",
-        "content": "Explore mortgage loan programs at Previse Mortgage. Compare FHA, VA, Conventional, USDA, and Jumbo loans. Find the perfect home financing solution in Pennsylvania."
+        "content": "Compare FHA, VA, conventional, USDA and jumbo loans at Previse Mortgage. Find the home financing program that fits your goals in PA. Explore programs now."
       },
       {
         "name": "keywords",

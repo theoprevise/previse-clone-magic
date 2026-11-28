@@ -17,15 +17,15 @@ export const Route = createFileRoute("/")({
       },
       {
         "name": "description",
-        "content": "DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings and no tax returns. Home purchase and refinance in PA and CO."
+        "content": "DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings. Home loans in PA and CO. Get your investor quote today."
       },
       {
         "property": "og:description",
-        "content": "DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings and no tax returns. Home purchase and refinance in PA and CO."
+        "content": "DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings. Home loans in PA and CO. Get your investor quote today."
       },
       {
         "name": "twitter:description",
-        "content": "DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings and no tax returns. Home purchase and refinance in PA and CO."
+        "content": "DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings. Home loans in PA and CO. Get your investor quote today."
       },
       {
         "name": "keywords",

@@ -17,15 +17,15 @@ export const Route = createFileRoute("/mortgage-lender-harrisburg-pa")({
       },
       {
         "name": "description",
-        "content": "Trusted mortgage lender serving Harrisburg, PA and the Greater Harrisburg area. FHA, conventional, USDA, and investment property loans with competitive rates and personalized service."
+        "content": "Harrisburg, PA mortgage lender for FHA, conventional, USDA and investment loans. Competitive rates and personal service. Get pre-approved with Previse."
       },
       {
         "property": "og:description",
-        "content": "Trusted mortgage lender serving Harrisburg, PA and the Greater Harrisburg area. FHA, conventional, USDA, and investment property loans with competitive rates and personalized service."
+        "content": "Harrisburg, PA mortgage lender for FHA, conventional, USDA and investment loans. Competitive rates and personal service. Get pre-approved with Previse."
       },
       {
         "name": "twitter:description",
-        "content": "Trusted mortgage lender serving Harrisburg, PA and the Greater Harrisburg area. FHA, conventional, USDA, and investment property loans with competitive rates and personalized service."
+        "content": "Harrisburg, PA mortgage lender for FHA, conventional, USDA and investment loans. Competitive rates and personal service. Get pre-approved with Previse."
       },
       {
         "name": "keywords",

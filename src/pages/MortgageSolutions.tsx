@@ -79,7 +79,7 @@ const MortgageSolutions = () => {
     <div className="min-h-screen bg-gradient-to-br from-primary via-primary-dark to-primary">
       <SEOHead 
         title="Mortgage Solutions | Home Loan Programs | Previse Mortgage"
-        description="Explore mortgage solutions including USDA, FHA, conventional, bank statement, and investment property loans. Find the right home financing program for your needs in Pennsylvania."
+        description="Mortgage solutions for every borrower: FHA, USDA, conventional, bank statement and investment loans in Pennsylvania. Find your fit and request a quote."
         keywords="mortgage solutions, home loan programs, USDA loans, FHA loans, conventional mortgage, bank statement loans, investment property financing, Pennsylvania mortgage"
         canonicalUrl="https://previsemortgage.com/mortgage-solutions"
       />

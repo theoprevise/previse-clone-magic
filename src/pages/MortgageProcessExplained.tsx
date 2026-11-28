@@ -175,7 +175,7 @@ const MortgageProcessExplained = () => {
     <div className="min-h-screen bg-primary">
       <SEOHead 
         title="How the Mortgage Process Works | Step-by-Step Guide"
-        description="Understand how mortgages work with our complete step-by-step guide. From pre-approval to closing day, learn what to expect at every stage of getting a home loan."
+        description="See how the mortgage process works, step by step, from pre-approval to closing day. Know what to expect at every stage. Read the guide and get started."
         keywords="how mortgages work, mortgage process explained, home loan process, buying a house steps, mortgage timeline, closing process"
         canonicalUrl="https://previsemortgage.com/how-the-mortgage-process-works"
       />

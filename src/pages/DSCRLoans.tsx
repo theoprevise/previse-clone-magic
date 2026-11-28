@@ -31,7 +31,7 @@ const DSCRLoans = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead
         title="DSCR Loans for LLCs & Investors | Previse Mortgage"
-        description="DSCR loans for LLCs and real estate investors. Rental property financing, purchases and DSCR cash-out refinance in 29 states through Previse Mortgage LLC, a mortgage broker."
+        description="DSCR loans for LLCs and real estate investors in 29 states. Qualify on rental income for purchases or cash-out refinance. Get your DSCR quote today."
         keywords="DSCR loans, DSCR loans for LLCs, investment property loans, LLC mortgage loans, rental property financing, real estate investor financing, business-purpose mortgage loans, DSCR cash-out refinance, DSCR loans for rental properties"
         canonicalUrl="https://previsemortgage.com/dscr-loans"
         ogType="product"

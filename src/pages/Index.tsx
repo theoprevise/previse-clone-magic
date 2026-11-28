@@ -27,7 +27,7 @@ const Index = () => {
     <div className="min-h-screen bg-primary">
       <SEOHead 
         title="Investment Property Loans | DSCR & Rental Financing"
-        description="DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings and no tax returns. Home purchase and refinance in PA and CO."
+        description="DSCR, multifamily, fix-and-flip and portfolio loans for investors in 29 states, with LLC closings. Home loans in PA and CO. Get your investor quote today."
         keywords="investment property loans, DSCR lender, DSCR loans, rental property financing, multifamily loans, fix and flip loans, portfolio loans, LLC mortgage, no tax return investor loan, cash-out refinance rental property"
         canonicalUrl="https://previsemortgage.com"
       />

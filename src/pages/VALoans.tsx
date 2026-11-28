@@ -42,7 +42,7 @@ const VALoans = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead
         title="VA Loans in Pennsylvania, Zero Down | Previse Mortgage"
-        description="VA home loans for veterans, active-duty military, and surviving spouses in Pennsylvania. Zero down payment, no PMI, and competitive rates. Expert VA loan guidance."
+        description="VA home loans in Pennsylvania for veterans, service members and surviving spouses. Zero down, no PMI, competitive rates. Check your VA eligibility today."
         keywords="VA loans, VA home loan, veteran mortgage, military home loan, zero down payment VA, no PMI, Pennsylvania VA loan, VA loan eligibility, VA funding fee, Certificate of Eligibility"
         canonicalUrl="https://previsemortgage.com/va-loans"
         ogType="product"

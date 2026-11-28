@@ -17,15 +17,15 @@ export const Route = createFileRoute("/realtor-partnership")({
       },
       {
         "name": "description",
-        "content": "Partner with Previse Mortgage to support your clients with expert mortgage guidance. No pressure, no quotas — just clarity for first-time buyers, investors, and everyone in between."
+        "content": "Partner with Previse Mortgage for clear, no-pressure loan guidance for your buyers and investors. No quotas, just responsive service. Let's partner up."
       },
       {
         "property": "og:description",
-        "content": "Partner with Previse Mortgage to support your clients with expert mortgage guidance. No pressure, no quotas — just clarity for first-time buyers, investors, and everyone in between."
+        "content": "Partner with Previse Mortgage for clear, no-pressure loan guidance for your buyers and investors. No quotas, just responsive service. Let's partner up."
       },
       {
         "name": "twitter:description",
-        "content": "Partner with Previse Mortgage to support your clients with expert mortgage guidance. No pressure, no quotas — just clarity for first-time buyers, investors, and everyone in between."
+        "content": "Partner with Previse Mortgage for clear, no-pressure loan guidance for your buyers and investors. No quotas, just responsive service. Let's partner up."
       },
       {
         "name": "keywords",

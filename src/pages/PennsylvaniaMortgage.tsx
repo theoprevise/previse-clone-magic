@@ -15,7 +15,7 @@ const PennsylvaniaMortgage = () => {
     <div className="min-h-screen bg-primary">
       <SEOHead
         title="Pennsylvania Mortgage Lender & Loans | Previse Mortgage"
-        description="Licensed Pennsylvania mortgage lender offering FHA, conventional, USDA, and DSCR loans across all PA counties. Competitive rates, fast closings, and personalized service from Spring Grove, PA."
+        description="Licensed Pennsylvania mortgage lender for FHA, conventional, USDA and DSCR loans in every PA county. Competitive rates, personal service. Get started now."
         keywords="Pennsylvania mortgage lender, PA home loans, mortgage broker Pennsylvania, PA mortgage rates, Spring Grove PA mortgage, York County mortgage, Pennsylvania FHA loans, PA first time homebuyer, Pennsylvania refinance, PA USDA loans, mortgage company Pennsylvania"
         canonicalUrl="https://previsemortgage.com/pennsylvania-mortgage"
       />

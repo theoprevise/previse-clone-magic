@@ -17,15 +17,15 @@ export const Route = createFileRoute("/first-time-homebuyer")({
       },
       {
         "name": "description",
-        "content": "Complete first-time homebuyer guide: learn about down payment assistance, FHA loans, pre-approval steps, and how to buy your first home with confidence. Expert guidance from Previse Mortgage."
+        "content": "First-time homebuyer guide: down payment assistance, FHA loans and pre-approval steps explained. Buy your first home with confidence. Start your plan now."
       },
       {
         "property": "og:description",
-        "content": "Complete first-time homebuyer guide: learn about down payment assistance, FHA loans, pre-approval steps, and how to buy your first home with confidence. Expert guidance from Previse Mortgage."
+        "content": "First-time homebuyer guide: down payment assistance, FHA loans and pre-approval steps explained. Buy your first home with confidence. Start your plan now."
       },
       {
         "name": "twitter:description",
-        "content": "Complete first-time homebuyer guide: learn about down payment assistance, FHA loans, pre-approval steps, and how to buy your first home with confidence. Expert guidance from Previse Mortgage."
+        "content": "First-time homebuyer guide: down payment assistance, FHA loans and pre-approval steps explained. Buy your first home with confidence. Start your plan now."
       },
       {
         "name": "keywords",

@@ -44,7 +44,7 @@ const FHALoans = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead 
         title="PA FHA Loans with Low Down Payments | Previse Mortgage"
-        description="FHA loans in Pennsylvania with as little as 3.5% down payment. Perfect for first-time homebuyers and those with lower credit scores. Get pre-approved today!"
+        description="FHA loans in Pennsylvania with as little as 3.5% down. A strong fit for first-time buyers and lower credit scores. Get pre-approved with Previse today."
         keywords="FHA loans, FHA mortgage, first time homebuyer, low down payment, Pennsylvania FHA loans, 3.5% down payment"
         canonicalUrl="https://previsemortgage.com/fha-loans"
         ogType="product"

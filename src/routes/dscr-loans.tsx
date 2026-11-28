@@ -17,15 +17,15 @@ export const Route = createFileRoute("/dscr-loans")({
       },
       {
         "name": "description",
-        "content": "DSCR loans for LLCs and real estate investors. Rental property financing, purchases and DSCR cash-out refinance in 29 states through Previse Mortgage LLC, a mortgage broker."
+        "content": "DSCR loans for LLCs and real estate investors in 29 states. Qualify on rental income for purchases or cash-out refinance. Get your DSCR quote today."
       },
       {
         "property": "og:description",
-        "content": "DSCR loans for LLCs and real estate investors. Rental property financing, purchases and DSCR cash-out refinance in 29 states through Previse Mortgage LLC, a mortgage broker."
+        "content": "DSCR loans for LLCs and real estate investors in 29 states. Qualify on rental income for purchases or cash-out refinance. Get your DSCR quote today."
       },
       {
         "name": "twitter:description",
-        "content": "DSCR loans for LLCs and real estate investors. Rental property financing, purchases and DSCR cash-out refinance in 29 states through Previse Mortgage LLC, a mortgage broker."
+        "content": "DSCR loans for LLCs and real estate investors in 29 states. Qualify on rental income for purchases or cash-out refinance. Get your DSCR quote today."
       },
       {
         "name": "keywords",

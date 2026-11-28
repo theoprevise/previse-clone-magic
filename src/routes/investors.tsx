@@ -17,15 +17,15 @@ export const Route = createFileRoute("/investors")({
       },
       {
         "name": "description",
-        "content": "Financing solutions for real estate investors. DSCR loans, cash-out refinancing, portfolio loans, and bank statement programs. Qualify on rental income, not personal income."
+        "content": "Real estate investor loans: DSCR, cash-out refinance, portfolio and bank statement programs. Qualify on rental income. Talk to Previse about your deal."
       },
       {
         "property": "og:description",
-        "content": "Financing solutions for real estate investors. DSCR loans, cash-out refinancing, portfolio loans, and bank statement programs. Qualify on rental income, not personal income."
+        "content": "Real estate investor loans: DSCR, cash-out refinance, portfolio and bank statement programs. Qualify on rental income. Talk to Previse about your deal."
       },
       {
         "name": "twitter:description",
-        "content": "Financing solutions for real estate investors. DSCR loans, cash-out refinancing, portfolio loans, and bank statement programs. Qualify on rental income, not personal income."
+        "content": "Real estate investor loans: DSCR, cash-out refinance, portfolio and bank statement programs. Qualify on rental income. Talk to Previse about your deal."
       },
       {
         "name": "keywords",

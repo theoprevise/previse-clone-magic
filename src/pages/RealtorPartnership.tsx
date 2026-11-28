@@ -72,7 +72,7 @@ const RealtorPartnership = () => {
     <>
       <SEOHead 
         title="Realtor Partnership & Co-Marketing | Previse Mortgage"
-        description="Partner with Previse Mortgage to support your clients with expert mortgage guidance. No pressure, no quotas — just clarity for first-time buyers, investors, and everyone in between."
+        description="Partner with Previse Mortgage for clear, no-pressure loan guidance for your buyers and investors. No quotas, just responsive service. Let's partner up."
         keywords="realtor partnership, mortgage partner, real estate agents, co-marketing, first-time homebuyer, FHA loans, VA loans, conventional loans"
       />
       

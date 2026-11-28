@@ -131,7 +131,7 @@ const Refinance = () => {
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead
         title="Mortgage Refinance in Pennsylvania | Previse Mortgage"
-        description="Refinance your Pennsylvania mortgage to lower your rate, reduce monthly payments, or access home equity. Cash-out and rate-and-term refinancing with competitive rates."
+        description="Refinance your Pennsylvania mortgage to lower your payment or tap home equity. Cash-out and rate-and-term options at competitive rates. Get your quote."
         keywords="refinance mortgage Pennsylvania, mortgage refinancing PA, cash out refinance, lower mortgage rate, rate and term refinance, home equity, refinance calculator, Pennsylvania refinance rates"
         canonicalUrl="https://previsemortgage.com/refinance"
         ogType="product"

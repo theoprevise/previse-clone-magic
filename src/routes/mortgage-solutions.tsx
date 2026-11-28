@@ -17,15 +17,15 @@ export const Route = createFileRoute("/mortgage-solutions")({
       },
       {
         "name": "description",
-        "content": "Explore mortgage solutions including USDA, FHA, conventional, bank statement, and investment property loans. Find the right home financing program for your needs in Pennsylvania."
+        "content": "Mortgage solutions for every borrower: FHA, USDA, conventional, bank statement and investment loans in Pennsylvania. Find your fit and request a quote."
       },
       {
         "property": "og:description",
-        "content": "Explore mortgage solutions including USDA, FHA, conventional, bank statement, and investment property loans. Find the right home financing program for your needs in Pennsylvania."
+        "content": "Mortgage solutions for every borrower: FHA, USDA, conventional, bank statement and investment loans in Pennsylvania. Find your fit and request a quote."
       },
       {
         "name": "twitter:description",
-        "content": "Explore mortgage solutions including USDA, FHA, conventional, bank statement, and investment property loans. Find the right home financing program for your needs in Pennsylvania."
+        "content": "Mortgage solutions for every borrower: FHA, USDA, conventional, bank statement and investment loans in Pennsylvania. Find your fit and request a quote."
       },
       {
         "name": "keywords",

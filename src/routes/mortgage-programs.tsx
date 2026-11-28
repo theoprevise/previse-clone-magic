@@ -5,15 +5,15 @@ export const Route = createFileRoute("/mortgage-programs")({
   head: () => ({
     meta: [
       {
-        "title": "Mortgage Programs | FHA, VA, Conventional & USDA Loans | Previse Mortgage"
+        "title": "Mortgage Programs: FHA, VA, USDA & More | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Mortgage Programs | FHA, VA, Conventional & USDA Loans | Previse Mortgage"
+        "content": "Mortgage Programs: FHA, VA, USDA & More | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Mortgage Programs | FHA, VA, Conventional & USDA Loans | Previse Mortgage"
+        "content": "Mortgage Programs: FHA, VA, USDA & More | Previse Mortgage"
       },
       {
         "name": "description",

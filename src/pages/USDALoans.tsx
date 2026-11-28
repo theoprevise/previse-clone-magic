@@ -43,7 +43,7 @@ const USDALoans = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead 
-        title="USDA Loans Pennsylvania | Zero Down Payment Rural Mortgages | Previse Mortgage"
+        title="USDA Loans in Pennsylvania, Zero Down | Previse Mortgage"
         description="USDA loans in Pennsylvania with zero down payment for rural and suburban homes. Check your eligibility for 100% financing. No PMI required!"
         keywords="USDA loans, rural development loan, zero down payment, Pennsylvania rural mortgage, 100% financing, no money down"
         canonicalUrl="https://previsemortgage.com/usda-loans"

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LearningCenter from "@/pages/learn/LearningCenter";
 
-const TITLE = "Mortgage Learning Center | Homebuying, Refinancing & Investing | Previse Mortgage";
+const TITLE = "Mortgage Learning Center & Loan Guides | Previse Mortgage";
 const DESC = "Plain-English mortgage guides on homebuying, refinancing, self-employed borrowers and real estate investing from Previse Mortgage LLC.";
 const URL = "https://previsemortgage.com/learn";
 

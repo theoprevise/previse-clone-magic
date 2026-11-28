@@ -5,15 +5,15 @@ export const Route = createFileRoute("/mortgage-lender-york-pa")({
   head: () => ({
     meta: [
       {
-        "title": "Mortgage Lender in York, PA | Home Loans York County | Previse Mortgage"
+        "title": "York, PA Mortgage Lender & Home Loans | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Mortgage Lender in York, PA | Home Loans York County | Previse Mortgage"
+        "content": "York, PA Mortgage Lender & Home Loans | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Mortgage Lender in York, PA | Home Loans York County | Previse Mortgage"
+        "content": "York, PA Mortgage Lender & Home Loans | Previse Mortgage"
       },
       {
         "name": "description",

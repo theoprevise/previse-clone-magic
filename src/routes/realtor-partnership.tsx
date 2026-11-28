@@ -5,15 +5,15 @@ export const Route = createFileRoute("/realtor-partnership")({
   head: () => ({
     meta: [
       {
-        "title": "Realtor Partnership | Co-Marketing System | Previse Mortgage"
+        "title": "Realtor Partnership & Co-Marketing | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Realtor Partnership | Co-Marketing System | Previse Mortgage"
+        "content": "Realtor Partnership & Co-Marketing | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Realtor Partnership | Co-Marketing System | Previse Mortgage"
+        "content": "Realtor Partnership & Co-Marketing | Previse Mortgage"
       },
       {
         "name": "description",

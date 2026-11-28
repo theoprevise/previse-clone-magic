@@ -5,15 +5,15 @@ export const Route = createFileRoute("/dscr-loans")({
   head: () => ({
     meta: [
       {
-        "title": "DSCR Loans for LLCs | Investment Property Financing — Previse Mortgage LLC"
+        "title": "DSCR Loans for LLCs & Investors | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "DSCR Loans for LLCs | Investment Property Financing — Previse Mortgage LLC"
+        "content": "DSCR Loans for LLCs & Investors | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "DSCR Loans for LLCs | Investment Property Financing — Previse Mortgage LLC"
+        "content": "DSCR Loans for LLCs & Investors | Previse Mortgage"
       },
       {
         "name": "description",

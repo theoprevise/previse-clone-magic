@@ -5,15 +5,15 @@ export const Route = createFileRoute("/va-loans")({
   head: () => ({
     meta: [
       {
-        "title": "VA Loans Pennsylvania | Zero Down Military Home Loans | Previse Mortgage"
+        "title": "VA Loans in Pennsylvania, Zero Down | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "VA Loans Pennsylvania | Zero Down Military Home Loans | Previse Mortgage"
+        "content": "VA Loans in Pennsylvania, Zero Down | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "VA Loans Pennsylvania | Zero Down Military Home Loans | Previse Mortgage"
+        "content": "VA Loans in Pennsylvania, Zero Down | Previse Mortgage"
       },
       {
         "name": "description",

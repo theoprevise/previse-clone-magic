@@ -5,15 +5,15 @@ export const Route = createFileRoute("/usda-loans")({
   head: () => ({
     meta: [
       {
-        "title": "USDA Loans Pennsylvania | Zero Down Payment Rural Mortgages | Previse Mortgage"
+        "title": "USDA Loans in Pennsylvania, Zero Down | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "USDA Loans Pennsylvania | Zero Down Payment Rural Mortgages | Previse Mortgage"
+        "content": "USDA Loans in Pennsylvania, Zero Down | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "USDA Loans Pennsylvania | Zero Down Payment Rural Mortgages | Previse Mortgage"
+        "content": "USDA Loans in Pennsylvania, Zero Down | Previse Mortgage"
       },
       {
         "name": "description",

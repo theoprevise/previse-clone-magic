@@ -5,15 +5,15 @@ export const Route = createFileRoute("/credit-score-mortgage-tips")({
   head: () => ({
     meta: [
       {
-        "title": "Credit Score & Mortgage Approval Tips | Improve Your Score | Previse Mortgage"
+        "title": "Credit Score Tips for Mortgage Approval | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Credit Score & Mortgage Approval Tips | Improve Your Score | Previse Mortgage"
+        "content": "Credit Score Tips for Mortgage Approval | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Credit Score & Mortgage Approval Tips | Improve Your Score | Previse Mortgage"
+        "content": "Credit Score Tips for Mortgage Approval | Previse Mortgage"
       },
       {
         "name": "description",

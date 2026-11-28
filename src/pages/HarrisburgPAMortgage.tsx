@@ -15,7 +15,7 @@ const HarrisburgPAMortgage = () => {
   return (
     <div className="min-h-screen bg-primary">
       <SEOHead
-        title="Mortgage Lender in Harrisburg, PA | Home Loans Dauphin County | Previse Mortgage"
+        title="Harrisburg, PA Mortgage Lender & Loans | Previse Mortgage"
         description="Trusted mortgage lender serving Harrisburg, PA and the Greater Harrisburg area. FHA, conventional, USDA, and investment property loans with competitive rates and personalized service."
         keywords="mortgage lender Harrisburg PA, Harrisburg PA home loans, Dauphin County mortgage broker, mortgage rates Harrisburg Pennsylvania, home loans Harrisburg PA, FHA loans Harrisburg, first time homebuyer Harrisburg PA, refinance Harrisburg PA, Greater Harrisburg mortgage, Camp Hill PA mortgage"
         canonicalUrl="https://previsemortgage.com/mortgage-lender-harrisburg-pa"

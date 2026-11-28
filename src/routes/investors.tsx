@@ -5,15 +5,15 @@ export const Route = createFileRoute("/investors")({
   head: () => ({
     meta: [
       {
-        "title": "Real Estate Investor Loans | DSCR & Investment Property Financing | Previse Mortgage"
+        "title": "Real Estate Investor & DSCR Loans | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Real Estate Investor Loans | DSCR & Investment Property Financing | Previse Mortgage"
+        "content": "Real Estate Investor & DSCR Loans | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Real Estate Investor Loans | DSCR & Investment Property Financing | Previse Mortgage"
+        "content": "Real Estate Investor & DSCR Loans | Previse Mortgage"
       },
       {
         "name": "description",

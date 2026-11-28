@@ -5,15 +5,15 @@ export const Route = createFileRoute("/fha-loans")({
   head: () => ({
     meta: [
       {
-        "title": "FHA Loans Pennsylvania | Low Down Payment Mortgages | Previse Mortgage"
+        "title": "PA FHA Loans with Low Down Payments | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "FHA Loans Pennsylvania | Low Down Payment Mortgages | Previse Mortgage"
+        "content": "PA FHA Loans with Low Down Payments | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "FHA Loans Pennsylvania | Low Down Payment Mortgages | Previse Mortgage"
+        "content": "PA FHA Loans with Low Down Payments | Previse Mortgage"
       },
       {
         "name": "description",

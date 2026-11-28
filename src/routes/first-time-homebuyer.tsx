@@ -5,15 +5,15 @@ export const Route = createFileRoute("/first-time-homebuyer")({
   head: () => ({
     meta: [
       {
-        "title": "First-Time Homebuyer Guide | Steps to Buying Your First Home | Previse Mortgage"
+        "title": "First-Time Homebuyer Steps & Loans | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "First-Time Homebuyer Guide | Steps to Buying Your First Home | Previse Mortgage"
+        "content": "First-Time Homebuyer Steps & Loans | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "First-Time Homebuyer Guide | Steps to Buying Your First Home | Previse Mortgage"
+        "content": "First-Time Homebuyer Steps & Loans | Previse Mortgage"
       },
       {
         "name": "description",

@@ -43,7 +43,7 @@ const ConventionalLoans = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary via-primary-dark to-primary">
       <SEOHead 
-        title="Conventional Loans Pennsylvania | Competitive Mortgage Rates | Previse Mortgage"
+        title="Conventional Loans in Pennsylvania | Previse Mortgage"
         description="Conventional mortgage loans in Pennsylvania with competitive rates. No PMI with 20% down. Perfect for buyers with good credit. Get your rate quote today!"
         keywords="conventional loans, conventional mortgage, competitive mortgage rates, Pennsylvania mortgage, no PMI, 20% down payment"
         canonicalUrl="https://previsemortgage.com/conventional-loans"

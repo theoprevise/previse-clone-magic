@@ -5,15 +5,15 @@ export const Route = createFileRoute("/how-the-mortgage-process-works")({
   head: () => ({
     meta: [
       {
-        "title": "How the Mortgage Process Works | Step-by-Step Guide | Previse Mortgage"
+        "title": "Mortgage Process Explained Step by Step | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "How the Mortgage Process Works | Step-by-Step Guide | Previse Mortgage"
+        "content": "Mortgage Process Explained Step by Step | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "How the Mortgage Process Works | Step-by-Step Guide | Previse Mortgage"
+        "content": "Mortgage Process Explained Step by Step | Previse Mortgage"
       },
       {
         "name": "description",

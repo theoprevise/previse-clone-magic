@@ -5,15 +5,15 @@ export const Route = createFileRoute("/conventional-loans")({
   head: () => ({
     meta: [
       {
-        "title": "Conventional Loans Pennsylvania | Competitive Mortgage Rates | Previse Mortgage"
+        "title": "Conventional Loans in Pennsylvania | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Conventional Loans Pennsylvania | Competitive Mortgage Rates | Previse Mortgage"
+        "content": "Conventional Loans in Pennsylvania | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Conventional Loans Pennsylvania | Competitive Mortgage Rates | Previse Mortgage"
+        "content": "Conventional Loans in Pennsylvania | Previse Mortgage"
       },
       {
         "name": "description",

@@ -5,15 +5,15 @@ export const Route = createFileRoute("/refinance")({
   head: () => ({
     meta: [
       {
-        "title": "Refinance Your Mortgage in Pennsylvania | Lower Rates | Previse Mortgage"
+        "title": "Mortgage Refinance in Pennsylvania | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Refinance Your Mortgage in Pennsylvania | Lower Rates | Previse Mortgage"
+        "content": "Mortgage Refinance in Pennsylvania | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Refinance Your Mortgage in Pennsylvania | Lower Rates | Previse Mortgage"
+        "content": "Mortgage Refinance in Pennsylvania | Previse Mortgage"
       },
       {
         "name": "description",

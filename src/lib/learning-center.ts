@@ -36,7 +36,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: "what-is-a-dscr-loan-pennsylvania",
     category: "real-estate-investing",
-    title: "What Is a DSCR Loan and How Does It Work in Pennsylvania? | Previse Mortgage",
+    title: "What Is a DSCR Loan? How It Works in PA | Previse Mortgage",
     description: "Learn how DSCR loans qualify Pennsylvania rental properties on rental income instead of tax returns, how the ratio is calculated, and who they fit.",
     h1: "What Is a DSCR Loan and How Does It Work in Pennsylvania?",
     answer:
@@ -100,7 +100,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: "first-time-homebuyer-mortgage-york-county-pa",
     category: "homebuying",
-    title: "How First-Time Buyers Qualify for a Mortgage in York County, PA | Previse Mortgage",
+    title: "York County First-Time Buyer Mortgages | Previse Mortgage",
     description: "What first-time homebuyers in York County, PA need to qualify: credit, income, debt-to-income, down payment options, and local programs to ask about.",
     h1: "How Can First-Time Homebuyers Qualify for a Mortgage in York County, PA?",
     answer:
@@ -163,7 +163,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: "self-employed-mortgage-options",
     category: "self-employed",
-    title: "Mortgage Options for Self-Employed Borrowers | Bank Statement & More | Previse Mortgage",
+    title: "Self-Employed & Bank Statement Loans | Previse Mortgage",
     description: "Compare mortgage options for self-employed borrowers: conventional with tax returns, bank statement loans, 1099, P&L and asset-based programs, plus DSCR for rentals.",
     h1: "What Mortgage Options Are Available to Self-Employed Borrowers?",
     answer:
@@ -226,7 +226,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: "fha-vs-conventional-mortgage",
     category: "homebuying",
-    title: "FHA vs. Conventional Mortgage: Key Differences Explained | Previse Mortgage",
+    title: "FHA vs. Conventional Loans Explained | Previse Mortgage",
     description: "Compare FHA and conventional mortgages: down payment, credit, mortgage insurance, loan limits and property rules, so you can see which may fit you.",
     h1: "What Is the Difference Between FHA and Conventional Mortgages?",
     answer:
@@ -282,7 +282,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: "how-to-finance-a-rental-property-in-pennsylvania",
     category: "real-estate-investing",
-    title: "How to Finance a Rental Property in Pennsylvania | Loan Options | Previse Mortgage",
+    title: "How to Finance a Rental Property in PA | Previse Mortgage",
     description: "Ways to finance a Pennsylvania rental property: conventional investment loans, DSCR loans, owner-occupied multi-unit, cash-out refinance and portfolio loans.",
     h1: "How Can I Finance a Rental Property in Pennsylvania?",
     answer:

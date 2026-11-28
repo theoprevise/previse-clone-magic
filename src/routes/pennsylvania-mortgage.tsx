@@ -5,15 +5,15 @@ export const Route = createFileRoute("/pennsylvania-mortgage")({
   head: () => ({
     meta: [
       {
-        "title": "Pennsylvania Mortgage Lender | PA Home Loans | Previse Mortgage"
+        "title": "Pennsylvania Mortgage Lender & Loans | Previse Mortgage"
       },
       {
         "property": "og:title",
-        "content": "Pennsylvania Mortgage Lender | PA Home Loans | Previse Mortgage"
+        "content": "Pennsylvania Mortgage Lender & Loans | Previse Mortgage"
       },
       {
         "name": "twitter:title",
-        "content": "Pennsylvania Mortgage Lender | PA Home Loans | Previse Mortgage"
+        "content": "Pennsylvania Mortgage Lender & Loans | Previse Mortgage"
       },
       {
         "name": "description",

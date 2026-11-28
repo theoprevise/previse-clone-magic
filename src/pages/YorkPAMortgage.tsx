@@ -15,7 +15,7 @@ const YorkPAMortgage = () => {
   return (
     <div className="min-h-screen bg-primary">
       <SEOHead
-        title="Mortgage Lender in York, PA | Home Loans York County | Previse Mortgage"
+        title="York, PA Mortgage Lender & Home Loans | Previse Mortgage"
         description="Local mortgage lender serving York, PA and York County. FHA, conventional, USDA, and investment property loans with competitive rates. Based in nearby Spring Grove, PA."
         keywords="mortgage lender York PA, York PA home loans, York County mortgage broker, mortgage rates York Pennsylvania, Spring Grove PA mortgage, home loans York County PA, FHA loans York PA, first time homebuyer York PA, refinance York PA, USDA loans York County"
         canonicalUrl="https://previsemortgage.com/mortgage-lender-york-pa"

@@ -40,7 +40,7 @@ const NationwideInvestmentLoans = () => {
           </div>
           <Card className="p-6 bg-card/95">
             <h2 className="text-xl font-bold mb-4">Get Investment Loan Options</h2>
-            <UnifiedLeadForm source="nationwide_investment_loans" campaignType="dscr_investment_loan" eventName="Investment Loan Interest - Nationwide Page" showAddress={false} buttonText="Get My Loan Options" />
+            <UnifiedLeadForm source="nationwide_investment_loans" campaignType="dscr_investment_loan" eventName="Investment Loan Interest - Nationwide Page" showAddress={false} investorDeal buttonText="Request a Deal Review" />
           </Card>
         </div>
       </section>

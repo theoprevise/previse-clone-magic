@@ -10,3 +10,4 @@
 - The root head owns the single FinancialService business identity; page schemas reference its stable ID rather than appending competing business entities after hydration.
 - The rates page uses a dated, source-linked PMMS snapshot module rather than fabricated product quotes/APRs; explicit attribution keeps market averages separate from lender offers.
 - Lead phone numbers are validated as US-only by `src/lib/us-phone.ts` in every form, and `send-to-zapier` repeats the same check inline — foreign numbers must be refused even if a form is bypassed; keep both lists in sync.
+- Investor forms pass `investorDeal` to UnifiedLeadForm; deal fields are validated by `src/lib/investor-deal.ts` and saved into existing `leads.state`/`leads.notes` plus a `deal_details` object forwarded to Zapier — no schema change needed.

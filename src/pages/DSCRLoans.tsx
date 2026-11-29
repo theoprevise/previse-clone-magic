@@ -64,7 +64,7 @@ const DSCRLoans = () => {
           </div>
           <Card className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8">
             <h2 className="text-xl font-bold text-white mb-4 text-center">Get a DSCR Investment Property Quote</h2>
-            <UnifiedLeadForm source="loan_page_dscr_investor" campaignType="dscr_investment_loan" eventName="DSCR Loan Interest - Investment Property" showAddress={false} buttonText="Explore DSCR Loan Options" />
+            <UnifiedLeadForm source="loan_page_dscr_investor" campaignType="dscr_investment_loan" eventName="DSCR Loan Interest - Investment Property" showAddress={false} investorDeal buttonText="Request a Deal Review" />
           </Card>
         </div>
       </section>
@@ -173,7 +173,7 @@ const DSCRLoans = () => {
           <Card className="bg-gradient-to-r from-accent/20 to-secondary/20 border border-accent/30 p-10 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Explore LLC Investment Property Financing</h2>
             <p className="text-white/80 mb-8 max-w-2xl mx-auto">Talk with Previse about your property, entity and goals. No obligation.</p>
-            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild><Link to="/schedule">Talk to a DSCR Specialist <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
+            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild><Link to="/schedule">Schedule an Investor Financing Call <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
             <p className="text-white/50 text-xs mt-8 max-w-3xl mx-auto">{BROKER_STATEMENT}</p>
           </Card>
         </div>

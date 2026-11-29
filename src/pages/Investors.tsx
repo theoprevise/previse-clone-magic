@@ -43,7 +43,7 @@ const investorPrograms = [
     title: "Portfolio Loans",
     description: "Consolidate multiple properties under one loan for simplified management.",
     highlights: ["Multiple properties", "Streamlined payments", "Flexible terms"],
-    path: "",
+    path: "/real-estate-investment-loans",
     featured: false
   },
   {
@@ -51,7 +51,7 @@ const investorPrograms = [
     title: "Bank Statement Loans",
     description: "For self-employed investors who show income through bank deposits, not tax returns.",
     highlights: ["12-24 month statements", "Self-employed friendly", "Competitive rates"],
-    path: "",
+    path: "/mortgage-solutions",
     featured: false
   }
 ];
@@ -137,13 +137,14 @@ const Investors = () => {
 
             {/* Lead Capture Form */}
             <Card className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8">
-              <h2 className="text-xl font-bold text-white mb-4 text-center">Get Your Investor Loan Quote</h2>
+              <h2 className="text-xl font-bold text-white mb-4 text-center">Request a Deal Review</h2>
               <UnifiedLeadForm 
                 source="investors_landing_page"
                 campaignType="investor_financing"
                 eventName="Investor Loan Interest"
                 showAddress={false}
-                buttonText="Get My Quote"
+                investorDeal
+                buttonText="Request a Deal Review"
               />
             </Card>
           </div>
@@ -310,7 +311,7 @@ const Investors = () => {
                 className="border-white/30 text-white hover:bg-white/10"
                 asChild
               >
-                <Link to="/schedule">Schedule a Call with an Investor Loan Specialist</Link>
+                <Link to="/schedule">Schedule an Investor Financing Call</Link>
               </Button>
             </div>
           </Card>

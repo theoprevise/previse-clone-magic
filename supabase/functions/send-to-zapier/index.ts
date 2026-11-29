@@ -49,6 +49,8 @@ interface LeadData {
   city?: string;
   state?: string;
   zip_code?: string;
+  notes?: string;
+  deal_details?: Record<string, unknown>;
 }
 
 serve(async (req) => {
@@ -118,6 +120,8 @@ serve(async (req) => {
           utm_campaign: incoming.utm_campaign ?? null,
           event_name: incoming.event_name ?? null,
           address: incoming.address ?? null,
+          state: typeof incoming.state === "string" ? incoming.state.slice(0, 50) : null,
+          notes: typeof incoming.notes === "string" ? incoming.notes.slice(0, 1000) : null,
           source: incoming.source ?? "landing_page",
           zapier_synced: false,
           sms_opt_in: incoming.sms_opt_in === true,

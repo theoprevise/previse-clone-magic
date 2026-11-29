@@ -36,7 +36,7 @@ const InvestorResources = ({ exclude }: { exclude: string }) => (
       </div>
       <p className="text-white/80 text-center mt-8">
         Have a specific property in mind?{" "}
-        <Link to="/schedule" className="text-accent underline font-semibold">Schedule a call with an investor loan specialist</Link>.
+        <Link to="/schedule" className="text-accent underline font-semibold">Schedule an investor financing call</Link>.
       </p>
     </div>
   </section>

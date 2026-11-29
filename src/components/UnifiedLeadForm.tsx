@@ -10,6 +10,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { trackLead } from '@/lib/tracking';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import { z } from 'zod';
+import { INVESTMENT_STATES } from '@/lib/service-areas';
+import { dealSchema, DEAL_TRANSACTION_TYPES, DEAL_PROPERTY_TYPES, formatDealNotes, type DealFields } from '@/lib/investor-deal';
 
 const leadSchema = z.object({
   first_name: z.string().trim().min(1, "First name is required").max(50, "First name too long"),
@@ -32,6 +34,8 @@ interface UnifiedLeadFormProps {
   successRedirectPath?: string;
   onSuccess?: () => void;
   className?: string;
+  /** Show the investor deal-review fields (state, transaction, property, value, loan amount, rent). */
+  investorDeal?: boolean;
 }
 
 export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
@@ -45,6 +49,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
   successRedirectPath,
   onSuccess,
   className = "",
+  investorDeal = false,
 }) => {
   const effectiveShowAddress = showAddress || showAddressField;
   const effectiveButtonText = buttonText || submitButtonText;
@@ -63,6 +68,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
     phone: '',
     address: '',
   });
+  const [deal, setDeal] = useState<DealFields>({ state: '', transaction_type: '', property_type: '', estimated_value: '', loan_amount: '', monthly_rent: '' });
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -95,6 +101,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
 
     try {
       leadSchema.parse(formData);
+      if (investorDeal) dealSchema.parse(deal);
       // Valid — go to OTP step
       void handlePhoneVerified();
     } catch (error) {
@@ -131,6 +138,10 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
         utm_source: utmParams.utm_source || null,
         utm_medium: utmParams.utm_medium || null,
         utm_campaign: utmParams.utm_campaign || null,
+        ...(investorDeal ? (() => {
+          const d = dealSchema.parse(deal);
+          return { state: d.state, notes: formatDealNotes(d), deal_details: d };
+        })() : {}),
         sms_opt_in: consent,
         sms_consent_text: consent ? "Yes, text me updates about my inquiry. (Message & data rates may apply; reply STOP to opt out.)" : null,
         sms_consent_page: window.location.href,
@@ -166,6 +177,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
 
       setFormData({ first_name: '', last_name: '', email: '', phone: '', address: '' });
       setConsent(false);
+      setDeal({ state: '', transaction_type: '', property_type: '', estimated_value: '', loan_amount: '', monthly_rent: '' });
       setStep('form');
       setPhoneVerified(false);
 
@@ -275,6 +287,51 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
             className={`bg-background/50 border-border ${errors['address'] ? 'border-destructive' : ''}`}
           />
           {errors['address'] && <p className="text-sm text-destructive">{errors['address']}</p>}
+        </div>
+      )}
+
+      {investorDeal && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {([
+              ['state', 'Property State *', INVESTMENT_STATES],
+              ['transaction_type', 'Transaction Type *', DEAL_TRANSACTION_TYPES],
+              ['property_type', 'Property Type *', DEAL_PROPERTY_TYPES],
+            ] as const).map(([key, label, opts]) => (
+              <div key={key} className="space-y-2">
+                <Label htmlFor={`deal_${key}`} className="text-foreground">{label}</Label>
+                <select
+                  id={`deal_${key}`}
+                  value={deal[key]}
+                  onChange={(e) => { setDeal(prev => ({ ...prev, [key]: e.target.value })); setErrors(prev => ({ ...prev, [key]: '' })); }}
+                  className={`flex h-10 w-full rounded-md border bg-background/50 px-3 py-2 text-sm text-foreground ${errors[key] ? 'border-destructive' : 'border-border'}`}
+                >
+                  <option value="">Select…</option>
+                  {opts.map((o) => <option key={o} value={o}>{o}</option>)}
+                </select>
+                {errors[key] && <p className="text-sm text-destructive">{errors[key]}</p>}
+              </div>
+            ))}
+            {([
+              ['estimated_value', 'Estimated Property Value *', '400000'],
+              ['loan_amount', 'Requested Loan Amount * ($250K min.)', '300000'],
+              ['monthly_rent', 'Monthly Rent (optional)', '3200'],
+            ] as const).map(([key, label, ph]) => (
+              <div key={key} className="space-y-2">
+                <Label htmlFor={`deal_${key}`} className="text-foreground">{label}</Label>
+                <Input
+                  id={`deal_${key}`}
+                  inputMode="numeric"
+                  value={deal[key]}
+                  onChange={(e) => { setDeal(prev => ({ ...prev, [key]: e.target.value })); setErrors(prev => ({ ...prev, [key]: '' })); }}
+                  placeholder={`$${Number(ph).toLocaleString('en-US')}`}
+                  className={`bg-background/50 border-border ${errors[key] ? 'border-destructive' : ''}`}
+                />
+                {errors[key] && <p className="text-sm text-destructive">{errors[key]}</p>}
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground">Please don't include your SSN, date of birth or bank account details.</p>
         </div>
       )}
 

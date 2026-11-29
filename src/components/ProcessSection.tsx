@@ -1,3 +1,4 @@
+import { Link } from "@/lib/router-compat";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { FileSearch, Calculator, CheckCircle, Key, Clock, Zap, Timer, TrendingUp, BarChart3 } from "lucide-react";
@@ -121,11 +122,11 @@ const ProcessSection = () => {
               Whether you're buying, refinancing, or investing — Previse Mortgage delivers fast closings backed by thorough upfront work.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg shadow-accent/25">
-                Start My Application
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg shadow-accent/25">
+                <a href="https://previsemortgage.my1003app.com" target="_blank" rel="noopener noreferrer">Start My Application</a>
               </Button>
-              <Button size="lg" variant="outline" className="border-accent/50 text-accent hover:bg-accent/10 hover:text-accent">
-                Schedule a Planning Session
+              <Button asChild size="lg" variant="outline" className="border-accent/50 text-accent hover:bg-accent/10 hover:text-accent">
+                <Link to="/schedule">Schedule a Planning Session</Link>
               </Button>
             </div>
           </div>

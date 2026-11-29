@@ -95,7 +95,7 @@ const DSCRLoanGuideThankYou = () => {
                   onClick={() => navigate('/dscr-loans')}
                 >
                   <Building2 className="mr-2 h-5 w-5" />
-                  Explore DSCR Loan Options
+                  Request a Deal Review
                 </Button>
               </CardContent>
             </Card>

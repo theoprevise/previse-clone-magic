@@ -166,6 +166,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
           form: campaignType || 'unified_lead_form',
           source: source || 'landing_page',
           utm_source: utmParams.utm_source || '',
+          utm_medium: utmParams.utm_medium || '',
           utm_campaign: utmParams.utm_campaign || '',
         }
       );

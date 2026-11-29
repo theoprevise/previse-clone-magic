@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { trackLead } from '@/lib/tracking';
+import { getUtmParams } from '@/lib/utm';
 import { useToast } from '@/hooks/use-toast';
 
 const ContactSection = () => {
@@ -32,6 +33,7 @@ const ContactSection = () => {
 
     setIsSubmitting(true);
     try {
+      const utm = getUtmParams();
       const nameParts = formData.name.trim().split(' ');
       const firstName = nameParts[0] || formData.name;
       const lastName = nameParts.slice(1).join(' ') || '';
@@ -45,13 +47,16 @@ const ContactSection = () => {
           campaign_type: 'contact_page',
           event_name: 'Contact Form Submission',
           notes: formData.message || null,
+          utm_source: utm.utm_source || null,
+          utm_medium: utm.utm_medium || null,
+          utm_campaign: utm.utm_campaign || null,
           ...smsConsentFields(smsConsent),
         },
       });
       if (error) throw error;
       await trackLead(
         { email: formData.email, phone: formData.phone, first_name: firstName, last_name: lastName },
-        { form: 'contact_section_form' }
+        { form: 'contact_section_form', ...utm }
       );
       setStep('done');
       toast({ title: "Message sent!", description: "We'll be in touch within 24 hours." });

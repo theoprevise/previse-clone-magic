@@ -5,6 +5,7 @@ import { useNavigate, Link } from '@/lib/router-compat';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { trackLead } from '@/lib/tracking';
+import { getUtmParams } from '@/lib/utm';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -50,6 +51,7 @@ const HeroLeadForm = () => {
     setStep('submitting');
     setIsSubmitting(true);
     try {
+      const utm = getUtmParams();
       const leadData = {
         first_name: formData.firstName,
         last_name: formData.lastName,
@@ -58,13 +60,16 @@ const HeroLeadForm = () => {
         campaign_type: 'homepage_hero_form',
         event_name: `Interest: ${formData.helpType || 'General Inquiry'}`,
         source: 'homepage_hero_contact_form',
+        utm_source: utm.utm_source || null,
+        utm_medium: utm.utm_medium || null,
+        utm_campaign: utm.utm_campaign || null,
         ...smsConsentFields(smsConsent),
       };
       const { error } = await supabase.functions.invoke('send-to-zapier', { body: leadData });
       if (error) throw error;
       await trackLead(
         { email: formData.email, phone: formData.phone, first_name: formData.firstName, last_name: formData.lastName },
-        { form: 'homepage_hero_form', interest: formData.helpType || 'general' }
+        { form: 'homepage_hero_form', interest: formData.helpType || 'general', ...utm }
       );
       toast({ title: "Thank you!", description: "We'll be in touch shortly." });
       setFormData({ firstName: '', lastName: '', phone: '', email: '', helpType: '' });

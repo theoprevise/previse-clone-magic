@@ -12,6 +12,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LeadCapturePopup from "@/components/LeadCapturePopup";
 import CookieConsent from "@/components/CookieConsent";
 import FloatingReviews from "@/components/FloatingReviews";
+import ApplicationStartTracker from "@/components/ApplicationStartTracker";
 import NotFound from "@/pages/NotFound";
 import { BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA, serializeSchema } from "@/lib/business-schema";
 
@@ -133,7 +134,8 @@ function RootComponent() {
           <ScrollToTop />
           <ConditionalLeadPopup />
           <CookieConsent />
-          <FloatingReviews />
+          <ApplicationStartTracker />
+        <FloatingReviews />
           <Outlet />
         </TooltipProvider>
       </AuthProvider>

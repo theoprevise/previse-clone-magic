@@ -98,7 +98,7 @@ const HomeLoansContent = () => {
 
             <div className="text-center mt-12">
               <Link
-                to="/pre-qualify"
+                to="/real-estate-investment-loans"
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent-light hover:from-accent-light hover:to-accent text-primary px-8 py-4 rounded-full text-lg font-bold shadow-2xl hover:shadow-accent/25 transition-all duration-300 transform hover:-translate-y-1"
               >
                 Explore Investment Loan Options

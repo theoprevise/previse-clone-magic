@@ -126,7 +126,7 @@ const DSCRLoans = () => {
         </div>
         <div className="text-center mt-8">
           <a href="https://previsemortgage.my1003app.com" target="_blank" rel="noopener noreferrer">
-            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Finance Your Next Rental Property <ArrowRight className="ml-2 h-5 w-5" /></Button>
+            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Start Your Investor Application <ArrowRight className="ml-2 h-5 w-5" /></Button>
           </a>
         </div>
       </section>

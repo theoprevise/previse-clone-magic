@@ -1,3 +1,4 @@
+import { Link } from "@/lib/router-compat";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -36,6 +37,12 @@ const PreQualify = () => {
                 Our pre-qualification calculator gives you an instant estimate of your 
                 buying power based on your income, debts, and credit profile.
               </p>
+              <div className="mb-8 rounded-xl border border-accent/40 bg-accent/10 p-4 text-sm text-white/90 text-left">
+                <strong className="text-white">Financing a rental or investment property?</strong> This calculator is for buying a home you'll live in. Investor loans like DSCR are reviewed on the property's rent, not your personal income.{" "}
+                <Link to="/dscr-loans" className="font-semibold text-accent underline">Request a Deal Review</Link>
+                {" "}or{" "}
+                <Link to="/schedule" className="font-semibold text-accent underline">Schedule an Investor Financing Call</Link>.
+              </div>
               
               <div className="space-y-4 mb-8">
                 {[

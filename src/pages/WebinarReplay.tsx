@@ -206,7 +206,7 @@ const WebinarReplay = () => {
                 size="lg" 
                 variant="outline"
                 className="border-white/30 text-white hover:bg-white/10"
-                onClick={() => navigate('/application/conventional')}
+                onClick={() => { window.location.href = 'https://previsemortgage.my1003app.com'; }}
               >
                 Start Application
               </Button>

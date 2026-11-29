@@ -1,30 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import Application from "@/pages/Application";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Formal applications live only in the external 1003 portal; old /application links forward there.
 export const Route = createFileRoute("/application/$loanType")({
-  head: () => ({
-    meta: [
-      {
-        "title": "Mortgage Application | Previse Mortgage"
-      },
-      {
-        "property": "og:title",
-        "content": "Mortgage Application | Previse Mortgage"
-      },
-      {
-        "name": "twitter:title",
-        "content": "Mortgage Application | Previse Mortgage"
-      },
-      {
-        "property": "og:type",
-        "content": "website"
-      },
-      {
-        "name": "robots",
-        "content": "noindex, nofollow"
-      }
-    ],
-    links: [],
-  }),
-  component: Application,
+  beforeLoad: () => {
+    throw redirect({ href: "https://previsemortgage.my1003app.com", statusCode: 301 });
+  },
 });

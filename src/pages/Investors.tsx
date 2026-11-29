@@ -26,7 +26,7 @@ const investorPrograms = [
     icon: Building2,
     title: "DSCR Loans",
     description: "Qualify using rental income, not personal income. No W-2s or tax returns required.",
-    highlights: ["Up to 80% LTV", "No income verification", "Fast closings"],
+    highlights: ["Up to 80% LTV", "No income verification", "As fast as 21 days"],
     path: "/dscr-loans",
     featured: true
   },
@@ -34,7 +34,7 @@ const investorPrograms = [
     icon: RefreshCcw,
     title: "Cash-Out Refinance",
     description: "Access equity from existing properties to fund new investments or renovations.",
-    highlights: ["Pull equity for new deals", "Competitive rates", "15-30 day closings"],
+    highlights: ["Pull equity for new deals", "Competitive rates", "As fast as 21 days"],
     path: "/refinance",
     featured: false
   },
@@ -69,8 +69,8 @@ const investorBenefits = [
   },
   {
     icon: Calculator,
-    title: "Quick Closings",
-    description: "Streamlined process for faster closings, subject to credit approval"
+    title: "Efficient Process",
+    description: "Closings as fast as 21 days on well-documented files; timelines vary and are subject to credit approval"
   },
   {
     icon: PiggyBank,
@@ -130,7 +130,7 @@ const Investors = () => {
                   $250K+ Loan Amounts
                 </span>
                 <span className="px-4 py-2 bg-accent/10 border border-accent/20 rounded-full text-accent text-sm font-medium">
-                  Fast 21-Day Closings
+                  Closings as Fast as 21 Days
                 </span>
               </div>
             </div>
@@ -291,7 +291,7 @@ const Investors = () => {
               Ready to Grow Your Portfolio?
             </h2>
             <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-              Speak with an investor loan specialist today. Get pre-approved quickly and close faster.
+              Speak with an investor loan specialist today. Request a deal review and get clear next steps for your property.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <Button 

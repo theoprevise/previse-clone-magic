@@ -119,7 +119,7 @@ const ProcessSection = () => {
               Ready to Close Fast — Without the Stress?
             </h3>
             <p className="text-white/70 text-sm mb-5">
-              Whether you're buying, refinancing, or investing — Previse Mortgage delivers fast closings backed by thorough upfront work.
+              Whether you're buying, refinancing, or investing — Previse Mortgage aims for closings as fast as 21 days, backed by thorough upfront work. Timelines vary by file.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold shadow-lg shadow-accent/25">

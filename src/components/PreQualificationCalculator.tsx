@@ -1,3 +1,4 @@
+import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import { useState } from 'react';
 import { Link } from '@/lib/router-compat';
@@ -6,7 +7,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
-import { Checkbox } from '@/components/ui/checkbox';
 import { 
   Calculator, DollarSign, CreditCard, Briefcase, Home,
   CheckCircle, AlertCircle, ArrowRight, ArrowLeft
@@ -81,7 +81,6 @@ const PreQualificationCalculator = () => {
     if (!formData.lastName.trim()) newErrors['lastName'] = 'Required';
     if (!formData.email.trim()) newErrors['email'] = 'Required';
     if (!normalizeUSPhone(formData.phone)) newErrors['phone'] = US_PHONE_ERROR;
-    if (!formData.consent) newErrors['consent'] = 'Please agree to continue';
     if (Object.keys(newErrors).length > 0) { setContactErrors(newErrors); return; }
     void handlePhoneVerified();
   };
@@ -98,9 +97,7 @@ const PreQualificationCalculator = () => {
           source: 'prequalification_calculator_tool',
           campaign_type: 'mortgage_calculator',
           event_name: `PreQual Calculator: Income $${formData.annualIncome}, Credit ${formData.creditScore}, Down $${formData.downPayment}`,
-          sms_opt_in: formData.consent,
-          sms_consent_text: formData.consent ? "I consent to receive calls, emails, and SMS/text messages from Previse Mortgage. Message and data rates may apply. Reply STOP to opt out. View our Privacy Policy." : null,
-          sms_consent_page: window.location.href,
+          ...smsConsentFields(formData.consent),
         },
       });
       if (error) throw error;
@@ -213,13 +210,8 @@ const PreQualificationCalculator = () => {
               <Input id="phone" name="phone" type="tel" placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} value={formData.phone} onChange={handleChange} className={contactErrors['phone'] ? 'border-destructive' : ''} />
               {contactErrors['phone'] && <p className="text-xs text-destructive mt-1">{contactErrors['phone']}</p>}
             </div>
-            <div className="flex items-start gap-2 pt-2">
-              <Checkbox id="consent" checked={formData.consent} onCheckedChange={(checked) => setFormData(prev => ({ ...prev, consent: checked as boolean }))} className="mt-0.5" />
-              <label htmlFor="consent" className="text-xs text-muted-foreground leading-relaxed cursor-pointer">
-                I consent to receive calls, emails, and SMS/text messages from Previse Mortgage. Message and data rates may apply. Reply STOP to opt out. View our <Link to="/privacy-policy" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>. *
-              </label>
-            </div>
-            {contactErrors['consent'] && <p className="text-xs text-destructive">{contactErrors['consent']}</p>}
+            <SmsConsentCheckbox checked={formData.consent} onChange={(checked) => setFormData(prev => ({ ...prev, consent: checked }))} className="pt-2" />
+            <p className="text-xs text-muted-foreground leading-relaxed">By submitting, you agree to be contacted by Previse Mortgage LLC by phone or email about your inquiry. Texting is optional. View our <Link to="/privacy-policy" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.</p>
           </div>
         );
       case 5:

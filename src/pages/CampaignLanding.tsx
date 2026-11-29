@@ -80,7 +80,7 @@ const CampaignLanding = () => {
                   "No obligation consultation",
                   "Competitive rates from multiple lenders",
                   "Personalized loan options",
-                  "Fast closing times"
+                  "Closings as fast as 21 days"
                 ].map((benefit, idx) => (
                   <li key={idx} className="flex items-center gap-3 text-white/90">
                     <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0" />

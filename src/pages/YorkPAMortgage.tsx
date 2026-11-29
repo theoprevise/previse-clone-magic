@@ -22,7 +22,7 @@ const YorkPAMortgage = () => {
       />
       <StructuredData type="webpage" data={{
         title: "Mortgage Lender in York, PA | Home Loans York County",
-        description: "Local mortgage lender serving York, PA and York County with competitive rates and fast closings.",
+        description: "Local mortgage lender serving York, PA and York County with competitive rates and closings as fast as 21 days.",
         url: "https://previsemortgage.com/mortgage-lender-york-pa"
       }} />
       <Header />

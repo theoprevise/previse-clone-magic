@@ -39,7 +39,7 @@ const PennsylvaniaMortgage = () => {
               Your Trusted Pennsylvania <span className="text-accent">Mortgage Lender</span>
             </h1>
             <p className="text-xl text-white/80 mb-8 max-w-3xl mx-auto">
-              Serving homebuyers and investors across every county in the Commonwealth of Pennsylvania with competitive rates, fast closings, and expert guidance from application to closing day.
+              Serving homebuyers and investors across every county in the Commonwealth of Pennsylvania with competitive rates, closings as fast as 21 days, and expert guidance from application to closing day.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/pre-qualify">

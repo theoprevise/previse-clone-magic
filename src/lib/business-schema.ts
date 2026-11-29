@@ -84,7 +84,7 @@ export const BUSINESS_SCHEMA = {
   "knowsAbout": [
     "Closings as fast as 21 days on qualified purchase loans",
     "Digital Application & E-Closing",
-    "Proactive Communication — weekly updates, 24-hour response guarantee",
+    "Proactive Communication — weekly updates, responses typically within one business day",
     "Transparent Low-Fee Broker Pricing",
     "AI-Enhanced Mortgage Processing",
     "Hybrid Digital + Human Support",

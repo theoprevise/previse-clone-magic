@@ -173,7 +173,7 @@ const DSCRLoans = () => {
           <Card className="bg-gradient-to-r from-accent/20 to-secondary/20 border border-accent/30 p-10 text-center">
             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Explore LLC Investment Property Financing</h2>
             <p className="text-white/80 mb-8 max-w-2xl mx-auto">Talk with Previse about your property, entity and goals. No obligation.</p>
-            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild><Link to="/schedule">Schedule an Investor Financing Call <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
+            <Button size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-primary-dark" asChild><Link to="/schedule">Schedule an Investor Financing Call <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
             <p className="text-white/50 text-xs mt-8 max-w-3xl mx-auto">{BROKER_STATEMENT}</p>
           </Card>
         </div>

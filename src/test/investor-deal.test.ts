@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { dealSchema } from '@/lib/investor-deal';
 
-const base = { state: 'Texas', transaction_type: 'Purchase', property_type: '2-4 Unit', estimated_value: '400000', loan_amount: '250000', monthly_rent: '' };
+const base = { state: 'Texas', transaction_type: 'Purchase', property_type: '2–4 Units', estimated_value: '400000', loan_amount: '250000', monthly_rent: '' };
 
 describe('investor deal review', () => {
   it('accepts the $250K minimum loan', () => { expect(dealSchema.safeParse(base).success).toBe(true); });

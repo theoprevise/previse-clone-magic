@@ -11,7 +11,7 @@ import { trackLead } from '@/lib/tracking';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 import { z } from 'zod';
 import { INVESTMENT_STATES } from '@/lib/service-areas';
-import { dealSchema, DEAL_TRANSACTION_TYPES, DEAL_PROPERTY_TYPES, formatDealNotes, type DealFields } from '@/lib/investor-deal';
+import { dealSchema, DEAL_TRANSACTION_TYPES, DEAL_PROPERTY_TYPES, formatDealNotes, formatCurrencyInput, type DealFields } from '@/lib/investor-deal';
 
 const leadSchema = z.object({
   first_name: z.string().trim().min(1, "First name is required").max(50, "First name too long"),
@@ -313,9 +313,9 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
               </div>
             ))}
             {([
-              ['estimated_value', 'Estimated Property Value *', '400000'],
-              ['loan_amount', 'Requested Loan Amount * ($250K min.)', '300000'],
-              ['monthly_rent', 'Monthly Rent (optional)', '3200'],
+              ['estimated_value', 'Estimated Property Value / Purchase Price *', '400000'],
+              ['loan_amount', 'Target Loan Amount * (min. $250,000)', '250000'],
+              ['monthly_rent', 'Estimated Monthly Rent [Optional]', '3000'],
             ] as const).map(([key, label, ph]) => (
               <div key={key} className="space-y-2">
                 <Label htmlFor={`deal_${key}`} className="text-foreground">{label}</Label>
@@ -323,7 +323,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
                   id={`deal_${key}`}
                   inputMode="numeric"
                   value={deal[key]}
-                  onChange={(e) => { setDeal(prev => ({ ...prev, [key]: e.target.value })); setErrors(prev => ({ ...prev, [key]: '' })); }}
+                  onChange={(e) => { setDeal(prev => ({ ...prev, [key]: formatCurrencyInput(e.target.value) })); setErrors(prev => ({ ...prev, [key]: '' })); }}
                   placeholder={`$${Number(ph).toLocaleString('en-US')}`}
                   className={`bg-background/50 border-border ${errors[key] ? 'border-destructive' : ''}`}
                 />
@@ -357,6 +357,11 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
       >
         {effectiveButtonText}
       </Button>
+      {investorDeal && (
+        <Button asChild variant="outline" className="w-full border-white text-white bg-transparent hover:bg-white hover:text-primary-dark font-semibold py-3">
+          <Link to="/schedule">Schedule an Investor Financing Call</Link>
+        </Button>
+      )}
     </form>
   );
 };

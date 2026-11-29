@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { INVESTMENT_STATES } from './service-areas';
 
 export const DEAL_TRANSACTION_TYPES = ['Purchase', 'Rate/Term Refinance', 'Cash-Out Refinance'] as const;
-export const DEAL_PROPERTY_TYPES = ['Single-Family', '2-4 Unit', 'Multifamily (5+)', 'Condo/Townhome', 'Short-Term Rental', 'Mixed-Use'] as const;
+export const DEAL_PROPERTY_TYPES = ['Single-Family Rental', '2–4 Units', 'Multifamily 5+', 'Short-Term / Airbnb'] as const;
 export const MIN_INVESTOR_LOAN = 250_000;
 
 const money = (v: string) => Number(v.replace(/[$,\s]/g, ''));
@@ -30,3 +30,9 @@ const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 export const formatDealNotes = (d: DealDetails) =>
   `Deal review: ${d.transaction_type} | ${d.property_type} | ${d.state} | Value ${usd(d.estimated_value)} | Loan ${usd(d.loan_amount)}` +
   (d.monthly_rent !== null ? ` | Rent ${usd(d.monthly_rent)}/mo` : '');
+
+/** Formats typed digits as currency, e.g. "400000" -> "$400,000". */
+export const formatCurrencyInput = (v: string) => {
+  const digits = v.replace(/\D/g, '').slice(0, 10);
+  return digits ? `$${Number(digits).toLocaleString('en-US')}` : '';
+};

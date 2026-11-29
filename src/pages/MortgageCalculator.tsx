@@ -1,4 +1,5 @@
 import SEOHead from "@/components/SEOHead";
+import { estimateDscr, type DscrResult } from '@/lib/dscr';
 import { useState } from "react";
 import { useNavigate } from "@/lib/router-compat";
 import { Calculator, DollarSign, Home, RefreshCw, ArrowLeft, Building2 } from "lucide-react";
@@ -45,11 +46,8 @@ const MortgageCalculator = () => {
   const [propertyTaxes, setPropertyTaxes] = useState("");
   const [insurance, setInsurance] = useState("");
   const [hoaFees, setHoaFees] = useState("");
-  const [dscrResult, setDscrResult] = useState<{
-    ratio: number;
-    monthlyDebt: number;
-    status: string;
-  } | null>(null);
+  const [dscrResult, setDscrResult] = useState<DscrResult | null>(null);
+  const [dscrError, setDscrError] = useState('');
   const calculateMonthlyPayment = () => {
     const principal = parseFloat(homePrice) - parseFloat(downPayment);
     const monthlyRate = parseFloat(interestRate) / 100 / 12;
@@ -94,38 +92,17 @@ const MortgageCalculator = () => {
     }
   };
   const calculateDSCR = () => {
-    const rent = parseFloat(monthlyRent);
-    const loanAmt = parseFloat(dscrLoanAmount);
-    const rate = parseFloat(dscrInterestRate) / 100 / 12;
-    const term = parseInt(dscrLoanTerm) * 12;
-    const taxes = parseFloat(propertyTaxes) || 0;
-    const ins = parseFloat(insurance) || 0;
-    const hoa = parseFloat(hoaFees) || 0;
-    if (rent > 0 && loanAmt > 0 && rate > 0 && term > 0) {
-      // Calculate P&I payment
-      const piPayment = loanAmt * rate * Math.pow(1 + rate, term) / (Math.pow(1 + rate, term) - 1);
-
-      // Total monthly debt service (PITIA)
-      const totalDebtService = piPayment + taxes / 12 + ins / 12 + hoa;
-
-      // DSCR = Gross Rental Income / Total Debt Service
-      const dscr = rent / totalDebtService;
-      let status = "";
-      if (dscr >= 1.5) {
-        status = "Excellent - Strong qualification";
-      } else if (dscr >= 1.25) {
-        status = "Good - Meets minimum requirement";
-      } else if (dscr >= 1.0) {
-        status = "Marginal - Below minimum threshold";
-      } else {
-        status = "Below threshold - Does not qualify";
-      }
-      setDscrResult({
-        ratio: dscr,
-        monthlyDebt: totalDebtService,
-        status
-      });
-    }
+    const result = estimateDscr({
+      monthlyRent: parseFloat(monthlyRent),
+      loanAmount: parseFloat(dscrLoanAmount),
+      annualRatePct: parseFloat(dscrInterestRate),
+      termYears: parseInt(dscrLoanTerm),
+      annualTaxes: parseFloat(propertyTaxes) || 0,
+      annualInsurance: parseFloat(insurance) || 0,
+      monthlyHoa: parseFloat(hoaFees) || 0,
+    });
+    setDscrError(result ? '' : 'Enter monthly rent, loan amount and interest rate to estimate a ratio.');
+    setDscrResult(result);
   };
   const formatCurrency = (value: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -378,7 +355,7 @@ const MortgageCalculator = () => {
                       </div>
                       DSCR Calculator
                     </h2>
-                    <p className="text-white/60 mb-8">Calculate your Debt Service Coverage Ratio for investment property loans. DSCR loans qualify based on rental income, not personal income.</p>
+                    <p className="text-white/60 mb-8">Estimate a preliminary Debt Service Coverage Ratio (DSCR) for a rental property: monthly rent divided by the full monthly payment, including taxes, insurance and HOA.</p>
                     
                     <div className="grid md:grid-cols-2 gap-6 mb-8">
                       <div>
@@ -431,30 +408,41 @@ const MortgageCalculator = () => {
                     </div>
 
                     <Button onClick={calculateDSCR} variant="accent" size="lg" className="w-full py-6 rounded-xl mb-6">
-                      Calculate DSCR
+                      Estimate DSCR
                     </Button>
 
+                    {dscrError && <p className="text-sm text-orange-400 text-center mb-4">{dscrError}</p>}
                     {dscrResult && <div className="space-y-4">
                         <div className="bg-accent/10 border border-accent/30 rounded-2xl p-6 text-center">
-                          <p className="text-white/60 mb-2">Your DSCR Ratio</p>
+                          <p className="text-white/60 mb-2">Estimated Preliminary DSCR</p>
                           <p className={`text-5xl font-bold ${dscrResult.ratio >= 1.0 ? 'text-accent' : 'text-orange-400'}`}>
                             {dscrResult.ratio.toFixed(2)}
                           </p>
                           <p className={`text-sm mt-3 ${dscrResult.ratio >= 1.0 ? 'text-accent/80' : 'text-orange-400/80'}`}>
-                            {dscrResult.status}
+                            {{
+                              at_or_above_1_25: "At or above the 1.25 ratio we typically look for",
+                              between_1_and_1_25: "Between 1.00 and 1.25: rent covers the payment, but is below our typical 1.25 target",
+                              below_1: "Below 1.00: estimated rent does not cover the estimated payment",
+                            }[dscrResult.band]}
                           </p>
                         </div>
-                        <div className="grid md:grid-cols-2 gap-4">
-                          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
-                            <p className="text-white/60 text-sm mb-1">Monthly Debt Service</p>
-                            <p className="text-xl font-bold text-white">{formatCurrency(dscrResult.monthlyDebt)}</p>
-                          </div>
-                          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center">
-                            <p className="text-white/60 text-sm mb-1">Monthly Rental Income</p>
-                            <p className="text-xl font-bold text-white">{formatCurrency(parseFloat(monthlyRent) || 0)}</p>
-                          </div>
+                        <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-sm text-white/80">
+                          <p className="font-semibold text-white mb-2">How this estimate is calculated</p>
+                          <ul className="space-y-1">
+                            <li className="flex justify-between gap-4"><span>Principal &amp; interest</span><span>{formatCurrency(dscrResult.principalAndInterest)}</span></li>
+                            <li className="flex justify-between gap-4"><span>Property taxes (monthly)</span><span>{formatCurrency(dscrResult.taxes)}</span></li>
+                            <li className="flex justify-between gap-4"><span>Insurance (monthly)</span><span>{formatCurrency(dscrResult.insurance)}</span></li>
+                            <li className="flex justify-between gap-4"><span>HOA (monthly)</span><span>{formatCurrency(dscrResult.hoa)}</span></li>
+                            <li className="flex justify-between gap-4 border-t border-white/10 pt-1 font-semibold text-white"><span>Total monthly payment (PITIA)</span><span>{formatCurrency(dscrResult.monthlyDebt)}</span></li>
+                            <li className="flex justify-between gap-4"><span>Monthly rent</span><span>{formatCurrency(parseFloat(monthlyRent) || 0)}</span></li>
+                          </ul>
+                          <p className="mt-2 text-white/60">DSCR = monthly rent ÷ total monthly payment.</p>
                         </div>
-                        <p className="text-white/50 text-xs text-center">Minimum DSCR of 1.25 required. Higher ratios may qualify for better rates.</p>
+                        <p className="text-white/50 text-xs text-center">This is an educational estimate only, not a preapproval, loan offer or commitment to lend. Lenders calculate DSCR using their own rent figures (often an appraiser's rent schedule), rates, reserves and guidelines, which can produce a different result. Our investor programs generally look for a 1.25 DSCR, 680+ credit and a $250,000 minimum loan.</p>
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                          <Button asChild variant="accent"><Link to="/dscr-loans">Request a Deal Review</Link></Button>
+                          <Button asChild variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-primary-dark"><Link to="/schedule">Schedule an Investor Financing Call</Link></Button>
+                        </div>
                       </div>}
                   </div>
                 </TabsContent>

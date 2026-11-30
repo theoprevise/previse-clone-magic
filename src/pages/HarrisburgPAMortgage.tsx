@@ -86,7 +86,7 @@ const HarrisburgPAMortgage = () => {
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
-                <span><strong>DSCR Investment Loans</strong> — Harrisburg's strong rental demand near hospitals, universities, and state offices makes it ideal for investor financing. <Link to="/dscr-loans" className="text-accent hover:underline">DSCR details →</Link></span>
+                <span><strong>DSCR Investment Loans</strong> — Harrisburg's strong rental demand near hospitals, universities, and state offices makes it ideal for investor financing. <Link to="/dscr-loans" className="text-accent hover:underline">DSCR loans for rental investors →</Link></span>
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 text-accent mt-1 flex-shrink-0" />

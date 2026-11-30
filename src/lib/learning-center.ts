@@ -371,7 +371,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     related: [
       { label: "What is a DSCR loan?", to: "/learn/what-is-a-dscr-loan-pennsylvania" },
       { label: "Investor Loans", to: "/investors" },
-      { label: "DSCR Loans", to: "/dscr-loans" },
+      { label: "DSCR loans for LLCs and rental investors", to: "/dscr-loans" },
       { label: "Refinance Options", to: "/refinance" },
       { label: "Pennsylvania Mortgages", to: "/pennsylvania-mortgage" },
     ],

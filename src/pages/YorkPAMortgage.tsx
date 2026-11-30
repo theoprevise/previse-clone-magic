@@ -86,7 +86,7 @@ const YorkPAMortgage = () => {
               </li>
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 text-accent mt-1 flex-shrink-0" />
-                <span><strong>DSCR Investment Loans</strong> — York's growing rental market makes it a hotspot for investors. Qualify based on rental income, not personal W-2s. <Link to="/dscr-loans" className="text-accent hover:underline">DSCR details →</Link></span>
+                <span><strong>DSCR Investment Loans</strong> — York's growing rental market makes it a hotspot for investors. Qualify based on rental income, not personal W-2s. <Link to="/dscr-loans" className="text-accent hover:underline">DSCR loans for rental investors →</Link></span>
               </li>
             </ul>
 

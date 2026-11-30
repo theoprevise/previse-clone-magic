@@ -19,6 +19,10 @@ const faqs = [
   { q: "What are the minimum requirements?", a: "Through Previse, DSCR loans generally start at a $250,000 loan amount, a 680+ credit score and a 1.25 DSCR. Down payment, reserves and other terms depend on the lender program and the property." },
   { q: "Is income documentation required?", a: "DSCR programs focus on property cash flow, so personal income is generally not the primary qualifier. Lenders still require documentation such as leases or rent schedules, credit, assets/reserves, entity documents and an appraisal. Exact requirements vary by program." },
   { q: "Can I do a DSCR cash-out refinance?", a: "Yes. Eligible investors can refinance a rental property to pull out equity for repairs, reserves or additional acquisitions, subject to lender loan-to-value limits and seasoning requirements." },
+  { q: "What if my property's DSCR is below 1.25?", a: "Previse looks for a 1.25 DSCR or higher. If the ratio falls short, common options are a larger down payment to lower the payment, a different property, or another investor program. We can review the numbers with you before you apply." },
+  { q: "Can I use short-term rental income?", a: "Some lender programs consider short-term rental income, usually with documented booking history or a market rent analysis. Whether it can be used, and how much, depends on the lender program and property." },
+  { q: "Can a first-time investor get a DSCR loan?", a: "Some lender programs allow borrowers without prior rental experience, sometimes with added requirements such as more reserves. Eligibility varies by lender, so share your experience level when you request a deal review." },
+  { q: "Can I refinance a rental to get a lower payment or better terms?", a: "Yes. A rate-and-term DSCR refinance replaces an existing loan without taking cash out, for example to move off a short-term hard-money or bridge loan. Terms depend on the lender, the property and current market conditions." },
   { q: "Which states do you serve for DSCR loans?", a: "We currently broker business-purpose DSCR loans in the 29 states listed on this page. Residential owner-occupied loans are offered in Pennsylvania and Colorado only." },
 ];
 
@@ -77,6 +81,14 @@ const DSCRLoans = () => {
           <p className={p}>The ratio is gross monthly rent divided by the monthly PITIA payment. A DSCR of 1.0 means rent equals the payment; Previse looks for 1.25 or higher, meaning rent exceeds the payment by 25%. Example: $2,500 in rent against a $2,000 payment is a 1.25 DSCR.</p>
           <h3 className="text-xl font-bold text-white pt-4">How Rental Income Is Used to Qualify</h3>
           <p className={p}>For leased properties, lenders typically use the current lease. For vacant or newly purchased properties, the appraiser's market rent schedule is commonly used. Some programs consider short-term rental history. The lender's guidelines determine which figure applies.</p>
+          <p className={p}>Want to check a property's numbers first? Use the <Link to="/mortgage-calculator" className="text-accent underline underline-offset-2">DSCR estimator in our mortgage calculator</Link> for a preliminary ratio, or read our <Link to="/learn/what-is-a-dscr-loan-pennsylvania" className="text-accent underline underline-offset-2">step-by-step guide to calculating DSCR with PITIA</Link>. An estimate is not a preapproval or loan offer.</p>
+          <h3 className="text-xl font-bold text-white pt-4">Documents Lenders Usually Ask For</h3>
+          <ul className="space-y-2">
+            {["Current leases or a rent schedule from the appraisal", "Credit report and identification for each guarantor", "Bank statements showing down payment funds and reserves", "LLC or corporation documents (articles, operating agreement, EIN)", "Insurance quote, tax figures and any HOA dues for the property", "Purchase contract, or the current mortgage statement for a refinance"].map((d) => (
+              <li key={d} className="flex gap-2 text-white/80"><CheckCircle2 className="h-5 w-5 text-accent flex-shrink-0" />{d}</li>
+            ))}
+          </ul>
+          <p className="text-white/60 text-sm">Exact documents vary by lender program. Personal tax returns are generally not the primary qualifier for DSCR loans.</p>
         </div>
       </section>
 
@@ -116,15 +128,16 @@ const DSCRLoans = () => {
           <Card className="bg-white/5 border border-white/10 p-6">
             <Home className="h-7 w-7 text-accent mb-3" />
             <h2 className="text-xl font-bold text-white mb-2">Purchasing an Investment Property</h2>
-            <p className="text-white/75 text-sm">Finance your next rental using the property's projected market rent. Get pre-qualified before you make offers so you know your target price and payment.</p>
+            <p className="text-white/75 text-sm">Finance your next rental using the property's projected market rent. Get pre-qualified before you make offers so you know your target price and payment. New to rentals? See <Link to="/learn/how-to-finance-a-rental-property-in-pennsylvania" className="text-accent underline underline-offset-2">how to finance a rental property</Link>.</p>
           </Card>
           <Card className="bg-white/5 border border-white/10 p-6">
             <RefreshCw className="h-7 w-7 text-accent mb-3" />
-            <h2 className="text-xl font-bold text-white mb-2">DSCR Cash-Out Refinance</h2>
-            <p className="text-white/75 text-sm">Refinance an existing rental to replace a hard-money or bank loan, or access equity for repairs and new acquisitions, subject to lender LTV and seasoning rules.</p>
+            <h2 className="text-xl font-bold text-white mb-2">DSCR Cash-Out & Rate-and-Term Refinance</h2>
+            <p className="text-white/75 text-sm">Refinance an existing rental to replace a hard-money or bank loan, or access equity for repairs and new acquisitions, subject to lender LTV and seasoning rules. A rate-and-term refinance, without cash out, is also available to change your rate or loan terms.</p>
           </Card>
         </div>
-        <div className="text-center mt-8">
+        <div className="text-center mt-8 flex flex-wrap gap-3 justify-center">
+          <Button size="lg" variant="outline" className="border-accent text-accent bg-transparent hover:bg-accent/10" asChild><a href="#deal-review">Request a Deal Review</a></Button>
           <a href="https://previsemortgage.my1003app.com" target="_blank" rel="noopener noreferrer">
             <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">Start Your Investor Application <ArrowRight className="ml-2 h-5 w-5" /></Button>
           </a>

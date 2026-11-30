@@ -66,37 +66,39 @@ const CookieConsent = () => {
   if (!isVisible) return null;
 
   return (
-    <div ref={panel} tabIndex={-1} role="region" aria-label="Cookie preferences" className="fixed bottom-24 left-4 right-4 md:right-auto md:left-6 z-[2147483647] animate-slide-up max-h-[75dvh] overflow-y-auto">
-      <div className="max-w-sm bg-primary border border-accent/20 rounded-lg shadow-glow overflow-hidden">
-        <div className="p-3">
-          {/* Header */}
-          <div className="flex items-center justify-between gap-3 mb-2">
-            <div className="flex items-center gap-2">
-              <Cookie className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-foreground">Cookie Notice</span>
-            </div>
-            <Button variant="ghost" size="icon"
+    <div
+      ref={panel}
+      tabIndex={-1}
+      role="region"
+      aria-label="Cookie preferences"
+      className="fixed bottom-4 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-auto sm:w-[340px] z-[2147483647] animate-slide-up max-h-[75dvh] overflow-y-auto"
+    >
+      <div className="bg-primary border border-accent/20 rounded-md shadow-glow overflow-hidden">
+        <div className="p-2.5">
+          <div className="flex items-start gap-2">
+            <Cookie className="w-3.5 h-3.5 mt-0.5 shrink-0 text-accent" />
+            <p className="flex-1 text-[11px] text-muted-foreground leading-4">
+              Optional cookies measure visits and support marketing. Closing grants no permission.{" "}
+              <Link to="/privacy-policy" className="text-accent hover:underline">
+                Privacy Policy
+              </Link>
+            </p>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={() => setIsVisible(false)}
-              className="text-muted-foreground hover:text-foreground transition-colors p-1 h-6 w-6"
+              className="-mr-1 -mt-1 h-6 w-6 shrink-0 p-0 text-muted-foreground hover:text-foreground"
               aria-label="Close"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
             </Button>
           </div>
-          
-          {/* Description */}
-          <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-            Optional cookies measure visits. Marketing permission lets partners identify visits and associate them with email addresses for marketing. Closing grants no permission.{" "}
-            <Link to="/privacy-policy" className="text-accent hover:underline">
-              Privacy Policy
-            </Link>
-          </p>
-          {privacySignal && <p className="text-xs text-accent mb-3">Your browser’s privacy signal applies. Optional choices are disabled.</p>}
 
-          {/* Expanded preferences */}
+          {privacySignal && <p className="mt-2 text-[11px] text-accent">Your browser’s privacy signal applies. Optional choices are disabled.</p>}
+
           {showDetails && (
-            <div className="mb-3 p-3 bg-muted/30 rounded-md space-y-2 animate-fade-in border border-border/50">
-              <p className="text-xs text-muted-foreground">RB2B receives visit and device information only with Marketing permission. You can withdraw it here at any time or <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of partner advertising</a>.</p>
+            <div className="mt-2 p-2.5 bg-muted/30 rounded-md space-y-2 animate-fade-in border border-border/50">
+              <p className="text-[11px] leading-4 text-muted-foreground">RB2B receives visit and device information only with Marketing permission. You can withdraw it here at any time or <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of partner advertising</a>.</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Shield className="w-3 h-3 text-accent" />
@@ -104,39 +106,38 @@ const CookieConsent = () => {
                 </div>
                 <span className="text-[10px] text-muted-foreground">Always on</span>
               </div>
-              
+
               <div className="flex items-center justify-between">
                 <span className="text-xs text-foreground">Analytics (Lovable, Google)</span>
-                  <Switch
-                    aria-label="Analytics consent"
-                    disabled={privacySignal}
-                    checked={preferences.analytics}
-                    onCheckedChange={(checked) => setPreferences(p => ({ ...p, analytics: checked }))}
-                    className="data-[state=checked]:bg-accent"
-                  />
+                <Switch
+                  aria-label="Analytics consent"
+                  disabled={privacySignal}
+                  checked={preferences.analytics}
+                  onCheckedChange={(checked) => setPreferences(p => ({ ...p, analytics: checked }))}
+                  className="data-[state=checked]:bg-accent"
+                />
               </div>
-              
+
               <div className="flex items-center justify-between">
                 <span className="text-xs text-foreground">Marketing (RB2B, Google)</span>
-                  <Switch
-                    aria-label="Marketing consent"
-                    disabled={privacySignal}
-                    checked={preferences.marketing}
-                    onCheckedChange={(checked) => setPreferences(p => ({ ...p, marketing: checked }))}
-                    className="data-[state=checked]:bg-accent"
-                  />
+                <Switch
+                  aria-label="Marketing consent"
+                  disabled={privacySignal}
+                  checked={preferences.marketing}
+                  onCheckedChange={(checked) => setPreferences(p => ({ ...p, marketing: checked }))}
+                  className="data-[state=checked]:bg-accent"
+                />
               </div>
             </div>
           )}
 
-          {/* Buttons */}
-          <div className="flex items-center gap-2">
+          <div className="mt-2 flex items-center justify-end gap-1.5">
             {showDetails ? (
               <>
                 <Button
                   onClick={handleSavePreferences}
                   size="sm"
-                  className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs h-8"
+                  className="h-7 bg-accent px-3 text-[11px] text-accent-foreground hover:bg-accent/90"
                 >
                   Save choices
                 </Button>
@@ -144,29 +145,29 @@ const CookieConsent = () => {
                   onClick={handleRejectNonEssential}
                   size="sm"
                   variant="ghost"
-                  className="text-muted-foreground hover:text-foreground text-xs h-8 px-2"
+                  className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
                 >
                   Turn all off
                 </Button>
               </>
             ) : (
               <>
-              <Button
-                onClick={handleAcceptAll}
-                disabled={privacySignal}
-                size="sm"
-                className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs h-8"
-              >
-                Got it
-              </Button>
-              <Button
-                onClick={() => setShowDetails(true)}
-                size="sm"
-                variant="ghost"
-                className="text-muted-foreground hover:text-foreground text-xs h-8 px-2"
-              >
-                Manage
-              </Button>
+                <Button
+                  onClick={handleAcceptAll}
+                  disabled={privacySignal}
+                  size="sm"
+                  className="h-7 bg-accent px-4 text-[11px] text-accent-foreground hover:bg-accent/90"
+                >
+                  Got it
+                </Button>
+                <Button
+                  onClick={() => setShowDetails(true)}
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground"
+                >
+                  Manage
+                </Button>
               </>
             )}
           </div>

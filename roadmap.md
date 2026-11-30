@@ -8,3 +8,4 @@
 - [x] Update displayed mortgage rates using verified Freddie Mac national averages, verify the page, and retain publication hold
 - [x] Cookie notice: single "Got it" button plus Manage (no Accept all/Reject all on first view)
 - [ ] Email the owner each new site inquiry (blocked: needs verified email domain)
+- [x] Make the cookie banner smaller on desktop and mobile

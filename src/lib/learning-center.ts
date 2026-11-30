@@ -15,7 +15,7 @@ export const LEARN_CATEGORIES: LearnCategory[] = [
 ];
 
 export type LearnLink = { label: string; to: string };
-export type LearnSection = { heading: string; paragraphs: string[]; bullets?: string[] };
+export type LearnSection = { heading: string; paragraphs: string[]; bullets?: string[]; links?: LearnLink[] };
 export type LearnFaq = { q: string; a: string };
 
 export type LearnArticle = {
@@ -29,6 +29,7 @@ export type LearnArticle = {
   caveats: string[];
   faqs: LearnFaq[];
   related: LearnLink[];
+  inquiry?: LearnLink;
   reviewFlags: string[]; // claims needing lender / compliance verification
 };
 
@@ -37,24 +38,33 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "what-is-a-dscr-loan-pennsylvania",
     category: "real-estate-investing",
     title: "What Is a DSCR Loan? How It Works in PA | Previse Mortgage",
-    description: "Learn how DSCR loans qualify Pennsylvania rental properties on rental income instead of tax returns, how the ratio is calculated, and who they fit.",
+    description: "Explore Pennsylvania DSCR loan requirements, rental-income calculations and purchase or refinance options. Request a review of your investment property deal.",
     h1: "What Is a DSCR Loan and How Does It Work in Pennsylvania?",
     answer:
-      "A DSCR (debt service coverage ratio) loan is a business-purpose mortgage for investment property that is qualified mainly on the property's rental income rather than the borrower's personal income. The lender divides the property's monthly rent by its monthly housing payment (principal, interest, taxes, insurance and any HOA dues). In Pennsylvania, DSCR loans work the same way as in other states, but local property taxes and insurance costs strongly affect the ratio, so the same rent can qualify in one county and fall short in another.",
+      "A Pennsylvania DSCR loan is a business-purpose mortgage for a non-owner-occupied rental property. Qualification focuses mainly on the property's rental income compared with its monthly housing payment, rather than your personal employment income. Previse Mortgage's starting requirements are a $250,000 minimum loan, a 680+ credit score and a 1.25 DSCR. Purchase, rate-and-term refinance and cash-out refinance options depend on the property and lender guidelines; meeting these minimums is not a loan approval.",
     sections: [
       {
-        heading: "How the DSCR is calculated",
+        heading: "How to calculate DSCR from monthly rent and PITIA",
         paragraphs: [
-          "DSCR = monthly rental income ÷ monthly PITIA (principal, interest, taxes, insurance and association dues). A ratio of 1.00 means the rent exactly covers the payment; above 1.00 means the property produces more rent than the payment.",
-          "Example for illustration only: if a duplex rents for $3,000 per month and the full monthly payment is $2,400, the DSCR is 3,000 ÷ 2,400 = 1.25.",
-          "Lenders usually use the lower of current lease rent or market rent from an appraiser's rent schedule. Vacant properties are typically qualified on market rent.",
+          "DSCR = lender-accepted gross monthly rent ÷ monthly PITIA. PITIA includes principal, interest, property taxes, property insurance and any association dues. Convert annual taxes and insurance to monthly amounts before adding them to the payment.",
+          "Illustration only, not a rate quote: monthly principal and interest of $1,800, taxes of $400, insurance of $150 and association dues of $50 total $2,400 in PITIA. With $3,000 in monthly rent, $3,000 ÷ $2,400 = 1.25. Rent is 25% higher than the housing payment, but that does not mean a 25% profit margin.",
+          "At the 1.25 target, $2,400 in PITIA requires $3,000 in accepted monthly rent. If PITIA rises to $2,600 while rent stays $3,000, the preliminary ratio drops to about 1.15. A lower loan amount may reduce principal and interest, but the lender must verify the full payment and accepted rent.",
+          "This gross-rent ratio is not a complete cash-flow analysis: repairs, vacancy, management and other operating expenses still affect your investment. Multifamily and other lender programs may use a different underwriting method. An estimate is not preapproval, an offer or a commitment to lend.",
+        ],
+        links: [{ label: "Estimate your rental property's preliminary DSCR with our existing mortgage calculator", to: "/mortgage-calculator" }],
+      },
+      {
+        heading: "Which rental income can a lender use?",
+        paragraphs: [
+          "For an occupied rental, have the current lease and rent information ready. For a vacant property or a new purchase, an appraisal rent schedule may help establish market rent. The lender decides which documentation and rent amount are acceptable; your advertised or projected rent is not automatically the qualifying figure.",
+          "Short-term rentals may require rental history and additional documentation, depending on the program and location. Do not treat a seasonal peak month's revenue as guaranteed year-round qualifying income. Confirm the property's eligibility before relying on an estimate.",
         ],
       },
       {
         heading: "Why Pennsylvania details matter",
         paragraphs: [
           "Pennsylvania property taxes are set locally by county, municipality and school district, so two similar homes a few miles apart can carry very different tax bills. Because taxes are part of PITIA, they directly change your ratio.",
-          "Older housing stock in many Pennsylvania towns can mean higher insurance premiums or repair needs that appraisers note. Budget for these before making an offer.",
+          "For a Pennsylvania deal, collect the property's actual tax bills, an insurance estimate and any association dues rather than relying on another property's costs. Property condition and repair needs also matter to the appraisal and your budget.",
         ],
       },
       {
@@ -68,29 +78,60 @@ export const LEARN_ARTICLES: LearnArticle[] = [
         ],
       },
       {
-        heading: "Previse Mortgage DSCR guidelines",
+        heading: "Pennsylvania DSCR loan qualification requirements",
         paragraphs: [
-          "For DSCR loans arranged through Previse Mortgage, typical minimums are a $250,000 loan amount, a 680 or higher credit score and a 1.25 or higher DSCR. Down payment, reserves, rates and other terms depend on the lender and the full loan file.",
+          "Previse Mortgage is a mortgage broker arranging loans through lending partners, not promising approval based on rental income alone. Start with these requirements, then have the full deal reviewed:",
+        ],
+        bullets: [
+          "Loan request of at least $250,000 — this is the loan amount, not the property's purchase price.",
+          "Credit score of 680 or higher; credit history is also reviewed.",
+          "DSCR of 1.25 or higher using lender-accepted rent and the full monthly housing payment.",
+          "Eligible non-owner-occupied investment property for business purposes, subject to property-type and lender requirements.",
+          "Documented funds for the down payment or required equity, closing costs and reserves; exact amounts vary by lender.",
+          "Appraisal, rent documentation and any required entity documents; LLC ownership does not remove credit or underwriting requirements.",
+        ],
+      },
+      {
+        heading: "Purchase, rate-and-term refinance or cash-out refinance?",
+        paragraphs: [
+          "Purchase: finance an eligible rental acquisition using the lender's accepted rent and proposed payment. Share the purchase price, requested loan amount, property type and estimated rent. Down payment, appraisal and reserve requirements depend on the program.",
+          "Rate-and-term refinance: replace an existing rental-property mortgage to change its rate or term, rather than primarily to withdraw equity. Compare the new payment, closing costs and any existing prepayment penalty; a refinance does not automatically lower your costs or improve DSCR.",
+          "Cash-out refinance: refinance an eligible rental and access some of its equity for purposes such as repairs, reserves or another acquisition. Available cash depends on appraised value, the existing payoff, closing costs, lender loan-to-value limits and ownership seasoning. A larger new loan can increase PITIA and reduce DSCR.",
+        ],
+        links: [{ label: "Request a Deal Review for a Pennsylvania rental purchase or refinance", to: "/dscr-loans#deal-review" }],
+      },
+      {
+        heading: "What to send for an initial Pennsylvania deal review",
+        paragraphs: [
+          "Use the existing Investor Deal Review form and select Pennsylvania as the property state. Include your name, US phone number, email, transaction type, property type, estimated value or purchase price and target loan amount. Estimated monthly rent is optional, but including it helps us discuss a preliminary ratio.",
+          "Have your lease or rent estimate, tax bill, insurance estimate, association dues and, for a refinance, the current mortgage payoff available for the follow-up discussion. The inquiry form does not ask for your SSN, date of birth or bank account numbers. A deal review is an initial discussion, not preapproval or a formal mortgage application.",
+        ],
+        links: [
+          { label: "Request a Deal Review", to: "/dscr-loans#deal-review" },
+          { label: "Schedule an Investor Financing Call", to: "/schedule" },
         ],
       },
     ],
     caveats: [
       "DSCR loans are for business-purpose, non-owner-occupied property only. You cannot live in the home.",
       "Approval is not guaranteed. Credit, reserves, property type, appraisal and lender guidelines all apply.",
-      "Rates and down payments for DSCR loans are often different from owner-occupied mortgages. Ask for a written Loan Estimate or term sheet.",
+      "Rates and down payments for DSCR loans can differ from owner-occupied mortgages. Ask for written terms and compare fees, reserves and any prepayment penalty.",
     ],
     faqs: [
       { q: "Do DSCR loans require tax returns?", a: "Most DSCR programs do not use personal tax returns or W-2s to calculate income. Lenders still review credit, assets, reserves and the property." },
       { q: "Can I close a DSCR loan in an LLC in Pennsylvania?", a: "Many DSCR lenders allow vesting in an LLC with a personal guarantee. Ask your attorney or tax advisor whether an LLC is right for you." },
       { q: "What if my property's DSCR is below 1.25?", a: "A larger down payment, a lower loan amount or a different property may raise the ratio. We can review options before you make an offer." },
       { q: "Can I use a DSCR loan for a short-term rental?", a: "Some lenders accept short-term rental income with specific documentation. Availability varies by lender and location." },
+      { q: "Does a 1.25 DSCR mean I am approved?", a: "No. It meets the starting ratio requirement, but the lender must also review credit, assets, reserves, the appraisal, accepted rent and property eligibility. A calculator result or deal review is not preapproval." },
+      { q: "Can I refinance a Pennsylvania rental without taking cash out?", a: "Rate-and-term refinance options may be available for eligible rentals. The lender reviews the new payment, rental income, equity and the full file. Compare closing costs and any existing prepayment penalty before deciding." },
     ],
     related: [
       { label: "DSCR Loans for LLCs and Investors", to: "/dscr-loans" },
       { label: "Free DSCR Loan Guide", to: "/dscr-loan-guide" },
       { label: "How to finance a rental property in Pennsylvania", to: "/learn/how-to-finance-a-rental-property-in-pennsylvania" },
-      { label: "Real Estate Investment Loans Nationwide*", to: "/real-estate-investment-loans" },
+      { label: "Compare investment property financing programs and eligible states", to: "/real-estate-investment-loans" },
     ],
+    inquiry: { label: "Request a Deal Review", to: "/dscr-loans#deal-review" },
     reviewFlags: [
       "Previse DSCR minimums ($250K loan, 680+ credit, 1.25+ DSCR) — confirm current lender guidelines.",
       "Short-term rental income acceptance and LLC vesting with personal guarantee — confirm with partner lenders.",

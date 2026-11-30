@@ -62,7 +62,7 @@ const DSCRLoans = () => {
               ))}
             </div>
           </div>
-          <Card className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8">
+          <Card id="deal-review" className="scroll-mt-24 bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8">
             <h2 className="text-xl font-bold text-white mb-4 text-center">Get a DSCR Investment Property Quote</h2>
             <UnifiedLeadForm source="loan_page_dscr_investor" campaignType="dscr_investment_loan" eventName="DSCR Loan Interest - Investment Property" showAddress={false} investorDeal buttonText="Request a Deal Review" />
           </Card>

@@ -4,21 +4,21 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/lib/router-compat";
 import { AlertTriangle, Phone, CalendarDays } from "lucide-react";
-import { LEARN_CATEGORIES, type LearnArticle } from "@/lib/learning-center";
+import { LEARN_CATEGORIES, type LearnArticle, type LearnLink } from "@/lib/learning-center";
 
-export function LearnCta() {
+export function LearnCta({ inquiry }: { inquiry?: LearnLink } = {}) {
   return (
     <Card className="p-6 md:p-8 bg-accent/10 border-accent/40 text-center">
-      <h2 className="text-2xl font-bold text-white mb-3">Talk With Previse Mortgage</h2>
+      <h2 className="text-2xl font-bold text-white mb-3">{inquiry ? "Review Your Pennsylvania Rental Property Deal" : "Talk With Previse Mortgage"}</h2>
       <p className="text-white/80 mb-6 max-w-2xl mx-auto">
-        Every situation is different. Contact Previse Mortgage to review your goals and see which options you may qualify for.
+        {inquiry ? "Share your property and financing details with Previse Mortgage. An initial deal review is not preapproval or a commitment to lend." : "Every situation is different. Contact Previse Mortgage to review your goals and see which options you may qualify for."}
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Button asChild size="lg" variant="hero">
-          <Link to="/schedule"><CalendarDays className="h-5 w-5 mr-2" />Schedule a Call</Link>
+          <Link to={inquiry?.to ?? "/schedule"}><CalendarDays className="h-5 w-5 mr-2" />{inquiry?.label ?? "Schedule a Call"}</Link>
         </Button>
         <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10 bg-transparent">
-          <a href="tel:+17178195196"><Phone className="h-5 w-5 mr-2" />(717) 819-5196</a>
+          {inquiry ? <Link to="/schedule"><CalendarDays className="h-5 w-5 mr-2" />Schedule an Investor Financing Call</Link> : <a href="tel:+17178195196"><Phone className="h-5 w-5 mr-2" />(717) 819-5196</a>}
         </Button>
       </div>
     </Card>
@@ -53,6 +53,7 @@ export default function LearnArticlePage({ article }: { article: LearnArticle })
                 {s.bullets.map((b) => <li key={b}>{b}</li>)}
               </ul>
             )}
+            {s.links && <ul className="mt-4 space-y-2">{s.links.map((link) => <li key={link.to}><Link to={link.to} className="text-accent underline underline-offset-4">{link.label}</Link></li>)}</ul>}
           </section>
         ))}
 
@@ -89,7 +90,7 @@ export default function LearnArticlePage({ article }: { article: LearnArticle })
           </ul>
         </section>
 
-        <div className="mt-12"><LearnCta /></div>
+        <div className="mt-12"><LearnCta {...(article.inquiry ? { inquiry: article.inquiry } : {})} /></div>
       </main>
       <Footer />
     </div>

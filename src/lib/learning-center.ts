@@ -314,7 +314,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       { label: "Conventional Loans", to: "/conventional-loans" },
       { label: "First-time buyers in York County", to: "/learn/first-time-homebuyer-mortgage-york-county-pa" },
       { label: "Mortgage Calculator", to: "/mortgage-calculator" },
-      { label: "Buying a rental instead? DSCR loans for investors", to: "/dscr-loans" },
+      { label: "Thinking about buying a rental property? Explore DSCR loans", to: "/dscr-loans" },
     ],
     reviewFlags: [
       "FHA 3.5% down with 580+ credit and conventional 3% down programs — confirm current guidelines.",

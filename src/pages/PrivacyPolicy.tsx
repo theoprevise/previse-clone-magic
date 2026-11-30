@@ -63,10 +63,13 @@ const PrivacyPolicy = () => {
             <section>
               <h2 className="text-2xl font-semibold text-accent mb-4">5. Cookies and Online Tracking</h2>
               <p className="leading-relaxed mb-4">
-                By continuing to use our website, you consent to our use of cookies and similar technologies. Cookies help us operate and improve our site, analyze usage patterns, and deliver personalized content and advertising.
+                Necessary cookies support site operation. Optional cookies and similar technologies help analyze usage and deliver personalized advertising. Closing or ignoring the cookie notice does not grant permission.
               </p>
               <p className="leading-relaxed mb-4">
                 When you visit or log in to our website, cookies and similar technologies may be used by our online data partners or vendors to associate these activities with other personal information they or others have about you, including by association with your email. We (or service providers on our behalf) may then send communications and marketing to these email addresses.
+              </p>
+              <p className="leading-relaxed mb-4">
+                <strong>RB2B:</strong> With explicit Marketing permission, RB2B receives visit and device information and may associate website activity with email addresses for visitor identification and email marketing. RB2B stays off without that permission, including when your browser sends Global Privacy Control. Withdraw permission through Cookie settings in the footer; if RB2B has already loaded, the page reloads to stop it. Withdrawal prevents future activity but does not erase information previously received; contact us for deletion requests.
               </p>
               <p className="leading-relaxed mb-4">
                 <strong>Google Ads:</strong> We use Google Ads conversion tracking to measure when a visitor who clicked one of our ads submits a lead form. Google receives information such as the ad click identifier, the page visited, and that a form was submitted, and uses it for ad measurement and optimization. Visitors in the EEA, UK, Switzerland, and Quebec are asked for consent first, and marketing cookies stay off unless they accept. Learn how Google uses this data at{" "}

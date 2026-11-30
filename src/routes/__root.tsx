@@ -12,6 +12,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import LeadCapturePopup from "@/components/LeadCapturePopup";
 import CookieConsent from "@/components/CookieConsent";
 import FloatingReviews from "@/components/FloatingReviews";
+import RB2BConsentTracker from "@/components/RB2BConsentTracker";
 import ApplicationStartTracker from "@/components/ApplicationStartTracker";
 import NotFound from "@/pages/NotFound";
 import { BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA, serializeSchema } from "@/lib/business-schema";
@@ -20,19 +21,18 @@ import { BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA, serializeSchema } from
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap";
 
 const HEAD_SCRIPTS = [
+  { children: "(function(){try{var old=JSON.parse(localStorage.getItem('cookie_consent')||'null');if(old&&old.version){['analytics','advertising'].forEach(function(p){var k='cookie_consent_'+p;var v=p==='analytics'?old.analytics:old.marketing;if(localStorage.getItem(k)===null&&typeof v==='boolean'){localStorage.setItem(k,JSON.stringify({choice:v?'granted':'denied',at:Date.parse(old.timestamp)||Date.now()}));}});}}catch(e){}})();\nwindow.consentAskEverywhere = false;\nwindow.dataLayer = window.dataLayer || [];\nfunction gtag() {\n  dataLayer.push(arguments);\n}\nvar outsideConsentRegions = window.consentAskEverywhere === true ? \"denied\" : \"granted\";\ngtag(\"consent\", \"default\", {\n  analytics_storage: outsideConsentRegions,\n  ad_storage: outsideConsentRegions,\n  ad_user_data: outsideConsentRegions,\n  ad_personalization: outsideConsentRegions,\n});\ngtag(\"consent\", \"default\", {\n  analytics_storage: \"denied\",\n  ad_storage: \"denied\",\n  ad_user_data: \"denied\",\n  ad_personalization: \"denied\",\n  wait_for_update: 500,\n  region:\n    \"AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC\".split(\n      \",\",\n    ),\n});\n(function () {\n  var signals = {\n    analytics: [\"analytics_storage\"],\n    advertising: [\"ad_storage\", \"ad_user_data\", \"ad_personalization\"],\n  };\n  for (var purpose in signals) {\n    var choice = null;\n    try {\n      var saved = JSON.parse(localStorage.getItem(\"cookie_consent_\" + purpose) || \"null\");\n      if (\n        saved &&\n        (saved.choice === \"denied\" || (saved.choice === \"granted\" && Date.now() - saved.at < 365 * 86400000))\n      ) {\n        choice = saved.choice;\n      }\n    } catch (e) {}\n    if (navigator.globalPrivacyControl === true) choice = \"denied\";\n    if (!choice) continue;\n    var update = {};\n    signals[purpose].forEach(function (signal) {\n      update[signal] = choice;\n    });\n    gtag(\"consent\", \"update\", update);\n  }\n})();\n" },
   {
     // Load web fonts without blocking the first paint (display=swap keeps text visible).
     "children": "(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='"+FONT_CSS+"';document.head.appendChild(l);})();"
   },
-  {
-    "children": "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}\n      gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});\n      gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH','CA-QC']});\n      try{var c=JSON.parse(localStorage.getItem('cookie_consent')||'null');if(c&&c.version){var m=c.marketing?'granted':'denied';gtag('consent','update',{ad_storage:m,ad_user_data:m,ad_personalization:m,analytics_storage:c.analytics?'granted':'denied'});}}catch(e){}"
-  },
+
   {
     "children": "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\n    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\n    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n    })(window,document,'script','dataLayer','GTM-5H7FFP2N');"
   },
   {
     "src": "https://www.googletagmanager.com/gtag/js?id=G-47FS1TSS0V",
-    "async": true
+    "defer": true
   },
   {
     "children": "window.dataLayer = window.dataLayer || [];\n      function gtag(){dataLayer.push(arguments);}\n      gtag('js', new Date());\n      gtag('config', 'G-47FS1TSS0V');\n      gtag('config', 'AW-17802839913');"
@@ -41,7 +41,7 @@ const HEAD_SCRIPTS = [
     "children": "!function(f,b,e,v,n,t,s)\n      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?\n      n.callMethod.apply(n,arguments):n.queue.push(arguments)};\n      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\n      n.queue=[];t=b.createElement(e);t.async=!0;\n      t.src=v;s=b.getElementsByTagName(e)[0];\n      s.parentNode.insertBefore(t,s)}(window, document,'script',\n      'https://connect.facebook.net/en_US/fbevents.js');\n      fbq('init', '3304403989731026');\n      fbq('track', 'PageView');"
   },
   {
-    "children": "// Load non-critical tracking scripts after page load\n      window.addEventListener('load', function() {\n        setTimeout(function() {\n          // Leadsy AI Tracking\n          var leadsy = document.createElement('script');\n          leadsy.id = 'vtag-ai-js';\n          leadsy.async = true;\n          leadsy.src = 'https://r2.leadsy.ai/tag.js';\n          leadsy.dataset.pid = '16avQfsObm2EC3LC8';\n          leadsy.dataset.version = '062024';\n          document.head.appendChild(leadsy);\n          \n          // Previse Mortgage Tracking\n          var previse = document.createElement('script');\n          previse.async = true;\n          previse.src = 'https://link.previsemortgage.com/js/external-tracking.js';\n          previse.dataset.trackingId = 'tk_33ba4ae1f9d84ee7a0d401546bdf6e2e';\n          document.head.appendChild(previse);\n          \n          // RB2B Tracking\n          !function(key) {\n            if (window.reb2b) return;\n            window.reb2b = {loaded: true};\n            var s = document.createElement(\"script\");\n            s.async = true;\n            s.src = \"https://ddwl4m2hdecbv.cloudfront.net/b/\" + key + \"/\" + key + \".js.gz\";\n            document.getElementsByTagName(\"script\")[0].parentNode.insertBefore(s, document.getElementsByTagName(\"script\")[0]);\n          }(\"VN080HZ3LV6J\");\n        }, 2000); // 2 second delay after load\n      });"
+    "children": "// Load non-critical tracking scripts after page load\n      window.addEventListener('load', function() {\n        setTimeout(function() {\n          // Leadsy AI Tracking\n          var leadsy = document.createElement('script');\n          leadsy.id = 'vtag-ai-js';\n          leadsy.async = true;\n          leadsy.src = 'https://r2.leadsy.ai/tag.js';\n          leadsy.dataset.pid = '16avQfsObm2EC3LC8';\n          leadsy.dataset.version = '062024';\n          document.head.appendChild(leadsy);\n          \n          // Previse Mortgage Tracking\n          var previse = document.createElement('script');\n          previse.async = true;\n          previse.src = 'https://link.previsemortgage.com/js/external-tracking.js';\n          previse.dataset.trackingId = 'tk_33ba4ae1f9d84ee7a0d401546bdf6e2e';\n          document.head.appendChild(previse);\n\n        }, 2000); // 2 second delay after load\n      });"
   }
 ];
 
@@ -134,6 +134,7 @@ function RootComponent() {
           <ScrollToTop />
           <ConditionalLeadPopup />
           <CookieConsent />
+          <RB2BConsentTracker />
           <ApplicationStartTracker />
         <FloatingReviews />
           <Outlet />

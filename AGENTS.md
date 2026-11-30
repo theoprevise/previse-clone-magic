@@ -1,5 +1,7 @@
 # Project rules
 
+- Cookie preferences use the shared per-purpose consent module; RB2B requires explicit advertising acceptance everywhere, retains the two-second post-load delay, and reloads on withdrawal because injected scripts cannot be safely unloaded. Other trackers are outside this RB2B-specific consent fix.
+
 - Search Console data is fetched only by the `search-console-sync` edge function (daily pg_cron + admin "Refresh now") and stored in the single-row `search_console_state` table; the admin UI reads that row and never calls Google directly — keeps connector credentials server-side and avoids per-pageview API quota use.
 - The Search Console property is resolved at runtime from the verified `/sites` list (never hardcoded); if several match, the admin picks one and the choice is revalidated on every refresh.
 - The app runs on TanStack Start with SSR: each public page's title, description, self-referencing canonical, robots and OG tags live in its `src/routes/*.tsx` `head()` (utility/print/admin/thank-you pages set noindex); `SEOHead` renders nothing and is kept only so page markup compiles — client-only head tags are invisible to crawlers.

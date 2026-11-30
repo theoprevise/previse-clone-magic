@@ -10,3 +10,6 @@
 - [x] Email inquiry alerts canceled by owner; no notification setup requested
 - [x] Make the cookie banner smaller on desktop and mobile
 - [x] Strengthen the existing Pennsylvania DSCR article and verify desktop/mobile links to the deal-review form without publishing
+
+- [ ] Google Ads: owner switches off the 4 remaining auto-apply items in the Google Ads site (they cannot be changed through the connection)
+- [ ] Google Ads: restore approved keyword match types + add blocked searches (awaiting approval)

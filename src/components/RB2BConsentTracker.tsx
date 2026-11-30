@@ -1,43 +1,24 @@
 import { useEffect } from "react";
-import { onConsentChange } from "@/lib/consent";
-import { canLoadRB2B } from "@/lib/rb2b-consent";
 
+// Loads RB2B for every visitor (owner's choice: no consent gate), after page load to protect load speed.
 export default function RB2BConsentTracker() {
   useEffect(() => {
-    let cancelled = false;
-    let ready = false;
-    let loaded = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const sync = async () => {
-      const allowed = await canLoadRB2B();
-      if (cancelled) return;
-      if (!allowed) {
-        // Removing a script cannot stop code already running: reload with the persisted refusal.
-        if (loaded || document.getElementById("rb2b-tracker")) window.location.reload();
-        return;
-      }
-      if (!ready || loaded || document.getElementById("rb2b-tracker")) return;
-      loaded = true;
-      const trackerWindow = window as Window & { reb2b?: { loaded: boolean } };
-      trackerWindow.reb2b = { loaded: true };
-      const script = document.createElement("script");
-      script.id = "rb2b-tracker";
-      script.async = true;
-      script.src = "https://ddwl4m2hdecbv.cloudfront.net/b/VN080HZ3LV6J/VN080HZ3LV6J.js.gz";
-      document.head.appendChild(script);
+    const load = () => {
+      const w = window as Window & { reb2b?: { loaded: boolean } };
+      if (w.reb2b) return;
+      w.reb2b = { loaded: true };
+      const key = "VN080HZ3LV6J";
+      const s = document.createElement("script");
+      s.id = "rb2b-tracker";
+      s.async = true;
+      s.src = "https://ddwl4m2hdecbv.cloudfront.net/b/" + key + "/" + key + ".js.gz";
+      const first = document.getElementsByTagName("script")[0];
+      if (first?.parentNode) first.parentNode.insertBefore(s, first);
+      else document.head.appendChild(s);
     };
-    const afterLoad = () => {
-      timer = setTimeout(() => { ready = true; void sync(); }, 2000);
-    };
-    const unsubscribe = onConsentChange(() => { void sync(); });
-    if (document.readyState === "complete") afterLoad();
-    else window.addEventListener("load", afterLoad, { once: true });
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      unsubscribe();
-      window.removeEventListener("load", afterLoad);
-    };
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
+    return () => window.removeEventListener("load", load);
   }, []);
   return null;
 }

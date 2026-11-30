@@ -67,8 +67,8 @@ const CookieConsent = () => {
 
   return (
     <div ref={panel} tabIndex={-1} role="region" aria-label="Cookie preferences" className="fixed bottom-24 left-4 right-4 md:right-auto md:left-6 z-[2147483647] animate-slide-up max-h-[75dvh] overflow-y-auto">
-      <div className="max-w-md bg-primary/95 backdrop-blur-md border border-accent/20 rounded-lg shadow-glow overflow-hidden">
-        <div className="p-4">
+      <div className="max-w-sm bg-primary border border-accent/20 rounded-lg shadow-glow overflow-hidden">
+        <div className="p-3">
           {/* Header */}
           <div className="flex items-center justify-between gap-3 mb-2">
             <div className="flex items-center gap-2">
@@ -77,7 +77,7 @@ const CookieConsent = () => {
             </div>
             <Button variant="ghost" size="icon"
               onClick={() => setIsVisible(false)}
-              className="text-muted-foreground hover:text-foreground transition-colors p-1"
+              className="text-muted-foreground hover:text-foreground transition-colors p-1 h-6 w-6"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -86,20 +86,17 @@ const CookieConsent = () => {
           
           {/* Description */}
           <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-            When you visit or log in to our website, cookies and similar technologies may be used by our online data partners or vendors to associate these activities with other personal information they or others have about you, including by association with your email. We (or service providers on our behalf) may then send communications and marketing to these email addresses. You may opt out of receiving this advertising by visiting{" "}
-            <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
-              https://app.retention.com/optout
-            </a>.{" "}
+            Optional cookies measure visits. Marketing permission lets partners identify visits and associate them with email addresses for marketing. Closing grants no permission.{" "}
             <Link to="/privacy-policy" className="text-accent hover:underline">
               Privacy Policy
             </Link>
           </p>
-          <p className="text-xs text-muted-foreground mb-3">RB2B uses visit and device information to identify visitors and associate visits with email addresses for marketing. It loads only after you accept Marketing. Closing this notice grants no permission.</p>
           {privacySignal && <p className="text-xs text-accent mb-3">Your browser’s privacy signal applies. Optional choices are disabled.</p>}
 
           {/* Expanded preferences */}
           {showDetails && (
             <div className="mb-3 p-3 bg-muted/30 rounded-md space-y-2 animate-fade-in border border-border/50">
+              <p className="text-xs text-muted-foreground">RB2B receives visit and device information only with Marketing permission. You can withdraw it here at any time or <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of partner advertising</a>.</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Shield className="w-3 h-3 text-accent" />

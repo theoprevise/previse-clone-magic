@@ -131,31 +131,34 @@ const CookieConsent = () => {
 
           {/* Buttons */}
           <div className="flex items-center gap-2">
-            <Button
-              onClick={handleAcceptAll}
-              disabled={privacySignal}
-              size="sm"
-              className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs h-8"
-            >
-              Accept all
-            </Button>
-            <Button
-              onClick={handleRejectNonEssential}
-              size="sm"
-              className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs h-8"
-            >
-              Reject all
-            </Button>
             {showDetails ? (
-              <Button
-                onClick={handleSavePreferences}
-                size="sm"
-                variant="ghost"
-                className="text-accent hover:text-accent/80 text-xs h-8 px-2"
-              >
-                Save
-              </Button>
+              <>
+                <Button
+                  onClick={handleSavePreferences}
+                  size="sm"
+                  className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs h-8"
+                >
+                  Save choices
+                </Button>
+                <Button
+                  onClick={handleRejectNonEssential}
+                  size="sm"
+                  variant="ghost"
+                  className="text-muted-foreground hover:text-foreground text-xs h-8 px-2"
+                >
+                  Turn all off
+                </Button>
+              </>
             ) : (
+              <>
+              <Button
+                onClick={handleAcceptAll}
+                disabled={privacySignal}
+                size="sm"
+                className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs h-8"
+              >
+                Got it
+              </Button>
               <Button
                 onClick={() => setShowDetails(true)}
                 size="sm"
@@ -164,6 +167,7 @@ const CookieConsent = () => {
               >
                 Manage
               </Button>
+              </>
             )}
           </div>
         </div>

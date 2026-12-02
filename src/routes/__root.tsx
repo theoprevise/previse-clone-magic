@@ -10,6 +10,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/hooks/useAuth";
 import ScrollToTop from "@/components/ScrollToTop";
 import LeadCapturePopup from "@/components/LeadCapturePopup";
+import { shouldShowLeadPopup } from "@/lib/lead-popup-visibility";
 import CookieConsent from "@/components/CookieConsent";
 import FloatingReviews from "@/components/FloatingReviews";
 import RB2BConsentTracker from "@/components/RB2BConsentTracker";
@@ -103,23 +104,9 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const PAGES_WITH_FORMS = [
-  "/", "/open-house", "/events", "/youtube", "/social",
-  "/homebuyer-guide", "/offer", "/lp", "/pre-qualify", "/first-time-homebuyer", "/schedule",
-  "/refinance", "/va-loans", "/fha-loans", "/conventional-loans", "/usda-loans", "/dscr-loans",
-  "/colorado-dscr-loans", "/dscr-loan-guide", "/investors", "/mortgage-calculator", "/ai-readiness",
-  "/pennsylvania-mortgage", "/mortgage-lender-york-pa", "/mortgage-lender-harrisburg-pa",
-  "/real-estate-investment-loans",
-];
-
 function ConditionalLeadPopup() {
   const { pathname } = useLocation();
-  const hide =
-    PAGES_WITH_FORMS.includes(pathname) ||
-    pathname.includes("thank-you") ||
-    pathname.includes("-print") ||
-    pathname.startsWith("/application");
-  if (hide) return null;
+  if (!shouldShowLeadPopup(pathname)) return null;
   return <LeadCapturePopup />;
 }
 

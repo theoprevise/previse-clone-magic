@@ -14,3 +14,5 @@
 
 - [ ] Google Ads: owner switches off the 4 remaining auto-apply items in the Google Ads site (they cannot be changed through the connection)
 - [x] Google Ads: restore approved keyword match types + add blocked searches
+
+- [x] Remove the "Let us help you" lead popup from admin pages (admin-login, /admin); keep it on public pages

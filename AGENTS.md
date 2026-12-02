@@ -1,5 +1,7 @@
 # Project rules
 
+- Admin password recovery uses Supabase Auth email links and a session-required reset page; passwords are never retrieved or assigned by staff.
+
 - Cookie preferences use the shared per-purpose consent module, but RB2B loads for every visitor right after page load with no consent gate — owner's explicit choice so RB2B can validate the script.
 
 - Search Console data is fetched only by the `search-console-sync` edge function (daily pg_cron + admin "Refresh now") and stored in the single-row `search_console_state` table; the admin UI reads that row and never calls Google directly — keeps connector credentials server-side and avoids per-pageview API quota use.

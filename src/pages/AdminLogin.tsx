@@ -8,12 +8,15 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useAuth } from "@/hooks/useAuth";
 import { Lock, Shield } from "lucide-react";
+import { supabase } from '@/integrations/supabase/client';
 
 const AdminLogin = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [recovery, setRecovery] = useState(false);
+  const [notice, setNotice] = useState('');
   const { signIn, user, isAdmin } = useAuth();
   const navigate = useNavigate();
 
@@ -29,6 +32,21 @@ const AdminLogin = () => {
     setLoading(true);
     setError("");
 
+    if (recovery) {
+      try {
+        const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (resetError) setError(resetError.message);
+        else setNotice('If this email has an account, a password reset link has been sent. Check your inbox and spam folder.');
+      } catch {
+        setError('Unable to send a reset link. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
+
     const { error } = await signIn(email, password);
     
     if (error) {
@@ -39,9 +57,9 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 to-secondary/5 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-sidebar text-sidebar-foreground flex items-center justify-center p-4">
       <SEOHead title="Admin Login | Previse Mortgage" noIndex={true} />
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md bg-sidebar text-sidebar-foreground border-sidebar-border">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
             <div className="bg-primary/10 p-3 rounded-full">
@@ -49,12 +67,13 @@ const AdminLogin = () => {
             </div>
           </div>
           <h1 className="text-2xl font-bold">Admin Login</h1>
-          <CardDescription>
+          <CardDescription className="text-sidebar-foreground">
             Enter your admin credentials to access the dashboard
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
+            {notice && <p role="status" className="text-sm">{notice}</p>}
             {error && (
               <Alert variant="destructive">
                 <AlertDescription>{error}</AlertDescription>
@@ -69,12 +88,12 @@ const AdminLogin = () => {
                 placeholder="admin@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="text-black"
+                className="bg-sidebar text-sidebar-foreground border-sidebar-border"
                 required
               />
             </div>
             
-            <div className="space-y-2">
+            {!recovery && <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <Input
                 id="password"
@@ -82,14 +101,14 @@ const AdminLogin = () => {
                 placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="text-black"
+                className="bg-sidebar text-sidebar-foreground border-sidebar-border"
                 required
               />
-            </div>
+            </div>}
             
             <Button 
               type="submit" 
-              className="w-full" 
+              className="w-full bg-sidebar-primary text-sidebar-primary-foreground" 
               disabled={loading}
             >
               {loading ? (
@@ -100,9 +119,12 @@ const AdminLogin = () => {
               ) : (
                 <>
                   <Lock className="mr-2 h-4 w-4" />
-                  Sign In
+                  {recovery ? 'Send Password Reset Link' : 'Sign In'}
                 </>
               )}
+            </Button>
+            <Button type="button" variant="link" className="w-full text-sidebar-foreground" disabled={loading} onClick={() => { setRecovery(!recovery); setError(''); setNotice(''); }}>
+              {recovery ? 'Back to Sign In' : 'Forgot Password?'}
             </Button>
           </form>
           

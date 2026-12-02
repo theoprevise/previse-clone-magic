@@ -4,6 +4,9 @@ import AdminLogin from "@/pages/AdminLogin";
 export const Route = createFileRoute("/admin-login")({
   head: () => ({
     meta: [
+      { name: 'description', content: 'Sign in to your Previse Mortgage administrator account or request a password reset.' },
+      { property: 'og:description', content: 'Sign in to your Previse Mortgage administrator account or request a password reset.' },
+      { name: 'twitter:card', content: 'summary' },
       {
         "title": "Admin Login | Previse Mortgage"
       },

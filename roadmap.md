@@ -1,4 +1,5 @@
 - [x] DSCR Search campaign: finish lead tracking + cookie notice
+- [x] Admin access: add password recovery, verify the page, and send the owner's reset email (Auth accepted; inbox receipt and owner's password change await owner).
 - [x] DSCR Search campaign: created
 - [x] Pause Real Estate Investment Broker campaign (needs approval)
 - [x] Technical SEO: make existing blog loading and sanitization SSR-safe, with explicit errors and article metadata

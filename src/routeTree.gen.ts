@@ -45,6 +45,7 @@ import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RealEstateInvestmentLoansRouteImport } from './routes/real-estate-investment-loans'
 import { Route as RealtorPartnershipRouteImport } from './routes/realtor-partnership'
 import { Route as RefinanceRouteImport } from './routes/refinance'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as ScheduleThankYouRouteImport } from './routes/schedule-thank-you'
 import { Route as ServicesFaqRouteImport } from './routes/services-faq'
@@ -245,6 +246,11 @@ const RefinanceRoute = RefinanceRouteImport.update({
   path: '/refinance',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScheduleRoute = ScheduleRouteImport.update({
   id: '/schedule',
   path: '/schedule',
@@ -363,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/real-estate-investment-loans': typeof RealEstateInvestmentLoansRoute
   '/realtor-partnership': typeof RealtorPartnershipRoute
   '/refinance': typeof RefinanceRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/schedule': typeof ScheduleRoute
   '/schedule-thank-you': typeof ScheduleThankYouRoute
   '/services-faq': typeof ServicesFaqRoute
@@ -417,6 +424,7 @@ export interface FileRoutesByTo {
   '/real-estate-investment-loans': typeof RealEstateInvestmentLoansRoute
   '/realtor-partnership': typeof RealtorPartnershipRoute
   '/refinance': typeof RefinanceRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/schedule': typeof ScheduleRoute
   '/schedule-thank-you': typeof ScheduleThankYouRoute
   '/services-faq': typeof ServicesFaqRoute
@@ -472,6 +480,7 @@ export interface FileRoutesById {
   '/real-estate-investment-loans': typeof RealEstateInvestmentLoansRoute
   '/realtor-partnership': typeof RealtorPartnershipRoute
   '/refinance': typeof RefinanceRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/schedule': typeof ScheduleRoute
   '/schedule-thank-you': typeof ScheduleThankYouRoute
   '/services-faq': typeof ServicesFaqRoute
@@ -528,6 +537,7 @@ export interface FileRouteTypes {
     | '/real-estate-investment-loans'
     | '/realtor-partnership'
     | '/refinance'
+    | '/reset-password'
     | '/schedule'
     | '/schedule-thank-you'
     | '/services-faq'
@@ -582,6 +592,7 @@ export interface FileRouteTypes {
     | '/real-estate-investment-loans'
     | '/realtor-partnership'
     | '/refinance'
+    | '/reset-password'
     | '/schedule'
     | '/schedule-thank-you'
     | '/services-faq'
@@ -636,6 +647,7 @@ export interface FileRouteTypes {
     | '/real-estate-investment-loans'
     | '/realtor-partnership'
     | '/refinance'
+    | '/reset-password'
     | '/schedule'
     | '/schedule-thank-you'
     | '/services-faq'
@@ -691,6 +703,7 @@ export interface RootRouteChildren {
   RealEstateInvestmentLoansRoute: typeof RealEstateInvestmentLoansRoute
   RealtorPartnershipRoute: typeof RealtorPartnershipRoute
   RefinanceRoute: typeof RefinanceRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ScheduleRoute: typeof ScheduleRoute
   ScheduleThankYouRoute: typeof ScheduleThankYouRoute
   ServicesFaqRoute: typeof ServicesFaqRoute
@@ -963,6 +976,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefinanceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/schedule': {
       id: '/schedule'
       path: '/schedule'
@@ -1115,6 +1135,7 @@ const rootRouteChildren: RootRouteChildren = {
   RealEstateInvestmentLoansRoute: RealEstateInvestmentLoansRoute,
   RealtorPartnershipRoute: RealtorPartnershipRoute,
   RefinanceRoute: RefinanceRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ScheduleRoute: ScheduleRoute,
   ScheduleThankYouRoute: ScheduleThankYouRoute,
   ServicesFaqRoute: ServicesFaqRoute,

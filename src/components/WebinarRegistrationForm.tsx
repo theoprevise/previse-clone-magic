@@ -1,6 +1,7 @@
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
-import { useState } from "react";
+import { useState, useId } from "react";
+import PhoneFieldNote from "@/components/PhoneFieldNote";
 import { useNavigate, Link } from "@/lib/router-compat";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ const WebinarRegistrationForm = ({ webinarDate }: WebinarRegistrationFormProps) 
   const [smsConsent, setSmsConsent] = useState(false);
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const phoneNoteId = useId();
   const [phone, setPhone] = useState("");
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -122,8 +124,9 @@ const WebinarRegistrationForm = ({ webinarDate }: WebinarRegistrationFormProps) 
 
       <div className="space-y-2">
         <Label htmlFor="phone" className="text-white">Phone Number *</Label>
-        <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(formatUSPhoneInput(e.target.value))} placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} className="bg-white/10 border-white/20 text-white placeholder:text-white/50" />
+        <Input id="phone" type="tel" value={phone} onChange={(e) => setPhone(formatUSPhoneInput(e.target.value))} placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} aria-describedby={phoneNoteId} className="h-11 bg-white/10 border-white/20 text-white placeholder:text-white/50" />
         {errors['phone'] && <p className="text-red-400 text-sm">{errors['phone']}</p>}
+        <PhoneFieldNote id={phoneNoteId} className="text-white/80" />
       </div>
 
       <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} className="[&_label]:text-white/80" />

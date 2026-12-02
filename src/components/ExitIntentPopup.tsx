@@ -1,6 +1,7 @@
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
+import PhoneFieldNote from '@/components/PhoneFieldNote';
 import { Link } from '@/lib/router-compat';
 import { X, Gift, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
 const ExitIntentPopup = () => {
+  const phoneNoteId = useId();
   const [isOpen, setIsOpen] = useState(false);
   const [smsConsent, setSmsConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -129,8 +131,9 @@ const ExitIntentPopup = () => {
                   {errors['email'] && <p className="text-xs text-red-500 mt-1">{errors['email']}</p>}
                 </div>
                 <div>
-                  <Input name="phone" type="tel" placeholder="US Phone Number *" inputMode="tel" autoComplete="tel-national" maxLength={20} value={formData.phone} onChange={handleChange} className={`border-gray-200 focus:border-accent ${errors['phone'] ? 'border-red-400' : ''}`} />
+                  <Input name="phone" type="tel" placeholder="US Phone Number *" inputMode="tel" autoComplete="tel-national" maxLength={20} value={formData.phone} onChange={handleChange} aria-describedby={phoneNoteId} className={`h-11 border-gray-200 focus:border-accent ${errors['phone'] ? 'border-red-400' : ''}`} />
                   {errors['phone'] && <p className="text-xs text-red-500 mt-1">{errors['phone']}</p>}
+                  <PhoneFieldNote id={phoneNoteId} className="text-gray-500" />
                 </div>
                 <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
                 <p className="text-xs text-gray-500 leading-relaxed">

@@ -1,6 +1,7 @@
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
-import { useState } from 'react';
+import { useState, useId } from 'react';
+import PhoneFieldNote from '@/components/PhoneFieldNote';
 import { Link } from '@/lib/router-compat';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -12,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 
 const ContactSection = () => {
   const { toast } = useToast();
+  const phoneNoteId = useId();
   const [step, setStep] = useState<'form' | 'done'>('form');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [smsConsent, setSmsConsent] = useState(false);
@@ -123,12 +125,14 @@ const ContactSection = () => {
                       inputMode="tel"
                       autoComplete="tel-national"
                       maxLength={20}
+                      aria-describedby={phoneNoteId}
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      className={`w-full p-4 bg-transparent border-2 rounded-lg text-white placeholder-white/60 focus:border-accent focus:outline-hidden ${errors['phone'] ? 'border-red-400' : 'border-border'}`}
+                      className={`w-full p-4 text-base bg-transparent border-2 rounded-lg text-white placeholder-white/60 focus:border-accent focus:outline-hidden ${errors['phone'] ? 'border-red-400' : 'border-border'}`}
                     />
                     {errors['phone'] && <p className="text-red-400 text-xs mt-1">{errors['phone']}</p>}
+                    <PhoneFieldNote id={phoneNoteId} className="text-white/80" />
                   </div>
                   <div>
                     <textarea

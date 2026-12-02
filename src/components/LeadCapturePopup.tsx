@@ -1,6 +1,7 @@
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
+import PhoneFieldNote from "@/components/PhoneFieldNote";
 import { Link } from "@/lib/router-compat";
 import { X, CheckCircle, Sparkles, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ const LeadCapturePopup = () => {
   const [showThankYou, setShowThankYou] = useState(false);
   const [step, setStep] = useState<'form' | 'otp'>('form');
   const { toast } = useToast();
+  const phoneNoteId = useId();
 
   const [formData, setFormData] = useState({
     first_name: "",
@@ -164,7 +166,8 @@ const LeadCapturePopup = () => {
             </div>
             <div className="space-y-1">
               <Label htmlFor="phone" className="text-sm">Phone Number *</Label>
-              <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} required className="h-9" />
+              <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} required aria-describedby={phoneNoteId} className="h-10" />
+              <PhoneFieldNote id={phoneNoteId} />
             </div>
             <SmsConsentCheckbox checked={smsConsent} onChange={setSmsConsent} />
             <p className="text-xs text-muted-foreground leading-relaxed">

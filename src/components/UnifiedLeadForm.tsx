@@ -1,5 +1,6 @@
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId } from 'react';
+import PhoneFieldNote from '@/components/PhoneFieldNote';
 import { useSearchParams, useNavigate, Link } from '@/lib/router-compat';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -56,6 +57,7 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const phoneNoteId = useId();
 
   // Steps: 'form' -> 'otp' -> 'submitting'
   const [step, setStep] = useState<'form' | 'otp' | 'submitting'>('form');
@@ -266,13 +268,15 @@ export const UnifiedLeadForm: React.FC<UnifiedLeadFormProps> = ({
             inputMode="tel"
             autoComplete="tel-national"
             maxLength={20}
-            className={`bg-background/50 border-border ${errors['phone'] ? 'border-destructive' : ''} ${phoneVerified ? 'border-green-500 pr-8' : ''}`}
+            aria-describedby={phoneNoteId}
+            className={`h-11 bg-background/50 border-border ${errors['phone'] ? 'border-destructive' : ''} ${phoneVerified ? 'border-green-500 pr-8' : ''}`}
           />
           {phoneVerified && (
             <CheckCircle2 className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-green-500" />
           )}
         </div>
         {errors['phone'] && <p className="text-sm text-destructive">{errors['phone']}</p>}
+        <PhoneFieldNote id={phoneNoteId} />
       </div>
 
       {effectiveShowAddress && (

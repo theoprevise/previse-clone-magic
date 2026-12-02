@@ -16,3 +16,5 @@
 - [x] Google Ads: restore approved keyword match types + add blocked searches
 
 - [x] Remove the "Let us help you" lead popup from admin pages (admin-login, /admin); keep it on public pages
+
+- [x] Phone fields: add the "we'll call to discuss financing options" reassurance beside every phone field and make them easier to complete on mobile

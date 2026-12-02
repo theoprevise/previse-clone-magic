@@ -1,6 +1,7 @@
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
-import { useState } from 'react';
+import { useState, useId } from 'react';
+import PhoneFieldNote from '@/components/PhoneFieldNote';
 import { useNavigate, Link } from '@/lib/router-compat';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
@@ -14,6 +15,7 @@ import { Loader2, Send, CheckCircle2 } from 'lucide-react';
 const HeroLeadForm = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const phoneNoteId = useId();
   const [step, setStep] = useState<'form' | 'otp' | 'submitting'>('form');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [smsConsent, setSmsConsent] = useState(false);
@@ -114,7 +116,7 @@ const HeroLeadForm = () => {
           <Input name="lastName" placeholder="Last Name" value={formData.lastName} onChange={handleChange} className="bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500" />
         </div>
         
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1">
             <Input
               name="phone"
@@ -123,11 +125,13 @@ const HeroLeadForm = () => {
               inputMode="tel"
               autoComplete="tel-national"
               maxLength={20}
+              aria-describedby={phoneNoteId}
               value={formData.phone}
               onChange={handleChange}
-              className={`bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 ${errors['phone'] ? 'border-red-400' : ''}`}
+              className={`h-11 bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 ${errors['phone'] ? 'border-red-400' : ''}`}
             />
             {errors['phone'] && <p className="text-xs text-red-500">{errors['phone']}</p>}
+            <PhoneFieldNote id={phoneNoteId} className="text-gray-500" />
           </div>
           <div className="space-y-1">
             <Input

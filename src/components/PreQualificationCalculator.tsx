@@ -1,6 +1,7 @@
 import SmsConsentCheckbox, { smsConsentFields } from '@/components/SmsConsentCheckbox';
 import { formatUSPhoneInput, normalizeUSPhone, US_PHONE_ERROR } from '@/lib/us-phone';
-import { useState } from 'react';
+import { useState, useId } from 'react';
+import PhoneFieldNote from '@/components/PhoneFieldNote';
 import { Link } from '@/lib/router-compat';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,6 +28,7 @@ interface PreQualData {
 }
 
 const PreQualificationCalculator = () => {
+  const phoneNoteId = useId();
   const [step, setStep] = useState(1);
   const [showOTP, setShowOTP] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -207,8 +209,9 @@ const PreQualificationCalculator = () => {
             </div>
             <div>
               <Label htmlFor="phone">Phone Number *</Label>
-              <Input id="phone" name="phone" type="tel" placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} value={formData.phone} onChange={handleChange} className={contactErrors['phone'] ? 'border-destructive' : ''} />
+              <Input id="phone" name="phone" type="tel" placeholder="(717) 555-0123" inputMode="tel" autoComplete="tel-national" maxLength={20} value={formData.phone} onChange={handleChange} aria-describedby={phoneNoteId} className={`h-11 ${contactErrors['phone'] ? 'border-destructive' : ''}`} />
               {contactErrors['phone'] && <p className="text-xs text-destructive mt-1">{contactErrors['phone']}</p>}
+              <PhoneFieldNote id={phoneNoteId} />
             </div>
             <SmsConsentCheckbox checked={formData.consent} onChange={(checked) => setFormData(prev => ({ ...prev, consent: checked }))} className="pt-2" />
             <p className="text-xs text-muted-foreground leading-relaxed">By submitting, you agree to be contacted by Previse Mortgage LLC by phone or email about your inquiry. Texting is optional. View our <Link to="/privacy-policy" className="text-primary underline hover:text-primary/80">Privacy Policy</Link>.</p>

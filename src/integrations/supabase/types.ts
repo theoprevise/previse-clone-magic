@@ -27,6 +27,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           content: string
@@ -63,6 +64,7 @@ export type Database = {
           trigger_event: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -94,6 +96,7 @@ export type Database = {
           status: string
           step_id: string | null
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           clicked_at?: string | null
@@ -148,6 +151,7 @@ export type Database = {
           step_order: number
           subject: string
         }
+        ComputedFields: never
         Insert: {
           body_template: string
           campaign_id: string
@@ -205,7 +209,9 @@ export type Database = {
           utm_source: string | null
           zapier_synced: boolean | null
           zip_code: string | null
+          calculate_lead_score: number | null
         }
+        ComputedFields: "calculate_lead_score"
         Insert: {
           address?: string | null
           campaign_type?: string | null
@@ -294,6 +300,7 @@ export type Database = {
           timeline: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           additional_info?: string | null
           annual_income?: string | null
@@ -359,6 +366,7 @@ export type Database = {
           id: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           code: string
@@ -388,6 +396,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           candidates?: string[]
           error?: string | null
@@ -416,6 +425,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -441,6 +451,7 @@ export type Database = {
           thank_you_sent: boolean
           webinar_date: string
         }
+        ComputedFields: never
         Insert: {
           attended?: boolean
           email: string
@@ -473,7 +484,12 @@ export type Database = {
     }
     Functions: {
       calculate_lead_score: {
-        Args: { lead_row: Database["public"]["Tables"]["leads"]["Row"] }
+        Args: {
+          lead_row: Omit<
+            Database["public"]["Tables"]["leads"]["Row"],
+            Database["public"]["Tables"]["leads"]["ComputedFields"]
+          >
+        }
         Returns: number
       }
       has_role: {

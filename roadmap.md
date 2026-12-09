@@ -18,3 +18,7 @@
 - [x] Remove the "Let us help you" lead popup from admin pages (admin-login, /admin); keep it on public pages
 
 - [x] Phone fields: add the "we'll call to discuss financing options" reassurance beside every phone field and make them easier to complete on mobile
+
+- [x] Chat widget: hide the white "Hi there!" prompt card, keep the round blue chat button and the "Questions? Call or text now" pill
+- [x] Google reviews: add Ryan Kaplan's review and update the stated review total to 5
+- [x] Search Console: resubmit the sitemap after publishing the three new state pages

@@ -27,7 +27,7 @@ const HomeLoansContent = () => {
                 Financing the <span className="text-accent">Next Door</span> You Buy
               </h3>
               <p>
-                Cash flow, entity structure, exit plan, and how fast you need to close all shape which investor program fits. Previse Mortgage matches investors across 29 states with rental, multifamily, and bridge financing from 50+ wholesale lenders — whether it's your first duplex or your twentieth unit.
+                Cash flow, entity structure, exit plan, and how fast you need to close all shape which investor program fits. Previse Mortgage matches investors across 29 states with rental, multifamily, and bridge financing from leading investor lenders — whether it's your first duplex or your twentieth unit.
               </p>
             </div>
 
@@ -39,7 +39,8 @@ const HomeLoansContent = () => {
                   </Link>
                 </h3>
                 <p className="text-white/80 text-base">
-                  Qualify on the property's rent instead of tax returns or DTI. Close in an LLC, finance an unlimited number of rentals, and keep your personal balance sheet uncluttered.
+                  Qualify on the property's rent instead of tax returns or DTI. Close in an LLC, finance an unlimited number of rentals, and keep your personal balance sheet uncluttered.{" "}
+                  <Link to="/dscr-loans" className="text-accent underline">Estimate your DSCR</Link>
                 </p>
               </div>
 

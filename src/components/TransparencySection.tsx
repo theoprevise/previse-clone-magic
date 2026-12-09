@@ -67,8 +67,8 @@ const TransparencySection = () => {
               <p className="text-muted-foreground text-sm leading-relaxed">
                 But here's what big banks can't do: when your deal has complexity — a 1099 contractor 
                 income, a rental portfolio, a recent bankruptcy, or a tight timeline on a unique 
-                property — <strong className="text-foreground">Previse Mortgage's access to 50+ 
-                wholesale lenders and niche non-QM programs finds solutions that banks simply don't 
+                property — <strong className="text-foreground">Previse Mortgage's access to leading investor
+                lenders and niche non-QM programs finds solutions that banks simply don't 
                 offer.</strong> That's where our pricing premium delivers real savings and certainty.
               </p>
             </div>

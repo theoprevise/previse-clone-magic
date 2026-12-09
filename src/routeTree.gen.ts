@@ -21,6 +21,9 @@ import { Route as DscrLoanGuideRouteImport } from './routes/dscr-loan-guide'
 import { Route as DscrLoanGuidePrintRouteImport } from './routes/dscr-loan-guide-print'
 import { Route as DscrLoanGuideThankYouRouteImport } from './routes/dscr-loan-guide-thank-you'
 import { Route as DscrLoansRouteImport } from './routes/dscr-loans'
+import { Route as DscrLoansColoradoRouteImport } from './routes/dscr-loans-colorado'
+import { Route as DscrLoansFloridaRouteImport } from './routes/dscr-loans-florida'
+import { Route as DscrLoansMarylandRouteImport } from './routes/dscr-loans-maryland'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as EventsThankYouRouteImport } from './routes/events-thank-you'
 import { Route as FhaLoansRouteImport } from './routes/fha-loans'
@@ -121,6 +124,21 @@ const DscrLoanGuideThankYouRoute = DscrLoanGuideThankYouRouteImport.update({
 const DscrLoansRoute = DscrLoansRouteImport.update({
   id: '/dscr-loans',
   path: '/dscr-loans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DscrLoansColoradoRoute = DscrLoansColoradoRouteImport.update({
+  id: '/dscr-loans-colorado',
+  path: '/dscr-loans-colorado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DscrLoansFloridaRoute = DscrLoansFloridaRouteImport.update({
+  id: '/dscr-loans-florida',
+  path: '/dscr-loans-florida',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DscrLoansMarylandRoute = DscrLoansMarylandRouteImport.update({
+  id: '/dscr-loans-maryland',
+  path: '/dscr-loans-maryland',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -345,6 +363,9 @@ export interface FileRoutesByFullPath {
   '/dscr-loan-guide-print': typeof DscrLoanGuidePrintRoute
   '/dscr-loan-guide-thank-you': typeof DscrLoanGuideThankYouRoute
   '/dscr-loans': typeof DscrLoansRoute
+  '/dscr-loans-colorado': typeof DscrLoansColoradoRoute
+  '/dscr-loans-florida': typeof DscrLoansFloridaRoute
+  '/dscr-loans-maryland': typeof DscrLoansMarylandRoute
   '/events': typeof EventsRoute
   '/events-thank-you': typeof EventsThankYouRoute
   '/fha-loans': typeof FhaLoansRoute
@@ -400,6 +421,9 @@ export interface FileRoutesByTo {
   '/dscr-loan-guide-print': typeof DscrLoanGuidePrintRoute
   '/dscr-loan-guide-thank-you': typeof DscrLoanGuideThankYouRoute
   '/dscr-loans': typeof DscrLoansRoute
+  '/dscr-loans-colorado': typeof DscrLoansColoradoRoute
+  '/dscr-loans-florida': typeof DscrLoansFloridaRoute
+  '/dscr-loans-maryland': typeof DscrLoansMarylandRoute
   '/events': typeof EventsRoute
   '/events-thank-you': typeof EventsThankYouRoute
   '/fha-loans': typeof FhaLoansRoute
@@ -456,6 +480,9 @@ export interface FileRoutesById {
   '/dscr-loan-guide-print': typeof DscrLoanGuidePrintRoute
   '/dscr-loan-guide-thank-you': typeof DscrLoanGuideThankYouRoute
   '/dscr-loans': typeof DscrLoansRoute
+  '/dscr-loans-colorado': typeof DscrLoansColoradoRoute
+  '/dscr-loans-florida': typeof DscrLoansFloridaRoute
+  '/dscr-loans-maryland': typeof DscrLoansMarylandRoute
   '/events': typeof EventsRoute
   '/events-thank-you': typeof EventsThankYouRoute
   '/fha-loans': typeof FhaLoansRoute
@@ -513,6 +540,9 @@ export interface FileRouteTypes {
     | '/dscr-loan-guide-print'
     | '/dscr-loan-guide-thank-you'
     | '/dscr-loans'
+    | '/dscr-loans-colorado'
+    | '/dscr-loans-florida'
+    | '/dscr-loans-maryland'
     | '/events'
     | '/events-thank-you'
     | '/fha-loans'
@@ -568,6 +598,9 @@ export interface FileRouteTypes {
     | '/dscr-loan-guide-print'
     | '/dscr-loan-guide-thank-you'
     | '/dscr-loans'
+    | '/dscr-loans-colorado'
+    | '/dscr-loans-florida'
+    | '/dscr-loans-maryland'
     | '/events'
     | '/events-thank-you'
     | '/fha-loans'
@@ -623,6 +656,9 @@ export interface FileRouteTypes {
     | '/dscr-loan-guide-print'
     | '/dscr-loan-guide-thank-you'
     | '/dscr-loans'
+    | '/dscr-loans-colorado'
+    | '/dscr-loans-florida'
+    | '/dscr-loans-maryland'
     | '/events'
     | '/events-thank-you'
     | '/fha-loans'
@@ -679,6 +715,9 @@ export interface RootRouteChildren {
   DscrLoanGuidePrintRoute: typeof DscrLoanGuidePrintRoute
   DscrLoanGuideThankYouRoute: typeof DscrLoanGuideThankYouRoute
   DscrLoansRoute: typeof DscrLoansRoute
+  DscrLoansColoradoRoute: typeof DscrLoansColoradoRoute
+  DscrLoansFloridaRoute: typeof DscrLoansFloridaRoute
+  DscrLoansMarylandRoute: typeof DscrLoansMarylandRoute
   EventsRoute: typeof EventsRoute
   EventsThankYouRoute: typeof EventsThankYouRoute
   FhaLoansRoute: typeof FhaLoansRoute
@@ -806,6 +845,27 @@ declare module '@tanstack/react-router' {
       path: '/dscr-loans'
       fullPath: '/dscr-loans'
       preLoaderRoute: typeof DscrLoansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dscr-loans-colorado': {
+      id: '/dscr-loans-colorado'
+      path: '/dscr-loans-colorado'
+      fullPath: '/dscr-loans-colorado'
+      preLoaderRoute: typeof DscrLoansColoradoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dscr-loans-florida': {
+      id: '/dscr-loans-florida'
+      path: '/dscr-loans-florida'
+      fullPath: '/dscr-loans-florida'
+      preLoaderRoute: typeof DscrLoansFloridaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dscr-loans-maryland': {
+      id: '/dscr-loans-maryland'
+      path: '/dscr-loans-maryland'
+      fullPath: '/dscr-loans-maryland'
+      preLoaderRoute: typeof DscrLoansMarylandRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -1111,6 +1171,9 @@ const rootRouteChildren: RootRouteChildren = {
   DscrLoanGuidePrintRoute: DscrLoanGuidePrintRoute,
   DscrLoanGuideThankYouRoute: DscrLoanGuideThankYouRoute,
   DscrLoansRoute: DscrLoansRoute,
+  DscrLoansColoradoRoute: DscrLoansColoradoRoute,
+  DscrLoansFloridaRoute: DscrLoansFloridaRoute,
+  DscrLoansMarylandRoute: DscrLoansMarylandRoute,
   EventsRoute: EventsRoute,
   EventsThankYouRoute: EventsThankYouRoute,
   FhaLoansRoute: FhaLoansRoute,

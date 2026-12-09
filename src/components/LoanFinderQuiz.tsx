@@ -84,7 +84,7 @@ const getResult = (answers: string[]): LoanResult => {
   if (goal === "refinance") {
     return {
       title: "Refinance Programs",
-      description: "Whether you want a lower rate, shorter term, or cash out equity — we'll compare options from 50+ lenders to find the best fit for your situation.",
+      description: "Whether you want a lower rate, shorter term, or cash out equity — we'll compare options from leading investor lenders to find the best fit for your situation.",
       programs: ["Rate & Term Refinance", "Cash-Out Refinance", "Streamline Refinance", "Debt Consolidation"],
       cta: "Start Your Refinance",
       link: "/refinance",
@@ -103,7 +103,7 @@ const getResult = (answers: string[]): LoanResult => {
 
   return {
     title: "Conventional Purchase Programs",
-    description: "With strong credit and solid savings, you'll likely qualify for competitive conventional loan options. We shop 50+ wholesale lenders to get you the best terms.",
+    description: "With strong credit and solid savings, you'll likely qualify for competitive conventional loan options. We shop leading investor lenders to get you the best terms.",
     programs: ["Conventional Fixed-Rate", "Adjustable-Rate (ARM)", "Jumbo Loans", "Interest-Only Options"],
     cta: "Get Pre-Qualified",
     link: "/pre-qualify",

@@ -66,7 +66,7 @@ const HybridTechHumanSection = () => {
               <ul className="space-y-4">
                 {[
                   { title: "Scenario Strategy & Education", desc: "Teddy or Raine walks you through loan options, trade-offs, and what-ifs — real numbers, not generic advice" },
-                  { title: "Complex File Navigation", desc: "When your situation is non-standard (self-employed, investor, credit events), a human matches you to the right program from 50+ lenders" },
+                  { title: "Complex File Navigation", desc: "When your situation is non-standard (self-employed, investor, credit events), a human matches you to the right program from leading investor lenders" },
                   { title: "Closing Disclosure Walkthrough", desc: "Before you sign, your advisor reviews every line of your closing docs with you — explaining fees, changes, and what to expect" },
                   { title: "Emotional Reassurance", desc: "Buying a home is stressful. Your advisor is a text or call away for questions, nerves, or just a status check when you need to hear a real voice" },
                   { title: "Post-Closing Relationship", desc: "Annual rate reviews, refi strategy, equity check-ins — your advisor stays your advisor for life, not just the transaction" },

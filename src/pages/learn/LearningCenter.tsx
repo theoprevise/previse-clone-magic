@@ -14,6 +14,7 @@ export default function LearningCenter() {
         <p className="text-white/80 text-lg max-w-3xl mb-10">
           Clear, plain-English answers to common mortgage questions about buying a home, refinancing, self-employed income and financing investment property, from Previse Mortgage LLC.
         </p>
+        <p className="text-white/80 mb-10">Investing in rentals? Start with our <Link to="/dscr-loans" className="text-accent underline">DSCR loan guide and calculator</Link>, or see <Link to="/dscr-loans-colorado" className="text-accent underline">Colorado</Link>, <Link to="/dscr-loans-florida" className="text-accent underline">Florida</Link> and <Link to="/dscr-loans-maryland" className="text-accent underline">Maryland</Link> DSCR loans.</p>
         <div className="space-y-10">
           {LEARN_CATEGORIES.map((cat) => {
             const items = LEARN_ARTICLES.filter((a) => a.category === cat.id);

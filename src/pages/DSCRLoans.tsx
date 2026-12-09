@@ -8,6 +8,7 @@ import FAQStructuredData from "@/components/FAQStructuredData";
 import UnifiedLeadForm from "@/components/UnifiedLeadForm";
 import { Building2, ArrowRight, ArrowLeft, CheckCircle2, DollarSign, Briefcase, RefreshCw, Home, MapPin } from "lucide-react";
 import InvestorResources from "@/components/InvestorResources";
+import DscrQuickCalculator from "@/components/DscrQuickCalculator";
 import { INVESTMENT_STATES } from "@/lib/service-areas";
 
 const BROKER_STATEMENT =
@@ -82,6 +83,10 @@ const DSCRLoans = () => {
           <h3 className="text-xl font-bold text-white pt-4">How Rental Income Is Used to Qualify</h3>
           <p className={p}>For leased properties, lenders typically use the current lease. For vacant or newly purchased properties, the appraiser's market rent schedule is commonly used. Some programs consider short-term rental history. The lender's guidelines determine which figure applies.</p>
           <p className={p}>Want to check a property's numbers first? Use the <Link to="/mortgage-calculator" className="text-accent underline underline-offset-2">DSCR estimator in our mortgage calculator</Link> for a preliminary ratio, or read our <Link to="/learn/what-is-a-dscr-loan-pennsylvania" className="text-accent underline underline-offset-2">step-by-step guide to calculating DSCR with PITIA</Link>. An estimate is not a preapproval or loan offer.</p>
+          <h3 className="text-xl font-bold text-white pt-4">Worked DSCR Example</h3>
+          <p className={p}>A rental leases for $3,000 a month. The estimated payment is $1,950 principal and interest, $250 taxes, $150 insurance and $50 HOA — $2,400 PITIA. $3,000 ÷ $2,400 = <strong className="text-accent">1.25 DSCR</strong>, which meets the review target. If rent were $2,700, the ratio would be 1.13 — a larger down payment, a lower loan amount or a different program might be needed.</p>
+          <div className="pt-2"><DscrQuickCalculator /></div>
+          <p className={p}>Investing outside Pennsylvania? See our state guides for <Link to="/dscr-loans-colorado" className="text-accent underline underline-offset-2">DSCR loans in Colorado</Link>, <Link to="/dscr-loans-florida" className="text-accent underline underline-offset-2">DSCR loans in Florida</Link> and <Link to="/dscr-loans-maryland" className="text-accent underline underline-offset-2">DSCR loans in Maryland</Link>.</p>
           <h3 className="text-xl font-bold text-white pt-4">Documents Lenders Usually Ask For</h3>
           <ul className="space-y-2">
             {["Current leases or a rent schedule from the appraisal", "Credit report and identification for each guarantor", "Bank statements showing down payment funds and reserves", "LLC or corporation documents (articles, operating agreement, EIN)", "Insurance quote, tax figures and any HOA dues for the property", "Purchase contract, or the current mortgage statement for a refinance"].map((d) => (

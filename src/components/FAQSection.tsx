@@ -40,7 +40,7 @@ const FAQSection = () => {
     },
     {
       question: "Do you also handle primary residences and refinances?",
-      answer: "Yes. Alongside our investor programs we offer conventional, FHA, VA, USDA, jumbo, and bank statement loans for primary homes and second homes, plus rate-and-term and cash-out refinances — all with broker pricing from 50+ wholesale lenders."
+      answer: "Yes. Alongside our investor programs we offer conventional, FHA, VA, USDA, jumbo, and bank statement loans for primary homes and second homes, plus rate-and-term and cash-out refinances — all with broker pricing from leading investor lenders."
     }
   ];
 

@@ -43,7 +43,7 @@ const AboutSection = () => {
                 self-employed contractors, multi-property investors, and anyone with a complex income story. 
                 He specializes in DSCR investment loans, bank statement qualification for self-employed borrowers, 
                 and non-QM solutions for recent credit events. His consultative approach starts with understanding 
-                your full financial picture before recommending a program from 50+ wholesale lenders.
+                your full financial picture before recommending a program from leading investor lenders.
               </p>
               <a href="mailto:teddy@previsemortgage.com" className="text-accent hover:text-accent-light text-sm font-medium transition-colors">
                 teddy@previsemortgage.com

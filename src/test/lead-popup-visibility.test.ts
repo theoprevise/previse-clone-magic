@@ -19,3 +19,9 @@ describe('lead capture popup visibility', () => {
     expect(shouldShowLeadPopup('/thank-you')).toBe(false);
   });
 });
+
+describe("state DSCR pages", () => {
+  it("hide the popup because they carry a deal-review form", () => {
+    for (const p of ["/dscr-loans-colorado", "/dscr-loans-florida", "/dscr-loans-maryland"]) expect(shouldShowLeadPopup(p)).toBe(false);
+  });
+});

@@ -79,7 +79,8 @@ const GoHighLevelChat = () => {
   }, [isLoaded]);
 
   // The widget renders bottom-left inside its own shadow DOM; move it bottom-right
-  // so it doesn't cover the floating Google reviews card.
+  // so it doesn't cover the floating Google reviews card, and drop the white
+  // "Hi there!" prompt card so only the round chat button remains.
   useEffect(() => {
     if (!isLoaded) return;
     const css = `
@@ -88,6 +89,13 @@ const GoHighLevelChat = () => {
         left: auto !important;
         right: 20px !important;
         align-items: flex-end !important;
+      }
+
+      .lc_text-widget--prompt,
+      .lc_text-widget_prompt--msg-bubble,
+      .lc_text-widget_prompt--prompt-text,
+      .lc_text-widget_prompt--prompt-close {
+        display: none !important;
       }
     `;
     const apply = () => {

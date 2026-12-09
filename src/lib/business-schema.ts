@@ -125,8 +125,8 @@ export const BUSINESS_SCHEMA = {
     "ratingValue": "5.0",
     "bestRating": "5",
     "worstRating": "1",
-    "ratingCount": "4",
-    "reviewCount": "4"
+    "ratingCount": "5",
+    "reviewCount": "5"
   },
   "review": [
     {

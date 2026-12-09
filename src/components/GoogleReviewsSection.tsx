@@ -1,8 +1,13 @@
 import { Star, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// Real reviews from the Previse Mortgage Google Business Profile (synced Nov 1, 2026).
+// Real reviews from the Previse Mortgage Google Business Profile (synced Dec 9, 2026).
 export const GOOGLE_REVIEWS = [
+  {
+    name: "Ryan M. Kaplan",
+    date: "December 2026",
+    text: "Teddy Carbone at Previse Mortgage was the person I could call throughout a complicated refinance tied to a partnership buyout. Before we even got to the loan, he helped me think through negotiations, prioritize what mattered, and work toward a fair outcome while being mindful of the relationship involved. He found financing that fit my situation, worked through the rental-income side, and stayed on top of the lender when delays came up. When we had a chance to close right before Thanksgiving, Teddy pulled everything together on short notice—just nineteen days after the agreement. I’m grateful for his advice, persistence, and the time he put in, and I’d call him again.",
+  },
   {
     name: "Mario Joyner",
     date: "October 2026",
@@ -20,7 +25,7 @@ export const GOOGLE_REVIEWS = [
   },
 ];
 
-export const GOOGLE_REVIEW_COUNT = 4;
+export const GOOGLE_REVIEW_COUNT = 5;
 const REVIEW_LINK = "https://g.page/r/CQVqJbLDScA0EBM/review";
 export const MAPS_LINK = "https://maps.google.com/maps?cid=3801119190356945413";
 

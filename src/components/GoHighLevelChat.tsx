@@ -10,6 +10,21 @@ const GoHighLevelChat = () => {
       return;
     }
 
+    // Load the chat only after the visitor interacts or the page has been idle
+    // for a few seconds, so it doesn't slow down first taps and scrolling.
+    let started = false;
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+    const start = () => {
+      if (started) return;
+      started = true;
+      events.forEach((e) => window.removeEventListener(e, start));
+      window.clearTimeout(idleTimer);
+      inject();
+    };
+    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+    const idleTimer = window.setTimeout(start, 5000);
+
+    function inject() {
     const script = document.createElement('script');
     script.src = 'https://beta.leadconnectorhq.com/loader.js';
     script.setAttribute('data-resources-url', 'https://beta.leadconnectorhq.com/chat-widget/loader.js');
@@ -21,9 +36,11 @@ const GoHighLevelChat = () => {
     };
 
     document.body.appendChild(script);
+    }
 
     return () => {
-      // Don't remove on cleanup to prevent re-loading issues
+      events.forEach((e) => window.removeEventListener(e, start));
+      window.clearTimeout(idleTimer);
     };
   }, []);
 

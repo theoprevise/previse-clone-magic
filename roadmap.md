@@ -22,3 +22,5 @@
 - [x] Chat widget: hide the white "Hi there!" prompt card, keep the round blue chat button and the "Questions? Call or text now" pill
 - [x] Google reviews: add Ryan Kaplan's review and update the stated review total to 5
 - [x] Search Console: resubmit the sitemap after publishing the three new state pages
+
+- [x] Speed up page: chat widget loads on first interaction or after 5s; Facebook pixel script loads after page load

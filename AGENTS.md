@@ -17,3 +17,5 @@
 - Lead phone numbers are validated as US-only by `src/lib/us-phone.ts` in every form, and `send-to-zapier` repeats the same check inline — foreign numbers must be refused even if a form is bypassed; keep both lists in sync.
 - Investor forms pass `investorDeal` to UnifiedLeadForm; deal fields are validated by `src/lib/investor-deal.ts` and saved into existing `leads.state`/`leads.notes` plus a `deal_details` object forwarded to Zapier — no schema change needed.
 - State DSCR pages are flat routes `/dscr-loans-<state>` rendered by `src/components/StateDscrPage.tsx` with per-state content in the route file; add each to `public/sitemap.xml` and `PAGES_WITH_FORMS` — one template keeps state pages consistent and crawlable.
+
+- Third-party chat (GoHighLevel) loads on first visitor interaction or after 5s idle, and the Facebook pixel script is injected after window load (its fbq queue stub stays immediate) — keeps tap responsiveness (INP/TBT) low.

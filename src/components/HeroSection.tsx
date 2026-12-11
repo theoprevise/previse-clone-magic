@@ -56,7 +56,7 @@ const HeroSection = () => {
               </div>
 
               <p className="text-lg md:text-xl text-white/90 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed" itemProp="description">
-                Previse Mortgage LLC is a mortgage broker (NMLS #2730429) built around one thing: investment property financing. We specialize in investment property loans — DSCR, fix-and-flip, multifamily, and portfolio financing that qualify on the deal, not your tax returns. Close in an LLC and scale without loan caps. We arrange investment property financing in 29 states. Primary-home purchase and refinance loans are offered in Pennsylvania and Colorado only.
+                Previse Mortgage LLC is a mortgage broker (NMLS #2730429) here to help you finance your next investment property with confidence. We specialize in investment property loans — DSCR, fix-and-flip, multifamily, and portfolio financing that qualify on the deal, not your tax returns. Close in an LLC and scale without loan caps. We arrange investment property financing in 29 states. Primary-home purchase and refinance loans are offered in Pennsylvania and Colorado only.
               </p>
 
               {/* Team Photos + CTA */}

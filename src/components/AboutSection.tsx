@@ -1,4 +1,4 @@
-import teddyImage from '@/assets/teddy-carbone.jpg';
+import teddyImage from '@/assets/teddy-carbone-web.webp';
 
 const AboutSection = () => {
   return (

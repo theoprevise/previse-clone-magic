@@ -30,7 +30,7 @@ const REVIEW_LINK = "https://g.page/r/CQVqJbLDScA0EBM/review";
 export const MAPS_LINK = "https://maps.google.com/maps?cid=3801119190356945413";
 
 const Stars = () => (
-  <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+  <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
     {Array.from({ length: 5 }).map((_, i) => (
       <Star key={i} className="w-4 h-4 fill-accent text-accent" />
     ))}

@@ -59,7 +59,7 @@ const FloatingReviews = () => {
         </button>
         <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer" className="block pr-5">
           <div className="flex items-center gap-2">
-            <div className="flex gap-0.5" aria-label="5 out of 5 stars">
+            <div className="flex gap-0.5" role="img" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" />
               ))}

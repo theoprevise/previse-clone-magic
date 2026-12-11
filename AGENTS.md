@@ -19,3 +19,5 @@
 - State DSCR pages are flat routes `/dscr-loans-<state>` rendered by `src/components/StateDscrPage.tsx` with per-state content in the route file; add each to `public/sitemap.xml` and `PAGES_WITH_FORMS` — one template keeps state pages consistent and crawlable.
 
 - Third-party chat (GoHighLevel) loads on first visitor interaction or after 5s idle, and the Facebook pixel script is injected after window load (its fbq queue stub stays immediate) — keeps tap responsiveness (INP/TBT) low.
+
+- Displayed images use small web-sized copies (`*-web.webp`) of the originals; originals stay for structured-data/share images — keeps mobile downloads light.

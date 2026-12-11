@@ -24,3 +24,6 @@
 - [x] Search Console: resubmit the sitemap after publishing the three new state pages
 
 - [x] Speed up page: chat widget loads on first interaction or after 5s; Facebook pixel script loads after page load
+
+- [x] PageSpeed fixes: smaller images, accessibility labels, contrast
+- [x] Agentic Browsing score (PageSpeed 1/3)

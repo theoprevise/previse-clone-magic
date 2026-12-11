@@ -66,6 +66,7 @@ const QuickCalculatorWidget = () => {
                     <span className="text-accent font-bold text-lg">{formatCurrency(homePrice)}</span>
                   </div>
                   <Slider
+                    aria-label="Home price"
                     value={[homePrice]}
                     onValueChange={(v) => v[0] !== undefined && setHomePrice(v[0])}
                     min={100000}
@@ -87,6 +88,7 @@ const QuickCalculatorWidget = () => {
                     <span className="text-accent font-bold text-lg">{downPaymentPct}% ({formatCurrency(downPayment)})</span>
                   </div>
                   <Slider
+                    aria-label="Down payment percent"
                     value={[downPaymentPct]}
                     onValueChange={(v) => v[0] !== undefined && setDownPaymentPct(v[0])}
                     min={0}
@@ -108,6 +110,7 @@ const QuickCalculatorWidget = () => {
                     <span className="text-accent font-bold text-lg">{interestRate.toFixed(2)}%</span>
                   </div>
                   <Slider
+                    aria-label="Interest rate"
                     value={[interestRate]}
                     onValueChange={(v) => v[0] !== undefined && setInterestRate(v[0])}
                     min={3}

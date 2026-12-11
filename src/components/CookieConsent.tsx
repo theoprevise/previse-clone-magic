@@ -79,7 +79,7 @@ const CookieConsent = () => {
             <Cookie className="w-3.5 h-3.5 mt-0.5 shrink-0 text-accent" />
             <p className="flex-1 text-[11px] text-muted-foreground leading-4">
               Optional cookies measure visits and support marketing. Closing grants no permission.{" "}
-              <Link to="/privacy-policy" className="text-accent hover:underline">
+              <Link to="/privacy-policy" className="text-accent underline">
                 Privacy Policy
               </Link>
             </p>

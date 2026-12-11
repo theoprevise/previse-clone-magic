@@ -19,7 +19,7 @@ import {
   HelpCircle
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import teddyImage from "@/assets/teddy-carbone.jpg";
+import teddyImage from "@/assets/teddy-carbone-web.webp";
 
 const WEBINAR_DATE = new Date('2026-01-15T18:00:00-05:00');
 

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import StructuredData from "./StructuredData";
 import HeroLeadForm from "./HeroLeadForm";
-import teddyImage from '@/assets/teddy-carbone.jpg';
+import teddyImage from '@/assets/teddy-carbone-web.webp';
 
 
 const HeroSection = () => {
@@ -62,7 +62,9 @@ const HeroSection = () => {
                 <div className="flex items-center gap-6">
                   <img 
                     src={teddyImage} 
-                    alt="Teddy Carbone - Loan Officer" 
+                    alt="Teddy Carbone - Loan Officer"
+                    width="64"
+                    height="64"
                     className="w-16 h-16 rounded-full border-3 border-accent shadow-xl object-cover"
                   />
                   <div className="text-left">

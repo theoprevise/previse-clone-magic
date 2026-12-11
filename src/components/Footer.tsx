@@ -1,7 +1,7 @@
 import { openCookieSettings } from "@/lib/adConsent";
 import { useNavigate, Link } from '@/lib/router-compat';
 import { Youtube, Facebook, Instagram, Linkedin } from 'lucide-react';
-import logoIcon from "@/assets/logo-icon.png";
+import logoIcon from "@/assets/logo-icon-web.webp";
 
 const footerLinks = {
   "Loan Programs": [
@@ -75,7 +75,7 @@ const Footer = () => {
         <div className="text-center">
           {/* Logo section */}
           <div className="mb-12">
-            <img src={logoIcon} alt="Previse Mortgage Logo - Pennsylvania Mortgage Lender" className="h-20 mx-auto mb-8 hover:scale-105 transition-transform duration-300" />
+            <img src={logoIcon} alt="Previse Mortgage Logo - Pennsylvania Mortgage Lender" width="80" height="80" loading="lazy" className="h-20 w-auto mx-auto mb-8 hover:scale-105 transition-transform duration-300" />
           </div>
           
           {/* Company info in modern card */}

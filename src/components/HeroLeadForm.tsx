@@ -147,7 +147,7 @@ const HeroLeadForm = () => {
         </div>
         
         <Select value={formData.helpType} onValueChange={value => setFormData(prev => ({ ...prev, helpType: value }))}>
-          <SelectTrigger className="bg-gray-50 border-gray-200 text-gray-900">
+          <SelectTrigger aria-label="How can we help you?" className="bg-gray-50 border-gray-200 text-gray-900">
             <SelectValue placeholder="How can we help you?" />
           </SelectTrigger>
           <SelectContent className="bg-white border-gray-200 z-50">

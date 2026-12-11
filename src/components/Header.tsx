@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "@/lib/router-compat";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
-import logoFull from "@/assets/logo-full.png";
+import logoFull from "@/assets/logo-full-web.webp";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -39,8 +39,10 @@ const Header = () => {
           <div className="flex items-center">
             <img 
               src={logoFull} 
-              alt="Previse Mortgage" 
-              className="h-12 hover:scale-105 transition-transform duration-300 cursor-pointer"
+              alt="Previse Mortgage"
+              width="72"
+              height="48"
+              className="h-12 w-auto hover:scale-105 transition-transform duration-300 cursor-pointer"
               onClick={() => navigate('/')}
             />
           </div>
@@ -122,6 +124,8 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             className="lg:hidden text-white"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}

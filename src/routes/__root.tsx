@@ -72,8 +72,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "preconnect", href: "https://backend.leadconnectorhq.com" },
-      { rel: "preconnect", href: "https://widgets.leadconnectorhq.com" },
       { rel: "preload", as: "style", href: FONT_CSS },
     ],
     scripts: [...HEAD_SCRIPTS, ...[BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA].map((schema) => ({ type: "application/ld+json", children: serializeSchema(schema) }))],

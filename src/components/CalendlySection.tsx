@@ -1,24 +1,47 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BookOpen, TrendingUp, Shield, Clock, CheckCircle } from "lucide-react";
 
+const BOOKING_SCRIPT_SRC = "https://link.previsemortgage.com/js/form_embed.js";
+
 const CalendlySection = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [shouldLoadCalendar, setShouldLoadCalendar] = useState(false);
+
   useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://link.previsemortgage.com/js/form_embed.js';
-    script.type = 'text/javascript';
+    const section = sectionRef.current;
+    if (!section) return;
+    if (!("IntersectionObserver" in window)) {
+      setShouldLoadCalendar(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoadCalendar(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px", threshold: 0.01 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadCalendar || document.querySelector(`script[src="${BOOKING_SCRIPT_SRC}"]`)) return;
+
+    const script = document.createElement("script");
+    script.src = BOOKING_SCRIPT_SRC;
+    script.type = "text/javascript";
     script.async = true;
     document.body.appendChild(script);
 
-    return () => {
-      const existingScript = document.querySelector('script[src="https://link.previsemortgage.com/js/form_embed.js"]');
-      if (existingScript) {
-        document.body.removeChild(existingScript);
-      }
-    };
-  }, []);
+    return () => script.remove();
+  }, [shouldLoadCalendar]);
 
   return (
-    <section id="contact" className="py-20 relative overflow-hidden">
+    <section ref={sectionRef} id="contact" className="py-20 relative overflow-hidden">
       {/* Gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-dark via-primary to-primary-dark" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--accent)/0.08),transparent_60%)]" />
@@ -98,13 +121,21 @@ const CalendlySection = () => {
                   <span className="text-foreground/70 text-xs font-medium">Select a time that works for you</span>
                 </div>
                 <div className="p-3">
-                  <iframe 
-                    src="https://link.previsemortgage.com/widget/booking/mCGtajGuvJ2SRpcD595P" 
-                    style={{width: "100%", border: "none", overflow: "hidden", minHeight: "500px"}}
-                    scrolling="no" 
-                    id="5tsGqmMjQvIcZuvXizTv_1769035890629_booking"
-                    className="rounded-lg"
-                  />
+                  {shouldLoadCalendar ? (
+                    <iframe
+                      src="https://link.previsemortgage.com/widget/booking/mCGtajGuvJ2SRpcD595P"
+                      title="Book a mortgage planning session"
+                      style={{ width: "100%", border: "none", overflow: "hidden", minHeight: "500px" }}
+                      scrolling="no"
+                      loading="lazy"
+                      id="5tsGqmMjQvIcZuvXizTv_1769035890629_booking"
+                      className="rounded-lg"
+                    />
+                  ) : (
+                    <div className="min-h-[500px] flex items-center justify-center text-sm text-muted-foreground">
+                      The calendar will load when you reach this section.
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

@@ -3,6 +3,8 @@ import { useNavigate, Link } from "@/lib/router-compat";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import logoFull from "@/assets/logo-full-web.webp";
+import logoHeader72 from "@/assets/logo-full-header-72.webp";
+import logoHeader144 from "@/assets/logo-full-header-144.webp";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -37,8 +39,10 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <div className="flex items-center">
-            <img 
-              src={logoFull} 
+            <img
+              src={logoHeader72}
+              srcSet={`${logoHeader72} 72w, ${logoHeader144} 144w, ${logoFull} 288w`}
+              sizes="72px"
               alt="Previse Mortgage"
               width="72"
               height="48"

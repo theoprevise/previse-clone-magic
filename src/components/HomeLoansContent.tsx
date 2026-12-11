@@ -40,7 +40,10 @@ const HomeLoansContent = () => {
                 </h3>
                 <p className="text-white/80 text-base">
                   Qualify on the property's rent instead of tax returns or DTI. Close in an LLC, finance an unlimited number of rentals, and keep your personal balance sheet uncluttered.{" "}
-                  <Link to="/dscr-loans" className="text-accent underline">Estimate your DSCR</Link>
+                  <Link to="/dscr-loans" className="text-accent underline">Estimate your DSCR</Link>. State guides:{" "}
+                  <Link to="/dscr-loans-colorado" className="text-accent underline">Colorado</Link>,{" "}
+                  <Link to="/dscr-loans-florida" className="text-accent underline">Florida</Link>,{" "}
+                  <Link to="/dscr-loans-maryland" className="text-accent underline">Maryland</Link>
                 </p>
               </div>
 

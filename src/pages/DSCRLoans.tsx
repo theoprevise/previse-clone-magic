@@ -133,12 +133,12 @@ const DSCRLoans = () => {
           <Card className="bg-white/5 border border-white/10 p-6">
             <Home className="h-7 w-7 text-accent mb-3" />
             <h2 className="text-xl font-bold text-white mb-2">Purchasing an Investment Property</h2>
-            <p className="text-white/75 text-sm">Finance your next rental using the property's projected market rent. Get pre-qualified before you make offers so you know your target price and payment. New to rentals? See <Link to="/learn/how-to-finance-a-rental-property-in-pennsylvania" className="text-accent underline underline-offset-2">how to finance a rental property</Link>.</p>
+            <p className="text-white/75 text-sm">Finance your next rental using the property's projected market rent. Get pre-qualified before you make offers so you know your target price and payment. Buying in an LLC? See <Link to="/learn/llc-investment-property-loans" className="text-accent underline underline-offset-2">LLC investment property loans</Link>. New to rentals? See <Link to="/learn/how-to-finance-a-rental-property-in-pennsylvania" className="text-accent underline underline-offset-2">how to finance a rental property</Link>.</p>
           </Card>
           <Card className="bg-white/5 border border-white/10 p-6">
             <RefreshCw className="h-7 w-7 text-accent mb-3" />
             <h2 className="text-xl font-bold text-white mb-2">DSCR Cash-Out & Rate-and-Term Refinance</h2>
-            <p className="text-white/75 text-sm">Refinance an existing rental to replace a hard-money or bank loan, or access equity for repairs and new acquisitions, subject to lender LTV and seasoning rules. A rate-and-term refinance, without cash out, is also available to change your rate or loan terms.</p>
+            <p className="text-white/75 text-sm">Refinance an existing rental to replace a hard-money or bank loan, or access equity for repairs and new acquisitions, subject to lender LTV and seasoning rules. A rate-and-term refinance, without cash out, is also available to change your rate or loan terms. Read the <Link to="/learn/dscr-cash-out-refinance" className="text-accent underline underline-offset-2">DSCR cash-out refinance guide</Link>, or, if you bought with cash, <Link to="/learn/delayed-financing-investment-property" className="text-accent underline underline-offset-2">how delayed financing works</Link>.</p>
           </Card>
         </div>
         <div className="text-center mt-8 flex flex-wrap gap-3 justify-center">

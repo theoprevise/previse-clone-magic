@@ -381,6 +381,168 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "Investor minimums and which portfolio, blanket, fix-and-flip programs are currently available — confirm.",
     ],
   },
+  {
+    slug: "delayed-financing-investment-property",
+    category: "real-estate-investing",
+    title: "Delayed Financing for Rental Properties | Previse Mortgage",
+    description: "Bought a rental with cash? Learn how delayed financing and DSCR cash-out refinancing can return your funds, what lenders check and what documents to gather.",
+    h1: "What Is Delayed Financing for an Investment Property?",
+    answer:
+      "Delayed financing lets an investor who bought a property with cash take out a mortgage soon after closing to recover some of that cash, instead of waiting for a long seasoning period that a standard cash-out refinance may require. Lenders typically want proof of where the purchase funds came from, a clean settlement statement and an arm's-length purchase. Through Previse Mortgage, DSCR investment loans start at a $250,000 loan amount, a 680+ credit score and a 1.25 DSCR. Eligibility, timing and the amount you can recover depend on the lender program.",
+    sections: [
+      {
+        heading: "How delayed financing works",
+        paragraphs: [
+          "You buy a rental property with cash or funds that are not a mortgage on that property, close, and then apply for a new loan on it. The new loan is underwritten like a refinance, and the proceeds can reimburse part of what you paid.",
+          "Conventional agency guidelines and DSCR lender programs each set their own rules for how soon after purchase you can apply, how much can be financed and how purchase costs are counted. Ask which program applies before you buy, so your cash plan matches the rules.",
+        ],
+      },
+      {
+        heading: "What lenders usually review",
+        paragraphs: [],
+        bullets: [
+          "The final settlement statement showing no mortgage financing was used for the purchase",
+          "Bank statements documenting the source of the purchase funds",
+          "That the purchase was arm's-length (not from a related party), unless the program allows otherwise",
+          "An appraisal and, for a DSCR loan, the lease or market rent compared with the new monthly payment",
+          "Title held in your name or an eligible LLC",
+        ],
+      },
+      {
+        heading: "Delayed financing versus a DSCR cash-out refinance",
+        paragraphs: [
+          "Delayed financing is aimed at recent cash purchases. A DSCR cash-out refinance is for rentals you have owned longer, or properties with an existing loan you want to replace while taking equity out. Both are qualified mainly on the property's rent versus its payment for a DSCR program.",
+        ],
+        links: [
+          { label: "DSCR cash-out refinance guide", to: "/learn/dscr-cash-out-refinance" },
+          { label: "DSCR loans for LLCs and investors", to: "/dscr-loans" },
+        ],
+      },
+    ],
+    caveats: [
+      "Seasoning periods, loan-to-value limits and recoverable amounts vary by lender program and property.",
+      "Meeting minimum requirements is not a loan approval or commitment to lend.",
+      "Consult a tax professional about how a refinance affects your investment.",
+    ],
+    faqs: [
+      { q: "Can I use delayed financing if I bought in an LLC?", a: "Many DSCR programs allow the property to be held in an LLC. Confirm vesting rules with the specific program before closing." },
+      { q: "How soon after buying can I apply?", a: "It depends on the program. Some allow an application shortly after closing; ask before you buy so you know the window." },
+      { q: "Can I recover renovation costs too?", a: "Some programs consider documented improvements, others limit proceeds to the purchase price and closing costs. The lender decides." },
+    ],
+    related: [
+      { label: "DSCR cash-out refinance", to: "/learn/dscr-cash-out-refinance" },
+      { label: "LLC investment property loans", to: "/learn/llc-investment-property-loans" },
+      { label: "What is a DSCR loan?", to: "/learn/what-is-a-dscr-loan-pennsylvania" },
+      { label: "DSCR loans for LLCs and investors", to: "/dscr-loans" },
+    ],
+    inquiry: { label: "Request a DSCR deal review", to: "/dscr-loans#deal-review" },
+    reviewFlags: ["Delayed financing timing and proceeds rules for current lender programs — confirm."],
+  },
+  {
+    slug: "dscr-cash-out-refinance",
+    category: "real-estate-investing",
+    title: "DSCR Cash-Out Refinance for Rentals | Previse Mortgage",
+    description: "How a DSCR cash-out refinance lets you pull equity from a rental using its rent, not your tax returns. Requirements, LTV, seasoning and documents explained.",
+    h1: "How Does a DSCR Cash-Out Refinance Work?",
+    answer:
+      "A DSCR cash-out refinance replaces the loan on a rental property (or finances a free-and-clear one) with a larger loan, and you receive the difference in cash. Qualification is based mainly on the property's accepted rent compared with the new monthly payment (PITIA), not your personal income. Through Previse Mortgage, the starting requirements are a $250,000 minimum loan, a 680+ credit score and a 1.25 DSCR. The maximum cash out depends on the appraised value, lender loan-to-value limits and how long you have owned the property.",
+    sections: [
+      {
+        heading: "Example: how the new payment affects DSCR",
+        paragraphs: [
+          "Illustration only, not a quote: a rental earns $3,500 a month. A larger cash-out loan raises PITIA to $2,800. $3,500 ÷ $2,800 = 1.25, at the review target. Borrowing more would raise the payment and push the ratio below 1.25, so the rent often sets a practical cap on the cash you can take out.",
+        ],
+        links: [{ label: "Estimate your DSCR", to: "/dscr-loans" }],
+      },
+      {
+        heading: "What lenders look at",
+        paragraphs: [],
+        bullets: [
+          "Appraised value and the program's maximum loan-to-value for cash-out",
+          "Seasoning: how long you have owned the property (recent cash purchases may fit delayed financing instead)",
+          "Lease or market rent and the full new PITIA",
+          "Credit score, reserves and the payoff of any existing loan",
+          "Vesting: your name or an eligible LLC",
+        ],
+      },
+      {
+        heading: "Common uses",
+        paragraphs: [],
+        bullets: [
+          "Replacing a hard-money or bridge loan after a renovation",
+          "Pulling equity for a down payment on the next rental",
+          "Funding repairs or improvements",
+        ],
+      },
+    ],
+    caveats: [
+      "Loan-to-value, seasoning and reserve rules vary by lender and property.",
+      "An estimate is not preapproval, an offer or a commitment to lend.",
+    ],
+    faqs: [
+      { q: "Do I need tax returns for a DSCR cash-out refinance?", a: "DSCR programs qualify mainly on the property's rent, so personal tax returns are usually not the basis of approval. Credit, assets and property documents are still reviewed." },
+      { q: "Can I cash out a short-term rental?", a: "Some programs accept short-term rental income with documented history. Eligibility depends on the program and location." },
+    ],
+    related: [
+      { label: "Delayed financing for cash purchases", to: "/learn/delayed-financing-investment-property" },
+      { label: "LLC investment property loans", to: "/learn/llc-investment-property-loans" },
+      { label: "DSCR loans for LLCs and investors", to: "/dscr-loans" },
+      { label: "Refinance options", to: "/refinance" },
+    ],
+    inquiry: { label: "Request a DSCR deal review", to: "/dscr-loans#deal-review" },
+    reviewFlags: ["Cash-out LTV and seasoning ranges for current lender programs — confirm before adding numbers."],
+  },
+  {
+    slug: "llc-investment-property-loans",
+    category: "real-estate-investing",
+    title: "LLC Investment Property Loans & DSCR | Previse Mortgage",
+    description: "Can you get a mortgage in an LLC? How DSCR loans let investors close rentals in an LLC, what documents lenders need and what a personal guarantee means.",
+    h1: "Can I Get an Investment Property Loan in an LLC?",
+    answer:
+      "Yes. Many DSCR loan programs let real estate investors close a rental property in an LLC, which conventional loans usually do not. The lender reviews the LLC's documents and typically requires the members to personally guarantee the loan, so credit is still checked. Through Previse Mortgage, DSCR loans start at a $250,000 loan amount, a 680+ credit score and a 1.25 DSCR, for business-purpose, non-owner-occupied properties.",
+    sections: [
+      {
+        heading: "Documents lenders usually ask for",
+        paragraphs: [],
+        bullets: [
+          "Articles of organization and operating agreement",
+          "EIN letter and certificate of good standing",
+          "Identification of members and their ownership percentages",
+          "Personal guarantee from the qualifying members",
+        ],
+      },
+      {
+        heading: "Why investors use an LLC",
+        paragraphs: [
+          "Investors often hold rentals in an LLC to keep business and personal assets organized. Whether an LLC offers legal or tax benefits for you is a question for an attorney and tax professional, not your lender.",
+          "A personal guarantee means you remain responsible for the loan even though the LLC owns the property.",
+        ],
+      },
+      {
+        heading: "Moving a property into an LLC",
+        paragraphs: [
+          "Transferring a property with an existing loan into an LLC can conflict with that loan's terms. Refinancing into a DSCR loan in the LLC's name is one way investors handle it; ask before you transfer title.",
+        ],
+        links: [{ label: "DSCR cash-out refinance guide", to: "/learn/dscr-cash-out-refinance" }],
+      },
+    ],
+    caveats: [
+      "LLC eligibility and guarantee rules vary by lender program.",
+      "Previse Mortgage does not give legal or tax advice.",
+    ],
+    faqs: [
+      { q: "Can a brand-new LLC get a DSCR loan?", a: "Many programs accept a newly formed LLC because qualification is based on the property and the guarantors. Confirm with the specific program." },
+      { q: "Can I buy a primary residence in an LLC?", a: "No. DSCR loans are for business-purpose, non-owner-occupied investment properties." },
+    ],
+    related: [
+      { label: "DSCR loans for LLCs and investors", to: "/dscr-loans" },
+      { label: "Delayed financing for cash purchases", to: "/learn/delayed-financing-investment-property" },
+      { label: "What is a DSCR loan?", to: "/learn/what-is-a-dscr-loan-pennsylvania" },
+      { label: "Investor loan options", to: "/investors" },
+    ],
+    inquiry: { label: "Request a DSCR deal review", to: "/dscr-loans#deal-review" },
+    reviewFlags: ["LLC documentation and personal guarantee requirements for current lender programs — confirm."],
+  },
 ];
 
 export const getLearnArticle = (slug: string) => LEARN_ARTICLES.find((a) => a.slug === slug);

@@ -10,6 +10,9 @@ const ALL: Resource[] = [
   { to: "/learn/what-is-a-dscr-loan-pennsylvania", label: "What is a DSCR loan? A plain-English guide", desc: "How the debt service coverage ratio is calculated and what lenders look for." },
   { to: "/learn/how-to-finance-a-rental-property-in-pennsylvania", label: "How to finance a rental property", desc: "Down payments, reserves and loan choices for your next rental." },
   { to: "/learn/self-employed-mortgage-options", label: "Mortgage options for self-employed borrowers", desc: "Bank statement and other alternatives when tax returns don't tell the whole story." },
+  { to: "/learn/dscr-cash-out-refinance", label: "DSCR cash-out refinance", desc: "Pull equity from a rental based on its rent." },
+  { to: "/learn/delayed-financing-investment-property", label: "Delayed financing after a cash purchase", desc: "Recover cash soon after buying a rental outright." },
+  { to: "/learn/llc-investment-property-loans", label: "Investment property loans in an LLC", desc: "Documents and guarantees when an LLC holds the rental." },
   { to: "/dscr-loan-guide", label: "Download the DSCR loan guide", desc: "A printable checklist of DSCR requirements and documents." },
   { to: "/real-estate-investment-loans", label: "Investment property loans by state", desc: "See the states where we offer business-purpose investment financing." },
 ];
@@ -34,6 +37,12 @@ const InvestorResources = ({ exclude }: { exclude: string }) => (
           </Link>
         ))}
       </div>
+      <p className="text-white/80 text-center mt-8">
+        DSCR loans by state:{" "}
+        <Link to="/dscr-loans-colorado" className="text-accent underline">Colorado</Link>,{" "}
+        <Link to="/dscr-loans-florida" className="text-accent underline">Florida</Link> and{" "}
+        <Link to="/dscr-loans-maryland" className="text-accent underline">Maryland</Link>.
+      </p>
       <p className="text-white/80 text-center mt-8">
         Have a specific property in mind?{" "}
         <Link to="/schedule" className="text-accent underline font-semibold">Schedule an investor financing call</Link>.

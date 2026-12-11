@@ -51,7 +51,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
 const PRIMARY_HOST = "previsemortgage.com";
 export function canonicalHostRedirect(request: Request): Response | undefined {
   const url = new URL(request.url);
-  if (url.hostname !== `www.${PRIMARY_HOST}`) return undefined;
+  const isWww = url.hostname === `www.${PRIMARY_HOST}`;
+  // Trailing-slash URLs get a permanent redirect to the slashless page (one URL per page).
+  const hasTrailingSlash = url.pathname.length > 1 && url.pathname.endsWith("/");
+  if (!isWww && !hasTrailingSlash) return undefined;
+  if (hasTrailingSlash) url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+  if (!isWww) return Response.redirect(url.toString(), 301);
   url.hostname = PRIMARY_HOST;
   url.protocol = "https:";
   url.port = "";

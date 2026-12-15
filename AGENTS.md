@@ -21,3 +21,5 @@
 - Third-party chat (GoHighLevel) loads on first visitor interaction or after 5s idle, and the Facebook pixel script is injected after window load (its fbq queue stub stays immediate) — keeps tap responsiveness (INP/TBT) low.
 
 - Displayed images use small web-sized copies (`*-web.webp`) of the originals; originals stay for structured-data/share images — keeps mobile downloads light.
+
+- LeadPost uses the exact production HTTPS host/path allowlist in `src/lib/leadpost.ts`, requires shared explicit advertising consent (including GPC), and runs only in an opaque `sandbox="allow-scripts"` frame with no referrer or parent data; destroy the frame before excluded navigation and on withdrawal, never restart it in the same document — prevents borrower access and third-party SPA carryover. Do not add allow-same-origin or forward parent URL/data to the frame.

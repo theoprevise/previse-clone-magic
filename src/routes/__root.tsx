@@ -14,6 +14,7 @@ import { shouldShowLeadPopup } from "@/lib/lead-popup-visibility";
 import CookieConsent from "@/components/CookieConsent";
 import FloatingReviews from "@/components/FloatingReviews";
 import RB2BConsentTracker from "@/components/RB2BConsentTracker";
+import LeadPostTracker from "@/components/LeadPostTracker";
 import ApplicationStartTracker from "@/components/ApplicationStartTracker";
 import NotFound from "@/pages/NotFound";
 import { BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA, serializeSchema } from "@/lib/business-schema";
@@ -120,6 +121,7 @@ function RootComponent() {
           <ConditionalLeadPopup />
           <CookieConsent />
           <RB2BConsentTracker />
+          <LeadPostTracker />
           <ApplicationStartTracker />
         <FloatingReviews />
           <Outlet />

@@ -98,7 +98,7 @@ const CookieConsent = () => {
 
           {showDetails && (
             <div className="mt-2 p-2.5 bg-muted/30 rounded-md space-y-2 animate-fade-in border border-border/50">
-              <p className="text-[11px] leading-4 text-muted-foreground">RB2B receives visit and device information only with Marketing permission. You can withdraw it here at any time or <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of partner advertising</a>.</p>
+              <p className="text-[11px] leading-4 text-muted-foreground">LeadPost uses an isolated pixel for visitor identification and advertising on selected public investor pages only after explicit Marketing permission. It cannot access our forms, borrower information, or page query strings and fragments. Turning Marketing off stops its isolated frame; your browser’s Global Privacy Control also blocks it. RB2B is a separate visitor-identification tool that currently loads independently of these choices. You can also <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of Retention.com partner advertising</a>.</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Shield className="w-3 h-3 text-accent" />
@@ -119,7 +119,7 @@ const CookieConsent = () => {
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-xs text-foreground">Marketing (RB2B, Google)</span>
+                <span className="text-xs text-foreground">Marketing (LeadPost, Google)</span>
                 <Switch
                   aria-label="Marketing consent"
                   disabled={privacySignal}

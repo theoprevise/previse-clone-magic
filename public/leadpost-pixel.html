@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Isolated advertising pixel</title>
+</head>
+<body>
+<script>
+(function () {
+  // Direct visits cannot initialize. The opaque sandbox cannot read the parent,
+  // its forms, URL, storage or cookies, and cannot navigate the top-level page.
+  var started = false;
+  window.addEventListener('message', function (event) {
+    if (started || window.parent === window || event.source !== window.parent ||
+        !['https://previsemortgage.com', 'https://www.previsemortgage.com'].includes(event.origin) ||
+        event.data !== 'leadpost:start' || window.location.search || window.location.hash) return;
+    // Fail closed if embedded without opaque-origin isolation.
+    try { void window.parent.document; return; } catch (_) { /* Expected security boundary. */ }
+    started = true;
+    window.rdcndbg = false;
+    var script = document.createElement('script');
+    script.async = true;
+    script.type = 'text/javascript';
+    script.referrerPolicy = 'no-referrer';
+    script.src = 'https://rdcdn.com/rtjs?aid=36823';
+    document.head.appendChild(script);
+  });
+})();
+</script>
+</body>
+</html>

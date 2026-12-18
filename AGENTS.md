@@ -23,3 +23,5 @@
 - Displayed images use small web-sized copies (`*-web.webp`) of the originals; originals stay for structured-data/share images — keeps mobile downloads light.
 
 - LeadPost uses the exact production HTTPS host/path allowlist in `src/lib/leadpost.ts`, requires shared explicit advertising consent (including GPC), and runs only in an opaque `sandbox="allow-scripts"` frame with no referrer or parent data; destroy the frame before excluded navigation and on withdrawal, never restart it in the same document — prevents borrower access and third-party SPA carryover. Do not add allow-same-origin or forward parent URL/data to the frame.
+
+- Happier Leads (`src/lib/happierleads.ts`) reuses LeadPost's page rule (`isLeadPostPage`), consent gate and opaque-sandbox frame via its own `public/happierleads-pixel.html` — one reviewed page list for both isolated marketing pixels; never load it directly in a page.

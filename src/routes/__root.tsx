@@ -15,6 +15,7 @@ import CookieConsent from "@/components/CookieConsent";
 import FloatingReviews from "@/components/FloatingReviews";
 import RB2BConsentTracker from "@/components/RB2BConsentTracker";
 import LeadPostTracker from "@/components/LeadPostTracker";
+import HappierLeadsTracker from "@/components/HappierLeadsTracker";
 import ApplicationStartTracker from "@/components/ApplicationStartTracker";
 import NotFound from "@/pages/NotFound";
 import { BUSINESS_SCHEMA, FOUNDER_SCHEMA, WEBSITE_SCHEMA, serializeSchema } from "@/lib/business-schema";
@@ -122,6 +123,7 @@ function RootComponent() {
           <CookieConsent />
           <RB2BConsentTracker />
           <LeadPostTracker />
+          <HappierLeadsTracker />
           <ApplicationStartTracker />
         <FloatingReviews />
           <Outlet />

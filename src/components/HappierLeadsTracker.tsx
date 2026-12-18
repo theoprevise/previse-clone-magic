@@ -6,12 +6,10 @@ export default function HappierLeadsTracker() {
   const router = useRouter();
   useEffect(() => {
     const controller = createHappierLeadsController();
-    // Runs before push/replace/pop navigation commits, including programmatic navigation.
+    // Runs before push/replace/pop navigation commits; a true result cancels the in-app
+    // page change because the controller has started a full page load instead.
     const unblock = router.history.block({
-      blockerFn: ({ nextLocation }) => {
-        controller.beforeNavigate(nextLocation.href);
-        return false;
-      },
+      blockerFn: ({ nextLocation }) => controller.beforeNavigate(nextLocation.href),
       enableBeforeUnload: false,
     });
     const unsubscribe = router.subscribe("onResolved", controller.refresh);

@@ -1,13 +1,49 @@
 import { readChoice, onConsentChange } from "./consent";
-import { isLeadPostPage } from "./leadpost";
 
-const attemptedDocuments = new WeakSet<Document>();
+/**
+ * Happier Leads loads DIRECTLY in the page (its script needs first-party storage, which an
+ * opaque sandbox denies). A direct script can read the whole document, its address, cookies
+ * and browser storage, so it may only start in a document proven clean at runtime, and a
+ * loaded script is only ever stopped by leaving the document (full reload or navigation).
+ */
+export const HAPPIER_LEADS_SRC = "https://rest.happierleads.com/v3/script?clientId=5NVZJhwX2M22qEzqkHbBMo";
+export const HAPPIER_LEADS_SCRIPT_ID = "happierleads-direct-pixel";
+/** Set when a field unexpectedly appeared beside the loaded script; keeps this tab blocked. */
+export const HAPPIER_LEADS_BLOCK_KEY = "pm_marketing_pixel_blocked";
+/** Same key LeadCapturePopup writes; once set, the timed inquiry popup never opens. */
+export const LEAD_POPUP_DISMISSED_KEY = "lead_popup_dismissed";
 
-export const HAPPIER_LEADS_FRAME_ID = "happierleads-isolated-pixel";
+// Reviewed pages with no inquiry form, calculator, chat or booking widget of their own.
+// Adding a page requires a privacy review of everything it can render, modals included.
+export const HAPPIER_LEADS_PATHS = [
+  "/learn", "/learn/what-is-a-dscr-loan-pennsylvania",
+  "/learn/delayed-financing-investment-property",
+  "/learn/dscr-cash-out-refinance", "/learn/llc-investment-property-loans",
+] as const;
 
-/** Same production host/path/clean-URL rule as LeadPost: one reviewed list of public marketing pages. */
+const FIELD_SELECTOR =
+  'form, input, textarea, select, dialog, [role="dialog"], [contenteditable]:not([contenteditable="false"])';
+// Everything the official script writes (read from the script served for this client ID).
+const VENDOR_KEYS = ["changed_email_b", "activeTabId", "lastTimeSentToServer"];
+const VENDOR_COOKIE = "hl_ad";
+const SENSITIVE_NAME = /^sb-|supabase|auth|token|password|account|user|email|borrower|applicant/i;
+const SENSITIVE_VALUE = [
+  /[A-Z0-9._%+-]+(?:@|%40)[A-Z0-9.-]+\.[A-Z]{2,}/i, // email address, plain or URL-encoded
+  /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\./, // signed session token
+  /\(?\b\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/, // formatted US phone number
+  /\+1\d{10}\b/,
+];
+
+export type BlockReason = "page" | "tab-blocked" | "navigated" | "popup" | "fields" | "storage";
+
+function isVendorKey(key: string): boolean {
+  return key.startsWith("hl_") || VENDOR_KEYS.includes(key);
+}
+
 export function isHappierLeadsPage(url: URL): boolean {
-  return isLeadPostPage(url);
+  return url.protocol === "https:" && url.port === "" &&
+    ["previsemortgage.com", "www.previsemortgage.com"].includes(url.hostname) &&
+    !url.search && !url.hash && (HAPPIER_LEADS_PATHS as readonly string[]).includes(url.pathname);
 }
 
 export function canLoadHappierLeads(url: URL): boolean {
@@ -15,58 +51,147 @@ export function canLoadHappierLeads(url: URL): boolean {
   return isHappierLeadsPage(url) && readChoice("advertising") === "granted";
 }
 
-/** One controller per root document. No borrower DOM, location or identifiers enter the frame. */
-export function createHappierLeadsController() {
-  let frame: HTMLIFrameElement | undefined;
+/** True when anything a visitor could type into, or a dialog, exists in the document. */
+export function documentHasFields(doc: Document = document): boolean {
+  return doc.querySelector(FIELD_SELECTOR) !== null;
+}
+
+/** True when browser storage or readable cookies hold a session or borrower contact details. Unreadable storage counts as sensitive. */
+export function hasSensitiveStorage(): boolean {
+  try {
+    const entries: [string, string][] = [];
+    for (const storage of [window.localStorage, window.sessionStorage]) {
+      for (let i = 0; i < storage.length; i++) {
+        const key = storage.key(i);
+        if (key !== null) entries.push([key, storage.getItem(key) ?? ""]);
+      }
+    }
+    for (const part of document.cookie.split(";")) {
+      const at = part.indexOf("=");
+      const name = (at < 0 ? part : part.slice(0, at)).trim();
+      if (name) entries.push([name, at < 0 ? "" : part.slice(at + 1)]);
+    }
+    return entries.some(([key, value]) =>
+      (!isVendorKey(key) && SENSITIVE_NAME.test(key)) || SENSITIVE_VALUE.some(pattern => pattern.test(value)));
+  } catch {
+    return true;
+  }
+}
+
+/** Removes everything Happier Leads stored in this browser; other tools' entries are left alone. */
+export function clearHappierLeadsStorage(): void {
+  try {
+    for (const storage of [window.localStorage, window.sessionStorage]) {
+      const keys: string[] = [];
+      for (let i = 0; i < storage.length; i++) {
+        const key = storage.key(i);
+        if (key !== null && isVendorKey(key)) keys.push(key);
+      }
+      for (const key of keys) storage.removeItem(key);
+    }
+    if (!document.cookie.includes(`${VENDOR_COOKIE}=`)) return;
+    const expired = `${VENDOR_COOKIE}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`;
+    document.cookie = expired;
+    const labels = window.location.hostname.split(".");
+    for (let i = 0; i < labels.length - 1; i++) document.cookie = `${expired}; domain=.${labels.slice(i).join(".")}`;
+  } catch { /* Storage unavailable: nothing was stored. */ }
+}
+
+function readFlag(storage: "localStorage" | "sessionStorage", key: string): boolean {
+  try { return window[storage].getItem(key) !== null; } catch { return storage === "sessionStorage"; }
+}
+
+type Deps = { reload: () => void; assign: (href: string) => void };
+const browserDeps: Deps = {
+  reload: () => window.location.reload(),
+  assign: href => window.location.assign(href),
+};
+const attemptedDocuments = new WeakSet<Document>();
+
+/** One controller per root document. */
+export function createHappierLeadsController(deps: Deps = browserDeps) {
+  const entryHref = window.location.href;
+  // Captured before the popup's 15s timer could fire: it can never open in this document.
+  const popupOffAtStart = readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY);
+  let navigated = false; // An in-app page change may leave earlier pages' data in memory.
+  let loaded = false;
+  let leaving = false;
   let disposed = false;
-  const stop = () => {
-    frame?.remove(); // Destroys the third-party browsing context, not just its script tag.
-    frame = undefined;
+
+  const blockReason = (url: URL): BlockReason | null => {
+    if (!isHappierLeadsPage(url)) return "page";
+    if (readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY)) return "tab-blocked";
+    if (navigated) return "navigated";
+    if (!popupOffAtStart || !readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY)) return "popup";
+    if (documentHasFields()) return "fields";
+    if (hasSensitiveStorage()) return "storage";
+    return null;
+  };
+  const leave = (go: () => void) => {
+    if (leaving) return;
+    leaving = true;
+    go();
   };
   const refresh = () => {
-    if (disposed) return;
-    if (!canLoadHappierLeads(new URL(window.location.href))) {
-      stop();
+    if (disposed || leaving) return;
+    if (window.location.href !== entryHref) navigated = true;
+    const url = new URL(window.location.href);
+    const permitted = readChoice("advertising") === "granted";
+    if (!permitted) clearHappierLeadsStorage();
+    if (loaded) {
+      // Withdrawal, GPC, expiry, or the document stopped being clean: only a new document stops the script.
+      const reason = permitted ? blockReason(url) : null;
+      if (permitted && !reason) return;
+      if (reason === "fields") {
+        try { window.sessionStorage.setItem(HAPPIER_LEADS_BLOCK_KEY, "1"); } catch { /* Guard re-checks after reload. */ }
+      }
+      leave(deps.reload);
       return;
     }
-    if (attemptedDocuments.has(document)) return;
+    if (!permitted || attemptedDocuments.has(document) || blockReason(url)) return;
     attemptedDocuments.add(document);
-    const isolated = document.createElement("iframe");
-    isolated.id = HAPPIER_LEADS_FRAME_ID;
-    isolated.title = "Happier Leads marketing pixel";
-    isolated.hidden = true;
-    isolated.setAttribute("sandbox", "allow-scripts");
-    isolated.setAttribute("referrerpolicy", "no-referrer");
-    isolated.src = "/happierleads-pixel.html";
-    isolated.onload = () => {
-      if (frame !== isolated || !canLoadHappierLeads(new URL(window.location.href))) {
-        stop();
-        return;
-      }
-      // Opaque sandbox origin requires '*'; only a constant command is sent to this frame.
-      isolated.contentWindow?.postMessage("happierleads:start", "*");
-    };
-    frame = isolated;
-    document.body.appendChild(isolated);
+    loaded = true;
+    // Official tag: <script defer fetchpriority="low" data-cfasync="false" src="...">
+    const script = document.createElement("script");
+    script.id = HAPPIER_LEADS_SCRIPT_ID;
+    script.defer = true;
+    script.setAttribute("fetchpriority", "low");
+    script.setAttribute("data-cfasync", "false");
+    script.src = HAPPIER_LEADS_SRC;
+    document.head.appendChild(script);
   };
   const unsubscribe = onConsentChange(refresh);
   window.addEventListener("focus", refresh);
+  window.addEventListener("storage", refresh);
   document.addEventListener("visibilitychange", refresh);
-  // GPC has no standardized change event. Also catches consent expiry/cleared storage.
+  // GPC has no change event; also catches consent expiry, new fields and new storage entries.
   const timer = window.setInterval(refresh, 250);
   // StrictMode replays effects synchronously; only the surviving controller may attempt a load.
   queueMicrotask(refresh);
   return {
     refresh,
-    beforeNavigate(href: string) {
-      if (!isHappierLeadsPage(new URL(href, window.location.origin))) stop();
+    isLoaded: () => loaded,
+    /**
+     * Returns true when the in-app page change must be cancelled because a full page load replaces it:
+     * always after the script loaded here, and when entering a page where it may load.
+     */
+    beforeNavigate(href: string): boolean {
+      if (disposed) return false;
+      if (leaving) return true;
+      const target = new URL(href, window.location.origin);
+      if (target.href === window.location.href) return false;
+      const entering = canLoadHappierLeads(target) && popupOffAtStart &&
+        !readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY);
+      if (!loaded && !entering) return false;
+      leave(() => deps.assign(target.href));
+      return true;
     },
     dispose() {
       disposed = true;
-      stop();
       unsubscribe();
       window.clearInterval(timer);
       window.removeEventListener("focus", refresh);
+      window.removeEventListener("storage", refresh);
       document.removeEventListener("visibilitychange", refresh);
     },
   };

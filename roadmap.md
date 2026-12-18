@@ -30,4 +30,4 @@
 
 - [x] LeadPost: installed isolated production-only investor pixel with explicit advertising consent; disclosures, 103 automated tests, mocked allowed/excluded/consent/GPC/SPA browser checks and build passed; not deployed. Real LeadPost receipt/matching remains unverified; sandbox intentionally withholds parent URLs and storage.
 
-- [x] Happier Leads: isolated production-only pixel on the LeadPost page list with explicit Marketing consent; not deployed. Real Happier Leads receipt unverified.
+- [x] Happier Leads: replaced the sandboxed frame (storage error) with consent-gated direct loading on five form-free Learning Center pages proven clean at runtime; fails closed elsewhere; not deployed. Real Happier Leads receipt unverified.

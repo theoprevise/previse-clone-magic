@@ -22,7 +22,8 @@ const CookieConsent = () => {
       const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
       setPrivacySignal(gpc);
       setPreferences({ analytics: readChoice("analytics") === "granted", marketing: readChoice("advertising") === "granted" });
-      void needsAnswer(["analytics", "advertising"]).then(required => {
+      // The first view asks about marketing only; analytics is answered under Manage.
+      void needsAnswer(["advertising"]).then(required => {
         if (!cancelled) setIsVisible(!gpc && (required || readChoice("advertising") === null));
       });
     };
@@ -42,18 +43,16 @@ const CookieConsent = () => {
   }, []);
   useEffect(() => { if (isVisible) panel.current?.focus(); }, [isVisible]);
 
-  const saveConsent = (analytics: boolean, marketing: boolean) => {
+  // analytics === null leaves the visitor's analytics answer exactly as it is.
+  const saveConsent = (analytics: boolean | null, marketing: boolean) => {
     try {
       const key = marketing ? "rb2b_consent_acceptance" : "rb2b_consent_withdrawal";
       localStorage.setItem(key, JSON.stringify({ marketing: marketing && !privacySignal, timestamp: new Date().toISOString(), page: window.location.pathname, noticeVersion: "rb2b-2026-11-30", purpose: "visitor identification and email marketing", recipient: "RB2B" }));
     } catch { /* Choices remain effective in memory if storage is unavailable. */ }
-    saveChoices({ analytics: analytics ? "granted" : "denied", advertising: marketing ? "granted" : "denied" });
+    saveChoices({ ...(analytics === null ? {} : { analytics: analytics ? "granted" as const : "denied" as const }), advertising: marketing ? "granted" : "denied" });
     setIsVisible(false);
   };
 
-  const handleAcceptAll = () => {
-    saveConsent(true, true);
-  };
 
   const handleRejectNonEssential = () => {
     saveConsent(false, false);
@@ -78,7 +77,7 @@ const CookieConsent = () => {
           <div className="flex items-start gap-2">
             <Cookie className="w-3.5 h-3.5 mt-0.5 shrink-0 text-accent" />
             <p className="flex-1 text-[11px] text-muted-foreground leading-4">
-              Optional cookies measure visits and support marketing. Closing grants no permission.{" "}
+              Optional cookies measure visits and support marketing. Allow marketing cookies? Closing grants no permission.{" "}
               <Link to="/privacy-policy" className="text-accent underline">
                 Privacy Policy
               </Link>
@@ -153,12 +152,22 @@ const CookieConsent = () => {
             ) : (
               <>
                 <Button
-                  onClick={handleAcceptAll}
+                  onClick={() => saveConsent(null, true)}
                   disabled={privacySignal}
                   size="sm"
+                  aria-label="Yes, allow marketing cookies"
                   className="h-7 bg-accent px-4 text-[11px] text-accent-foreground hover:bg-accent/90"
                 >
-                  Got it
+                  Yes
+                </Button>
+                <Button
+                  onClick={() => saveConsent(null, false)}
+                  size="sm"
+                  variant="outline"
+                  aria-label="No, do not allow marketing cookies"
+                  className="h-7 border-white/60 bg-transparent px-4 text-[11px] text-white hover:bg-white/10 hover:text-white"
+                >
+                  No
                 </Button>
                 <Button
                   onClick={() => setShowDetails(true)}

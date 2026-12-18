@@ -1,4 +1,5 @@
 import { readChoice, onConsentChange } from "./consent";
+import { shouldShowLeadPopup } from "./lead-popup-visibility";
 
 /**
  * Happier Leads loads DIRECTLY in the page (its script needs first-party storage, which an
@@ -112,9 +113,13 @@ const attemptedDocuments = new WeakSet<Document>();
 export function createHappierLeadsController(deps: Deps = browserDeps) {
   const entryHref = window.location.href;
   // Captured before the popup's 15s timer could fire: it can never open in this document.
-  const popupOffAtStart = readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY);
+  const dismissedAtStart = readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY);
+  // The popup is either not mounted on the page at all, or was dismissed before this document began.
+  const popupOff = (pathname: string, sinceStart: boolean) =>
+    !shouldShowLeadPopup(pathname) || (sinceStart && readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY));
   let navigated = false; // An in-app page change may leave earlier pages' data in memory.
-  let loaded = false;
+  // Read from the document, not kept per controller: a remounted tracker must know the script is running.
+  let loaded = document.getElementById(HAPPIER_LEADS_SCRIPT_ID) !== null;
   let leaving = false;
   let disposed = false;
 
@@ -122,7 +127,7 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     if (!isHappierLeadsPage(url)) return "page";
     if (readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY)) return "tab-blocked";
     if (navigated) return "navigated";
-    if (!popupOffAtStart || !readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY)) return "popup";
+    if (!popupOff(url.pathname, dismissedAtStart)) return "popup";
     if (documentHasFields()) return "fields";
     if (hasSensitiveStorage()) return "storage";
     return null;
@@ -179,8 +184,12 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
       if (disposed) return false;
       if (leaving) return true;
       const target = new URL(href, window.location.origin);
-      if (target.href === window.location.href) return false;
-      const entering = canLoadHappierLeads(target) && popupOffAtStart &&
+      if (target.href === window.location.href) {
+        // Back/forward has already changed the address: reload it as a new document.
+        if (loaded && target.href !== entryHref) leave(deps.reload);
+        return false;
+      }
+      const entering = canLoadHappierLeads(target) && popupOff(target.pathname, true) &&
         !readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY);
       if (!loaded && !entering) return false;
       leave(() => deps.assign(target.href));

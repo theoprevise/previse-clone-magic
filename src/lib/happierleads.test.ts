@@ -2,14 +2,15 @@ import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { saveChoices } from "./consent";
 import { LEADPOST_PATHS } from "./leadpost";
-import { shouldShowLeadPopup } from "./lead-popup-visibility";
+import { PAGES_WITH_FORMS, PAGES_WITHOUT_POPUP, shouldShowLeadPopup } from "./lead-popup-visibility";
 import {
   HAPPIER_LEADS_BLOCK_KEY, HAPPIER_LEADS_PATHS, HAPPIER_LEADS_SCRIPT_ID, HAPPIER_LEADS_SRC, LEAD_POPUP_DISMISSED_KEY,
   canLoadHappierLeads, clearHappierLeadsStorage, documentHasFields, hasSensitiveStorage, isHappierLeadsPage,
 } from "./happierleads";
 
 const SCRIPT = `script#${HAPPIER_LEADS_SCRIPT_ID}`;
-const PAGE = "https://previsemortgage.com/learn/dscr-cash-out-refinance";
+const PAGE = "https://previsemortgage.com/learn/llc-investment-property-loans";
+const CLEAN_PAGE = "https://previsemortgage.com/learn/dscr-cash-out-refinance";
 
 function withLocation<T>(href: string, run: () => T | Promise<T>) {
   const original = window.location;
@@ -39,8 +40,7 @@ describe("Happier Leads page and consent rules", () => {
   it("lists only LeadPost-reviewed pages that carry no inquiry form of their own", () => {
     for (const path of HAPPIER_LEADS_PATHS) {
       expect(LEADPOST_PATHS as readonly string[]).toContain(path);
-      // Pages with their own form are exactly the ones where the timed popup is hidden.
-      expect(shouldShowLeadPopup(path)).toBe(true);
+      expect(PAGES_WITH_FORMS).not.toContain(path);
     }
   });
   it.each([
@@ -185,6 +185,25 @@ describe("Happier Leads direct lifecycle", () => {
     expect(document.querySelector(SCRIPT)).toBeNull();
   }));
 
+  it("loads on the popup-free guide page as soon as the visitor says Yes, never before", () => withLocation(CLEAN_PAGE, () => {
+    expect(PAGES_WITHOUT_POPUP).toEqual(["/learn/dscr-cash-out-refinance"]);
+    expect(shouldShowLeadPopup("/learn/dscr-cash-out-refinance")).toBe(false);
+    expect(shouldShowLeadPopup("/learn/llc-investment-property-loans")).toBe(true);
+    start(); vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+    saveChoices({ advertising: "granted" });
+    expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+  }));
+
+  it("stays off on the popup-free page after No or with Global Privacy Control", () => withLocation(CLEAN_PAGE, () => {
+    start();
+    saveChoices({ advertising: "denied" });
+    Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true });
+    saveChoices({ advertising: "granted" });
+    vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
   it("does not load after an in-app page change into an allowed page", () => withLocation("https://previsemortgage.com/services-faq", () => {
     ready();
     const c = start();
@@ -217,6 +236,22 @@ describe("Happier Leads direct lifecycle", () => {
     expect(deps.assign).toHaveBeenCalledExactlyOnceWith("https://previsemortgage.com/dscr-loans");
     expect(c.beforeNavigate("/admin")).toBe(true); // Still cancelled while the first load is under way.
     expect(deps.assign).toHaveBeenCalledTimes(1);
+  }));
+
+  it("a remounted tracker still treats the running script as loaded", () => withLocation(PAGE, () => {
+    ready();
+    start().dispose();
+    const c = start();
+    expect(c.isLoaded()).toBe(true);
+    expect(c.beforeNavigate("/")).toBe(true);
+    saveChoices({ advertising: "denied" });
+    expect(deps.assign).toHaveBeenCalledTimes(1);
+  }));
+  it("a remounted tracker reloads when the script is running on a page that is not allowed", () => withLocation("https://previsemortgage.com/", () => {
+    ready();
+    const running = document.createElement("script"); running.id = HAPPIER_LEADS_SCRIPT_ID; document.head.appendChild(running);
+    start();
+    expect(deps.reload).toHaveBeenCalledTimes(1);
   }));
 
   it("withdrawal reloads the page and clears vendor storage", () => withLocation(PAGE, () => {

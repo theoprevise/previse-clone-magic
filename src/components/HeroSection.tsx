@@ -2,13 +2,15 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import StructuredData from "./StructuredData";
 import HeroLeadForm from "./HeroLeadForm";
+import HeroInquiryLink from "./HeroInquiryLink";
 import teddyImage from "@/assets/teddy-carbone-web.webp";
 import teddyAvatar64 from "@/assets/teddy-carbone-avatar-64.webp";
 import teddyAvatar128 from "@/assets/teddy-carbone-avatar-128.webp";
 import teddyAvatar256 from "@/assets/teddy-carbone-avatar-256.webp";
 
 
-const HeroSection = () => {
+/** formAsLink: show a matching link to the separate inquiry page instead of the form itself. */
+const HeroSection = ({ formAsLink = false }: { formAsLink?: boolean }) => {
   return (
     <>
       <StructuredData type="service" />
@@ -95,7 +97,7 @@ const HeroSection = () => {
 
             {/* Right Column - Lead Form */}
             <div>
-              <HeroLeadForm />
+              {formAsLink ? <HeroInquiryLink /> : <HeroLeadForm />}
             </div>
           </div>
         </div>

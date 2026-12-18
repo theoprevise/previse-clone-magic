@@ -14,14 +14,21 @@ export const HAPPIER_LEADS_BLOCK_KEY = "pm_marketing_pixel_blocked";
 /** Same key LeadCapturePopup writes; once set, the timed inquiry popup never opens. */
 export const LEAD_POPUP_DISMISSED_KEY = "lead_popup_dismissed";
 
+// The homepage is allowed only in its pixel-safe layout (see isPixelSafeHome): its inquiry form,
+// calculator, loan finder, booking calendar and chat are replaced by links to separate untracked pages.
+export const HAPPIER_LEADS_HOME_PATH = "/";
 // Reviewed pages with no inquiry form, calculator, chat or booking widget of their own.
 // Adding a page requires a privacy review of everything it can render, modals included.
 export const HAPPIER_LEADS_PATHS = [
+  HAPPIER_LEADS_HOME_PATH,
   "/learn", "/learn/what-is-a-dscr-loan-pennsylvania",
   "/learn/delayed-financing-investment-property",
   "/learn/dscr-cash-out-refinance", "/learn/llc-investment-property-loans",
 ] as const;
 
+// Chat and booking tools that run in the page and can hold or store what a visitor types.
+const WIDGET_SELECTOR =
+  'chat-widget, script[src*="leadconnectorhq.com"], script[src*="/js/form_embed.js"], iframe[src*="/widget/booking/"]';
 const FIELD_SELECTOR =
   'form, input, textarea, select, dialog, [role="dialog"], [contenteditable]:not([contenteditable="false"])';
 // Everything the official script writes (read from the script served for this client ID).
@@ -35,7 +42,8 @@ const SENSITIVE_VALUE = [
   /\+1\d{10}\b/,
 ];
 
-export type BlockReason = "page" | "tab-blocked" | "navigated" | "popup" | "fields" | "storage";
+export type BlockReason =
+  "page" | "tab-blocked" | "navigated" | "home-layout" | "popup" | "fields" | "widgets" | "storage";
 
 function isVendorKey(key: string): boolean {
   return key.startsWith("hl_") || VENDOR_KEYS.includes(key);
@@ -102,6 +110,27 @@ function readFlag(storage: "localStorage" | "sessionStorage", key: string): bool
   try { return window[storage].getItem(key) !== null; } catch { return storage === "sessionStorage"; }
 }
 
+let documentEntryHref: string | undefined;
+let pixelSafeHome: boolean | undefined;
+/** The address this document was first loaded at (first caller wins; the root tracker calls it on mount). */
+function entryHrefOf(): string {
+  return (documentEntryHref ??= window.location.href);
+}
+
+/**
+ * Decided once per document and never changed afterwards: true when this document was freshly
+ * loaded at the production homepage with Marketing permission and clean storage. The homepage then
+ * renders links instead of its form, calculator, loan finder, booking calendar and chat, and only
+ * that layout may load the script. False on the server and on first render (read it in an effect).
+ */
+export function isPixelSafeHome(): boolean {
+  if (typeof window === "undefined") return false;
+  if (pixelSafeHome !== undefined) return pixelSafeHome;
+  const url = new URL(window.location.href);
+  return (pixelSafeHome = url.href === entryHrefOf() && url.pathname === HAPPIER_LEADS_HOME_PATH &&
+    canLoadHappierLeads(url) && !readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY) && !hasSensitiveStorage());
+}
+
 type Deps = { reload: () => void; assign: (href: string) => void };
 const browserDeps: Deps = {
   reload: () => window.location.reload(),
@@ -111,7 +140,8 @@ const attemptedDocuments = new WeakSet<Document>();
 
 /** One controller per root document. */
 export function createHappierLeadsController(deps: Deps = browserDeps) {
-  const entryHref = window.location.href;
+  const entryHref = entryHrefOf();
+  isPixelSafeHome(); // Fix the homepage layout decision at document start, before any later consent change.
   // Captured before the popup's 15s timer could fire: it can never open in this document.
   const dismissedAtStart = readFlag("localStorage", LEAD_POPUP_DISMISSED_KEY);
   // The popup is either not mounted on the page at all, or was dismissed before this document began.
@@ -122,13 +152,18 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
   let loaded = document.getElementById(HAPPIER_LEADS_SCRIPT_ID) !== null;
   let leaving = false;
   let disposed = false;
+  let consentChanged = false; // The visitor answered or changed the Marketing choice in this document.
+  let interacted = false; // The visitor typed or picked something in a field in this document.
+  const markInteracted = () => { interacted = true; };
 
   const blockReason = (url: URL): BlockReason | null => {
     if (!isHappierLeadsPage(url)) return "page";
     if (readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY)) return "tab-blocked";
     if (navigated) return "navigated";
+    if (url.pathname === HAPPIER_LEADS_HOME_PATH && !isPixelSafeHome()) return "home-layout";
     if (!popupOff(url.pathname, dismissedAtStart)) return "popup";
     if (documentHasFields()) return "fields";
+    if (document.querySelector(WIDGET_SELECTOR)) return "widgets";
     if (hasSensitiveStorage()) return "storage";
     return null;
   };
@@ -147,13 +182,23 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
       // Withdrawal, GPC, expiry, or the document stopped being clean: only a new document stops the script.
       const reason = permitted ? blockReason(url) : null;
       if (permitted && !reason) return;
-      if (reason === "fields") {
+      if (reason === "fields" || reason === "widgets") {
         try { window.sessionStorage.setItem(HAPPIER_LEADS_BLOCK_KEY, "1"); } catch { /* Guard re-checks after reload. */ }
       }
       leave(deps.reload);
       return;
     }
-    if (!permitted || attemptedDocuments.has(document) || blockReason(url)) return;
+    if (!permitted || attemptedDocuments.has(document)) return;
+    const reason = blockReason(url);
+    if (reason === "home-layout" && consentChanged && !interacted) {
+      // Yes was given on the homepage's normal layout, whose form and chat are already in this
+      // document. Nothing has been typed, so start a new document in the pixel-safe layout.
+      // Only a consent change in this document triggers it, so it cannot repeat.
+      consentChanged = false;
+      if (!readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY) && !hasSensitiveStorage()) leave(deps.reload);
+      return;
+    }
+    if (reason) return;
     attemptedDocuments.add(document);
     loaded = true;
     // Official tag: <script defer fetchpriority="low" data-cfasync="false" src="...">
@@ -165,7 +210,9 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     script.src = HAPPIER_LEADS_SRC;
     document.head.appendChild(script);
   };
-  const unsubscribe = onConsentChange(refresh);
+  const unsubscribe = onConsentChange(() => { consentChanged = true; refresh(); });
+  document.addEventListener("input", markInteracted, true);
+  document.addEventListener("change", markInteracted, true);
   window.addEventListener("focus", refresh);
   window.addEventListener("storage", refresh);
   document.addEventListener("visibilitychange", refresh);
@@ -198,6 +245,8 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     dispose() {
       disposed = true;
       unsubscribe();
+      document.removeEventListener("input", markInteracted, true);
+      document.removeEventListener("change", markInteracted, true);
       window.clearInterval(timer);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("storage", refresh);

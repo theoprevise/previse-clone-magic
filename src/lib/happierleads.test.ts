@@ -4,7 +4,7 @@ import { saveChoices } from "./consent";
 import { LEADPOST_PATHS } from "./leadpost";
 import { PAGES_WITH_FORMS, PAGES_WITHOUT_POPUP, shouldShowLeadPopup } from "./lead-popup-visibility";
 import {
-  HAPPIER_LEADS_BLOCK_KEY, HAPPIER_LEADS_PATHS, HAPPIER_LEADS_SCRIPT_ID, HAPPIER_LEADS_SRC, LEAD_POPUP_DISMISSED_KEY,
+  HAPPIER_LEADS_BLOCK_KEY, HAPPIER_LEADS_HOME_PATH, HAPPIER_LEADS_PATHS, HAPPIER_LEADS_SCRIPT_ID, HAPPIER_LEADS_SRC, LEAD_POPUP_DISMISSED_KEY,
   canLoadHappierLeads, clearHappierLeadsStorage, documentHasFields, hasSensitiveStorage, isHappierLeadsPage,
 } from "./happierleads";
 
@@ -33,18 +33,24 @@ function reset() {
 
 describe("Happier Leads page and consent rules", () => {
   beforeEach(reset);
-  it.each(HAPPIER_LEADS_PATHS)("allows the form-free guide page %s on both production hosts", path => {
+  it("allows exactly the homepage and the five guide pages", () => {
+    expect(HAPPIER_LEADS_HOME_PATH).toBe("/");
+    expect([...HAPPIER_LEADS_PATHS]).toEqual(["/", "/learn", "/learn/what-is-a-dscr-loan-pennsylvania",
+      "/learn/delayed-financing-investment-property", "/learn/dscr-cash-out-refinance", "/learn/llc-investment-property-loans"]);
+  });
+  it.each(HAPPIER_LEADS_PATHS)("allows the reviewed page %s on both production hosts", path => {
     expect(isHappierLeadsPage(new URL(path, "https://previsemortgage.com"))).toBe(true);
     expect(isHappierLeadsPage(new URL(path, "https://www.previsemortgage.com"))).toBe(true);
   });
   it("lists only LeadPost-reviewed pages that carry no inquiry form of their own", () => {
     for (const path of HAPPIER_LEADS_PATHS) {
       expect(LEADPOST_PATHS as readonly string[]).toContain(path);
-      expect(PAGES_WITH_FORMS).not.toContain(path);
+      // The homepage keeps its form for everyone else; it is allowed only in its pixel-safe layout.
+      if (path !== HAPPIER_LEADS_HOME_PATH) expect(PAGES_WITH_FORMS).not.toContain(path);
     }
   });
   it.each([
-    "/", "/dscr-loans", "/investors", "/real-estate-investment-loans",
+    "/get-in-touch", "/loan-finder", "/schedule", "/dscr-loans", "/investors", "/real-estate-investment-loans",
     "/dscr-loans-colorado", "/dscr-loans-florida", "/dscr-loans-maryland",
     "/application", "/application/dscr", "/portal", "/account", "/auth", "/admin", "/admin/leads",
     "/admin-login", "/reset-password", "/thank-you", "/dscr-loan-guide-thank-you",
@@ -178,7 +184,7 @@ describe("Happier Leads direct lifecycle", () => {
     expect(deps.reload).not.toHaveBeenCalled();
   }));
 
-  it.each(["https://previsemortgage.com/", "https://previsemortgage.com/dscr-loans", "https://previsemortgage.com/admin",
+  it.each(["https://previsemortgage.com/get-in-touch", "https://previsemortgage.com/dscr-loans", "https://previsemortgage.com/admin",
     `${PAGE}?email=a@b.co`, `${PAGE}#faq`, "http://localhost:8080/learn"])("never loads on %s", href => withLocation(href, () => {
     ready();
     start(); vi.advanceTimersByTime(1000);
@@ -212,7 +218,7 @@ describe("Happier Leads direct lifecycle", () => {
     expect(document.querySelector(SCRIPT)).toBeNull();
   }));
 
-  it("turns entering an allowed page into a full page load, and leaves other navigation alone", () => withLocation("https://previsemortgage.com/", () => {
+  it("turns entering an allowed page into a full page load, and leaves other navigation alone", () => withLocation("https://previsemortgage.com/services-faq", () => {
     ready();
     const c = start();
     expect(c.beforeNavigate("/fha-loans")).toBe(false);
@@ -247,7 +253,7 @@ describe("Happier Leads direct lifecycle", () => {
     saveChoices({ advertising: "denied" });
     expect(deps.assign).toHaveBeenCalledTimes(1);
   }));
-  it("a remounted tracker reloads when the script is running on a page that is not allowed", () => withLocation("https://previsemortgage.com/", () => {
+  it("a remounted tracker reloads when the script is running on a page that is not allowed", () => withLocation("https://previsemortgage.com/dscr-loans", () => {
     ready();
     const running = document.createElement("script"); running.id = HAPPIER_LEADS_SCRIPT_ID; document.head.appendChild(running);
     start();
@@ -301,5 +307,165 @@ describe("Happier Leads direct lifecycle", () => {
       expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
       other.dispose();
     });
+  });
+});
+
+describe("Happier Leads on the homepage", () => {
+  type Module = typeof import("./happierleads");
+  let controller: ReturnType<Module["createHappierLeadsController"]> | undefined;
+  let module: Module;
+  const HOME = "https://previsemortgage.com/";
+  const NORMAL_HOME = "<form><input name='email'></form>"; // The homepage as everyone without the pixel sees it.
+  const deps = { reload: vi.fn(), assign: vi.fn() };
+  const grant = () => saveChoices({ advertising: "granted" });
+  const start = () => { controller = module.createHappierLeadsController(deps); controller.refresh(); return controller; };
+  beforeEach(async () => {
+    reset(); vi.resetModules(); vi.useFakeTimers(); deps.reload.mockClear(); deps.assign.mockClear();
+    module = await import("./happierleads");
+  });
+  afterEach(() => { controller?.dispose(); controller = undefined; vi.useRealTimers(); });
+
+  it.each([HOME, "https://www.previsemortgage.com/"])("a fresh visit to %s with Marketing on uses the pixel-safe layout and loads the script once", href => withLocation(href, () => {
+    grant();
+    expect(module.isPixelSafeHome()).toBe(true);
+    const c = start(); c.refresh(); vi.advanceTimersByTime(1000);
+    expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+    expect(document.querySelector<HTMLScriptElement>(SCRIPT)?.src).toBe(HAPPIER_LEADS_SRC);
+    c.dispose(); start();
+    expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+    expect(deps.reload).not.toHaveBeenCalled();
+  }));
+
+  it("waits until the inquiry form has left the page", () => withLocation(HOME, () => {
+    grant();
+    document.body.innerHTML = NORMAL_HOME;
+    start(); vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+    document.body.innerHTML = "<a href='/get-in-touch'>Open the Inquiry Form</a>";
+    vi.advanceTimersByTime(300);
+    expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+    expect(deps.reload).not.toHaveBeenCalled();
+  }));
+
+  it.each([
+    ["no Marketing answer", () => {}],
+    ["Marketing No", () => saveChoices({ advertising: "denied" })],
+    ["Global Privacy Control", () => { grant(); Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true }); }],
+    ["a staff sign-in session", () => { grant(); localStorage.setItem("sb-cufykawssrjdftlffuod-auth-token", "{}"); }],
+    ["a stored phone number", () => { grant(); localStorage.setItem("draft", "(717) 555-0100"); }],
+    ["a tab blocked earlier", () => { grant(); sessionStorage.setItem(HAPPIER_LEADS_BLOCK_KEY, "1"); }],
+  ])("keeps the normal homepage and never loads with %s", (_name, arrange) => withLocation(HOME, () => {
+    arrange();
+    expect(module.isPixelSafeHome()).toBe(false);
+    start(); vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+    expect(deps.reload).not.toHaveBeenCalled();
+  }));
+
+  it.each([`${HOME}?email=a@b.co`, `${HOME}?gclid=abc`, `${HOME}#contact`, "http://localhost:8080/",
+    "https://previse-clone-magic.lovable.app/"])("keeps the normal homepage at %s", href => withLocation(href, () => {
+    grant();
+    expect(module.isPixelSafeHome()).toBe(false);
+    start(); vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it.each([
+    ["the chat widget", "<chat-widget></chat-widget>"],
+    ["the chat loader", "<script src='https://beta.leadconnectorhq.com/loader.js'></script>"],
+    ["the booking calendar", "<iframe src='https://link.previsemortgage.com/widget/booking/x'></iframe>"],
+  ])("never loads beside %s", (_name, html) => withLocation(HOME, () => {
+    grant();
+    document.body.innerHTML = html;
+    start(); vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it("Yes on the normal homepage starts a new page once, and never loads beside the form", () => withLocation(HOME, () => {
+    document.body.innerHTML = NORMAL_HOME;
+    start(); vi.advanceTimersByTime(1000);
+    expect(deps.reload).not.toHaveBeenCalled();
+    grant();
+    vi.advanceTimersByTime(1000);
+    expect(deps.reload).toHaveBeenCalledTimes(1);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it("Yes after the visitor typed in the form changes nothing in this page", () => withLocation(HOME, () => {
+    document.body.innerHTML = NORMAL_HOME;
+    start();
+    document.querySelector("input")?.dispatchEvent(new Event("input", { bubbles: true }));
+    grant();
+    vi.advanceTimersByTime(1000);
+    expect(deps.reload).not.toHaveBeenCalled();
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it("No on the normal homepage changes nothing", () => withLocation(HOME, () => {
+    document.body.innerHTML = NORMAL_HOME;
+    start();
+    saveChoices({ advertising: "denied" });
+    vi.advanceTimersByTime(1000);
+    expect(deps.reload).not.toHaveBeenCalled();
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it("never loads on a homepage reached by an in-app page change", () => withLocation("https://previsemortgage.com/fha-loans", () => {
+    grant();
+    const c = start();
+    expect(c.beforeNavigate("/")).toBe(true); // Entering the homepage becomes a full page load.
+    expect(deps.assign).toHaveBeenCalledExactlyOnceWith(HOME);
+    Object.defineProperty(window, "location", { configurable: true, value: new URL(HOME) });
+    expect(module.isPixelSafeHome()).toBe(false);
+    vi.advanceTimersByTime(1000);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it("after loading, leaving for the inquiry form or any page is a full page load", () => withLocation(HOME, () => {
+    grant();
+    const c = start();
+    expect(c.isLoaded()).toBe(true);
+    expect(c.beforeNavigate("/get-in-touch")).toBe(true);
+    expect(deps.assign).toHaveBeenCalledExactlyOnceWith("https://previsemortgage.com/get-in-touch");
+  }));
+
+  it.each([
+    ["turning Marketing off", () => saveChoices({ advertising: "denied" })],
+    ["Global Privacy Control", () => Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true })],
+  ])("%s reloads the homepage and clears vendor storage", (_name, withdraw) => withLocation(HOME, () => {
+    grant();
+    start();
+    localStorage.setItem("hl_lead_id", "abc"); document.cookie = "hl_ad=x; path=/";
+    withdraw();
+    vi.advanceTimersByTime(300);
+    expect(deps.reload).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem("hl_lead_id")).toBeNull();
+    expect(document.cookie).not.toContain("hl_ad=");
+  }));
+
+  it("a form appearing beside the loaded script reloads and blocks the tab", () => withLocation(HOME, () => {
+    grant();
+    start();
+    document.body.innerHTML = NORMAL_HOME;
+    vi.advanceTimersByTime(300);
+    expect(deps.reload).toHaveBeenCalledTimes(1);
+    expect(sessionStorage.getItem(HAPPIER_LEADS_BLOCK_KEY)).toBe("1");
+  }));
+
+  it("the pixel-safe layout holds no form, tool or chat, and the form lives on its own untracked page", () => {
+    const read = (path: string) => readFileSync(path, "utf8");
+    expect(read("src/components/HeroSection.tsx")).toContain("{formAsLink ? <HeroInquiryLink /> : <HeroLeadForm />}");
+    expect(read("src/pages/Index.tsx")).toContain("{!pixelSafe && <GoHighLevelChat />}");
+    expect(read("src/pages/Index.tsx")).toMatch(/pixelSafe \? \([\s\S]*HomeToolLink[\s\S]*\) : \([\s\S]*<QuickCalculatorWidget \/>\s*<LoanFinderQuiz \/>\s*<CalendlySection \/>/);
+    for (const file of ["src/components/HeroInquiryLink.tsx", "src/components/HomeToolLink.tsx"]) {
+      expect(read(file)).not.toMatch(/<form|<input|<Input|<textarea|<select|<Select|<iframe|Dialog|<Link/);
+    }
+    expect(read("src/components/HeroInquiryLink.tsx")).toContain('<a href="/get-in-touch">');
+    expect(read("src/routes/get-in-touch.tsx")).toContain("<HeroLeadForm />");
+    for (const path of ["/get-in-touch", "/loan-finder", "/schedule", "/mortgage-calculator"]) {
+      expect(HAPPIER_LEADS_PATHS as readonly string[]).not.toContain(path);
+      expect(LEADPOST_PATHS as readonly string[]).not.toContain(path);
+    }
+    expect(shouldShowLeadPopup("/get-in-touch")).toBe(false);
   });
 });

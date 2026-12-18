@@ -28,11 +28,13 @@ import { Route as EventsRouteImport } from './routes/events'
 import { Route as EventsThankYouRouteImport } from './routes/events-thank-you'
 import { Route as FhaLoansRouteImport } from './routes/fha-loans'
 import { Route as FirstTimeHomebuyerRouteImport } from './routes/first-time-homebuyer'
+import { Route as GetInTouchRouteImport } from './routes/get-in-touch'
 import { Route as HomebuyerGuideRouteImport } from './routes/homebuyer-guide'
 import { Route as HomebuyerGuidePrintRouteImport } from './routes/homebuyer-guide-print'
 import { Route as HomebuyerGuideThankYouRouteImport } from './routes/homebuyer-guide-thank-you'
 import { Route as HowTheMortgageProcessWorksRouteImport } from './routes/how-the-mortgage-process-works'
 import { Route as InvestorsRouteImport } from './routes/investors'
+import { Route as LoanFinderRouteImport } from './routes/loan-finder'
 import { Route as LpRouteImport } from './routes/lp'
 import { Route as MortgageCalculatorRouteImport } from './routes/mortgage-calculator'
 import { Route as MortgageLenderHarrisburgPaRouteImport } from './routes/mortgage-lender-harrisburg-pa'
@@ -161,6 +163,11 @@ const FirstTimeHomebuyerRoute = FirstTimeHomebuyerRouteImport.update({
   path: '/first-time-homebuyer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GetInTouchRoute = GetInTouchRouteImport.update({
+  id: '/get-in-touch',
+  path: '/get-in-touch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const HomebuyerGuideRoute = HomebuyerGuideRouteImport.update({
   id: '/homebuyer-guide',
   path: '/homebuyer-guide',
@@ -185,6 +192,11 @@ const HowTheMortgageProcessWorksRoute =
 const InvestorsRoute = InvestorsRouteImport.update({
   id: '/investors',
   path: '/investors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoanFinderRoute = LoanFinderRouteImport.update({
+  id: '/loan-finder',
+  path: '/loan-finder',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LpRoute = LpRouteImport.update({
@@ -370,11 +382,13 @@ export interface FileRoutesByFullPath {
   '/events-thank-you': typeof EventsThankYouRoute
   '/fha-loans': typeof FhaLoansRoute
   '/first-time-homebuyer': typeof FirstTimeHomebuyerRoute
+  '/get-in-touch': typeof GetInTouchRoute
   '/homebuyer-guide': typeof HomebuyerGuideRoute
   '/homebuyer-guide-print': typeof HomebuyerGuidePrintRoute
   '/homebuyer-guide-thank-you': typeof HomebuyerGuideThankYouRoute
   '/how-the-mortgage-process-works': typeof HowTheMortgageProcessWorksRoute
   '/investors': typeof InvestorsRoute
+  '/loan-finder': typeof LoanFinderRoute
   '/lp': typeof LpRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/mortgage-lender-harrisburg-pa': typeof MortgageLenderHarrisburgPaRoute
@@ -428,11 +442,13 @@ export interface FileRoutesByTo {
   '/events-thank-you': typeof EventsThankYouRoute
   '/fha-loans': typeof FhaLoansRoute
   '/first-time-homebuyer': typeof FirstTimeHomebuyerRoute
+  '/get-in-touch': typeof GetInTouchRoute
   '/homebuyer-guide': typeof HomebuyerGuideRoute
   '/homebuyer-guide-print': typeof HomebuyerGuidePrintRoute
   '/homebuyer-guide-thank-you': typeof HomebuyerGuideThankYouRoute
   '/how-the-mortgage-process-works': typeof HowTheMortgageProcessWorksRoute
   '/investors': typeof InvestorsRoute
+  '/loan-finder': typeof LoanFinderRoute
   '/lp': typeof LpRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/mortgage-lender-harrisburg-pa': typeof MortgageLenderHarrisburgPaRoute
@@ -487,11 +503,13 @@ export interface FileRoutesById {
   '/events-thank-you': typeof EventsThankYouRoute
   '/fha-loans': typeof FhaLoansRoute
   '/first-time-homebuyer': typeof FirstTimeHomebuyerRoute
+  '/get-in-touch': typeof GetInTouchRoute
   '/homebuyer-guide': typeof HomebuyerGuideRoute
   '/homebuyer-guide-print': typeof HomebuyerGuidePrintRoute
   '/homebuyer-guide-thank-you': typeof HomebuyerGuideThankYouRoute
   '/how-the-mortgage-process-works': typeof HowTheMortgageProcessWorksRoute
   '/investors': typeof InvestorsRoute
+  '/loan-finder': typeof LoanFinderRoute
   '/lp': typeof LpRoute
   '/mortgage-calculator': typeof MortgageCalculatorRoute
   '/mortgage-lender-harrisburg-pa': typeof MortgageLenderHarrisburgPaRoute
@@ -547,11 +565,13 @@ export interface FileRouteTypes {
     | '/events-thank-you'
     | '/fha-loans'
     | '/first-time-homebuyer'
+    | '/get-in-touch'
     | '/homebuyer-guide'
     | '/homebuyer-guide-print'
     | '/homebuyer-guide-thank-you'
     | '/how-the-mortgage-process-works'
     | '/investors'
+    | '/loan-finder'
     | '/lp'
     | '/mortgage-calculator'
     | '/mortgage-lender-harrisburg-pa'
@@ -605,11 +625,13 @@ export interface FileRouteTypes {
     | '/events-thank-you'
     | '/fha-loans'
     | '/first-time-homebuyer'
+    | '/get-in-touch'
     | '/homebuyer-guide'
     | '/homebuyer-guide-print'
     | '/homebuyer-guide-thank-you'
     | '/how-the-mortgage-process-works'
     | '/investors'
+    | '/loan-finder'
     | '/lp'
     | '/mortgage-calculator'
     | '/mortgage-lender-harrisburg-pa'
@@ -663,11 +685,13 @@ export interface FileRouteTypes {
     | '/events-thank-you'
     | '/fha-loans'
     | '/first-time-homebuyer'
+    | '/get-in-touch'
     | '/homebuyer-guide'
     | '/homebuyer-guide-print'
     | '/homebuyer-guide-thank-you'
     | '/how-the-mortgage-process-works'
     | '/investors'
+    | '/loan-finder'
     | '/lp'
     | '/mortgage-calculator'
     | '/mortgage-lender-harrisburg-pa'
@@ -722,11 +746,13 @@ export interface RootRouteChildren {
   EventsThankYouRoute: typeof EventsThankYouRoute
   FhaLoansRoute: typeof FhaLoansRoute
   FirstTimeHomebuyerRoute: typeof FirstTimeHomebuyerRoute
+  GetInTouchRoute: typeof GetInTouchRoute
   HomebuyerGuideRoute: typeof HomebuyerGuideRoute
   HomebuyerGuidePrintRoute: typeof HomebuyerGuidePrintRoute
   HomebuyerGuideThankYouRoute: typeof HomebuyerGuideThankYouRoute
   HowTheMortgageProcessWorksRoute: typeof HowTheMortgageProcessWorksRoute
   InvestorsRoute: typeof InvestorsRoute
+  LoanFinderRoute: typeof LoanFinderRoute
   LpRoute: typeof LpRoute
   MortgageCalculatorRoute: typeof MortgageCalculatorRoute
   MortgageLenderHarrisburgPaRoute: typeof MortgageLenderHarrisburgPaRoute
@@ -896,6 +922,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FirstTimeHomebuyerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/get-in-touch': {
+      id: '/get-in-touch'
+      path: '/get-in-touch'
+      fullPath: '/get-in-touch'
+      preLoaderRoute: typeof GetInTouchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/homebuyer-guide': {
       id: '/homebuyer-guide'
       path: '/homebuyer-guide'
@@ -929,6 +962,13 @@ declare module '@tanstack/react-router' {
       path: '/investors'
       fullPath: '/investors'
       preLoaderRoute: typeof InvestorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/loan-finder': {
+      id: '/loan-finder'
+      path: '/loan-finder'
+      fullPath: '/loan-finder'
+      preLoaderRoute: typeof LoanFinderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lp': {
@@ -1178,11 +1218,13 @@ const rootRouteChildren: RootRouteChildren = {
   EventsThankYouRoute: EventsThankYouRoute,
   FhaLoansRoute: FhaLoansRoute,
   FirstTimeHomebuyerRoute: FirstTimeHomebuyerRoute,
+  GetInTouchRoute: GetInTouchRoute,
   HomebuyerGuideRoute: HomebuyerGuideRoute,
   HomebuyerGuidePrintRoute: HomebuyerGuidePrintRoute,
   HomebuyerGuideThankYouRoute: HomebuyerGuideThankYouRoute,
   HowTheMortgageProcessWorksRoute: HowTheMortgageProcessWorksRoute,
   InvestorsRoute: InvestorsRoute,
+  LoanFinderRoute: LoanFinderRoute,
   LpRoute: LpRoute,
   MortgageCalculatorRoute: MortgageCalculatorRoute,
   MortgageLenderHarrisburgPaRoute: MortgageLenderHarrisburgPaRoute,

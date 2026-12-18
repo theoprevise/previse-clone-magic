@@ -3,6 +3,8 @@ import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import StructuredData from "@/components/StructuredData";
 import SEOHead from "@/components/SEOHead";
+import HomeToolLink from "@/components/HomeToolLink";
+import { usePixelSafeHome } from "@/hooks/usePixelSafeHome";
 
 // Lazy load below-fold components for better LCP
 const FeaturesSection = lazy(() => import("@/components/FeaturesSection"));
@@ -23,6 +25,9 @@ const LoanFinderQuiz = lazy(() => import("@/components/LoanFinderQuiz"));
 const SectionFallback = () => <div className="min-h-[200px]" />;
 
 const Index = () => {
+  // True only in a document where the consent-gated Happier Leads script may run: the page then
+  // links to its form, calculator, loan finder, booking calendar and chat instead of holding them.
+  const pixelSafe = usePixelSafeHome();
   return (
     <div className="min-h-screen bg-primary">
       <SEOHead 
@@ -39,14 +44,46 @@ const Index = () => {
       }} />
       <StructuredData type="loanOrCredit" />
       <Header />
-      <HeroSection />
+      <HeroSection formAsLink={pixelSafe} />
       <Suspense fallback={<SectionFallback />}>
         <FeaturesSection />
         <WhyPreviseSection />
         <GoogleReviewsSection />
-        <QuickCalculatorWidget />
-        <LoanFinderQuiz />
-        <CalendlySection />
+        {pixelSafe ? (
+          <>
+            <HomeToolLink
+              eyebrow="Interactive Tool"
+              title="Estimate Your"
+              highlight="Monthly Payment"
+              text="See how home price, down payment, and rate affect your payment. This is an estimate only — not a commitment to lend. Subject to credit approval."
+              cta="Open the Payment Calculator"
+              href="/mortgage-calculator"
+            />
+            <HomeToolLink
+              eyebrow="Loan Finder"
+              title="Find Your"
+              highlight="Ideal Loan"
+              text="Answer 4 quick questions and we'll recommend the mortgage programs that fit your situation. No email required."
+              cta="Start the Loan Finder"
+              href="/loan-finder"
+            />
+            <HomeToolLink
+              id="contact"
+              eyebrow="Free · 30 Min · No Obligation"
+              title="Book Your"
+              highlight="Planning Session"
+              text="Not a sales call — a structured mortgage education session built around your life goals, timeline, and financial picture."
+              cta="Pick a Time"
+              href="/schedule"
+            />
+          </>
+        ) : (
+          <>
+            <QuickCalculatorWidget />
+            <LoanFinderQuiz />
+            <CalendlySection />
+          </>
+        )}
         <ProcessSection />
         <FAQSection />
         <HomeLoansContent />
@@ -54,7 +91,7 @@ const Index = () => {
         <AboutSection />
 
         <Footer />
-        <GoHighLevelChat />
+        {!pixelSafe && <GoHighLevelChat />}
         <FloatingContactWidget />
       </Suspense>
     </div>

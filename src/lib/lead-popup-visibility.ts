@@ -5,6 +5,7 @@ export const PAGES_WITH_FORMS = [
   "/colorado-dscr-loans", "/dscr-loan-guide", "/investors", "/mortgage-calculator", "/ai-readiness",
   "/pennsylvania-mortgage", "/mortgage-lender-york-pa", "/mortgage-lender-harrisburg-pa",
   "/real-estate-investment-loans", "/dscr-loans-colorado", "/dscr-loans-florida", "/dscr-loans-maryland",
+  "/get-in-touch", "/loan-finder",
 ];
 
 // Reviewed form-free guide page kept free of the timed popup so the consent-gated

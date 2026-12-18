@@ -278,11 +278,12 @@ describe("Happier Leads direct lifecycle", () => {
     ["permission expiring", () => localStorage.setItem("cookie_consent_advertising", JSON.stringify({ choice: "granted", at: Date.now() - 366 * 86_400_000 })), false],
     ["a staff session appearing", () => localStorage.setItem("sb-x-auth-token", "{}"), false],
     ["a field appearing", () => { document.body.innerHTML = "<input name='phone'>"; }, true],
-  ])("reloads on %s", (_name, change, blocksTab) => withLocation(PAGE, () => {
+  ])("reloads on %s", (_name, change, blocksTab) => withLocation(PAGE, async () => {
     ready();
     start();
     change();
-    vi.advanceTimersByTime(300);
+    // An expired answer falls back to the regional rule, which is known only after the region lookup.
+    await vi.advanceTimersByTimeAsync(600);
     expect(deps.reload).toHaveBeenCalledTimes(1);
     expect(sessionStorage.getItem(HAPPIER_LEADS_BLOCK_KEY) !== null).toBe(blocksTab);
   }));
@@ -381,9 +382,10 @@ describe("Happier Leads on the homepage", () => {
     expect(document.querySelector(SCRIPT)).toBeNull();
   }));
 
-  it("Yes on the normal homepage starts a new page once, and never loads beside the form", () => withLocation(HOME, () => {
+  it("turning Marketing on while on the normal homepage starts a new page once, and never loads beside the form", () => withLocation(HOME, async () => {
     document.body.innerHTML = NORMAL_HOME;
-    start(); vi.advanceTimersByTime(1000);
+    start(); await vi.advanceTimersByTimeAsync(1000); // Region unknown here: the normal layout is settled.
+    expect(module.isPixelSafeHome()).toBe(false);
     expect(deps.reload).not.toHaveBeenCalled();
     grant();
     vi.advanceTimersByTime(1000);
@@ -468,4 +470,119 @@ describe("Happier Leads on the homepage", () => {
     }
     expect(shouldShowLeadPopup("/get-in-touch")).toBe(false);
   });
+});
+
+describe("Happier Leads regional permission without a click", () => {
+  type Module = typeof import("./happierleads");
+  let controller: ReturnType<Module["createHappierLeadsController"]> | undefined;
+  let module: Module;
+  const HOME = "https://previsemortgage.com/";
+  const GUIDE = "https://previsemortgage.com/learn/dscr-cash-out-refinance";
+  const deps = { reload: vi.fn(), assign: vi.fn() };
+  const start = () => { controller = module.createHappierLeadsController(deps); controller.refresh(); return controller; };
+  /** Answers the site's region lookup: a country code, or null for a failed lookup. */
+  const region = (country: string | null) => vi.stubGlobal("fetch", vi.fn(async () => country === null
+    ? Promise.reject(new Error("offline"))
+    : new Response(`h=previsemortgage.com\nloc=${country}\n`)));
+  const settle = () => vi.advanceTimersByTimeAsync(600);
+  beforeEach(async () => {
+    reset(); vi.resetModules(); vi.useFakeTimers(); deps.reload.mockClear(); deps.assign.mockClear();
+    module = await import("./happierleads");
+  });
+  afterEach(() => { controller?.dispose(); controller = undefined; vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  it("the first cookie notice has no Yes or No, and closing it saves no answer", () => {
+    const banner = readFileSync("src/components/CookieConsent.tsx", "utf8");
+    expect(banner).not.toMatch(/>\s*Yes\s*<|>\s*No\s*<|allow marketing cookies/i);
+    expect(banner).not.toContain("saveConsent(null");
+    expect(banner).toContain("Manage");
+    expect(banner).toMatch(/const dismiss = \(\) => \{\s*try \{ localStorage\.setItem\(NOTICE_DISMISSED_KEY/);
+    expect(banner.slice(banner.indexOf("const dismiss"), banner.indexOf("if (!isVisible)"))).not.toMatch(/saveChoices|saveConsent/);
+  });
+
+  it.each(["US", "MX"])("loads on a guide page in %s without any click, once the region is known", country => withLocation(GUIDE, async () => {
+    region(country);
+    start();
+    expect(module.happierLeadsPermission()).toBe("pending");
+    expect(document.querySelector(SCRIPT)).toBeNull();
+    await settle();
+    expect(module.happierLeadsPermission()).toBe("granted");
+    expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+  }));
+
+  it.each([["Germany", "DE"], ["the United Kingdom", "GB"], ["Canada", "CA"], ["an unknown region", "XX"], ["a failed region lookup", null]])(
+    "needs Marketing turned on in %s", (_name, country) => withLocation(GUIDE, async () => {
+      region(country);
+      start(); await settle();
+      expect(module.happierLeadsPermission()).toBe("denied");
+      expect(document.querySelector(SCRIPT)).toBeNull();
+      saveChoices({ advertising: "granted" });
+      expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+    }));
+
+  it.each([
+    ["Marketing turned off", () => saveChoices({ advertising: "denied" })],
+    ["Global Privacy Control", () => Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, value: true })],
+    ["a stored email address", () => sessionStorage.setItem("draft", "jane@example.com")],
+  ])("stays off in the US with %s", (_name, arrange) => withLocation(GUIDE, async () => {
+    region("US"); arrange();
+    start(); await settle();
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
+
+  it("keeps the vendor's entries while the region is still unknown, and removes them once permission is refused", () => withLocation(GUIDE, async () => {
+    region("DE");
+    localStorage.setItem("hl_lead_id", "abc");
+    start();
+    expect(localStorage.getItem("hl_lead_id")).toBe("abc");
+    await settle();
+    expect(localStorage.getItem("hl_lead_id")).toBeNull();
+  }));
+
+  it("turning Marketing off in the US after it loaded reloads and clears vendor storage", () => withLocation(GUIDE, async () => {
+    region("US");
+    start(); await settle();
+    localStorage.setItem("hl_lead_id", "abc");
+    saveChoices({ advertising: "denied" });
+    expect(deps.reload).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem("hl_lead_id")).toBeNull();
+  }));
+
+  it("the US homepage switches to the pixel-safe layout by itself and then loads once", () => withLocation(HOME, async () => {
+    region("US");
+    document.body.innerHTML = "<form><input name='email'></form>";
+    const changed = vi.fn(() => { if (module.isPixelSafeHome()) document.body.innerHTML = "<a href='/get-in-touch'>Open</a>"; });
+    module.onHappierLeadsPermissionChange(changed);
+    start();
+    expect(module.isPixelSafeHome()).toBe(false);
+    await settle();
+    expect(changed).toHaveBeenCalled();
+    expect(module.isPixelSafeHome()).toBe(true);
+    expect(document.querySelectorAll(SCRIPT)).toHaveLength(1);
+    expect(deps.reload).not.toHaveBeenCalled();
+  }));
+
+  it.each([
+    ["the visitor already typed in the form", () => { document.body.innerHTML = "<form><input name='email' value='jane'></form>"; }],
+    ["the chat already started", () => { document.body.innerHTML = "<chat-widget></chat-widget>"; }],
+    ["the region requires opt-in", () => region("FR")],
+  ])("the homepage keeps its normal layout and never loads when %s", (_name, arrange) => withLocation(HOME, async () => {
+    region("US"); arrange();
+    start(); await settle();
+    expect(module.isPixelSafeHome()).toBe(false);
+    document.body.innerHTML = "";
+    await settle();
+    expect(document.querySelector(SCRIPT)).toBeNull();
+    expect(deps.reload).not.toHaveBeenCalled();
+  }));
+
+  it("typing while the region is still unknown keeps the normal homepage", () => withLocation(HOME, async () => {
+    region("US");
+    document.body.innerHTML = "<form><input name='email'></form>";
+    start();
+    document.querySelector("input")?.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    expect(module.isPixelSafeHome()).toBe(false);
+    expect(document.querySelector(SCRIPT)).toBeNull();
+  }));
 });

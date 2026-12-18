@@ -33,3 +33,4 @@
 - [x] Happier Leads: replaced the sandboxed frame (storage error) with consent-gated direct loading on five form-free Learning Center pages proven clean at runtime; fails closed elsewhere; not deployed. Real Happier Leads receipt unverified.
 
 - [x] Happier Leads on the homepage: loads only in a pixel-safe homepage layout (form, calculator, loan finder, booking and chat moved to separate untracked pages) after Marketing Yes; five guides retained; not deployed. Real Happier Leads receipt unverified.
+- [x] Cookie notice: Yes/No removed sitewide (Manage and close only); Happier Leads follows the regional Marketing rule; not deployed.

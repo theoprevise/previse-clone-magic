@@ -1,4 +1,4 @@
-import { readChoice, onConsentChange } from "./consent";
+import { canTrack, readChoice, onConsentChange } from "./consent";
 import { shouldShowLeadPopup } from "./lead-popup-visibility";
 
 /**
@@ -55,9 +55,40 @@ export function isHappierLeadsPage(url: URL): boolean {
     !url.search && !url.hash && (HAPPIER_LEADS_PATHS as readonly string[]).includes(url.pathname);
 }
 
+export type Permission = "granted" | "denied" | "pending";
+let regionalDefault: Permission = "pending";
+let regionLookup: Promise<void> | undefined;
+const permissionListeners = new Set<() => void>();
+
+function resolveRegion(): void {
+  // canTrack is the site's shared rule: opt-in regions and unknown regions need a saved Marketing "on".
+  regionLookup ??= canTrack("advertising").then(allowed => allowed, () => false).then(allowed => {
+    if (readChoice("advertising") !== null) { regionLookup = undefined; return; } // Reflects a saved answer, not the region.
+    regionalDefault = allowed ? "granted" : "denied";
+    for (const listener of [...permissionListeners]) listener();
+  });
+}
+
+/**
+ * The site's Marketing permission for this visitor: a saved answer or Global Privacy Control wins;
+ * with no answer the regional default applies ("pending" until the region is known, then on only
+ * outside opt-in regions; an unknown region counts as opt-in).
+ */
+export function happierLeadsPermission(): Permission {
+  const choice = readChoice("advertising");
+  if (choice) return choice;
+  if (regionalDefault === "pending") resolveRegion();
+  return regionalDefault;
+}
+
+/** Fires when the regional default becomes known. */
+export function onHappierLeadsPermissionChange(listener: () => void): () => void {
+  permissionListeners.add(listener);
+  return () => { permissionListeners.delete(listener); };
+}
+
 export function canLoadHappierLeads(url: URL): boolean {
-  // readChoice honors GPC and expiration; regional implied permission is never used.
-  return isHappierLeadsPage(url) && readChoice("advertising") === "granted";
+  return isHappierLeadsPage(url) && happierLeadsPermission() === "granted";
 }
 
 /** True when anything a visitor could type into, or a dialog, exists in the document. */
@@ -112,14 +143,23 @@ function readFlag(storage: "localStorage" | "sessionStorage", key: string): bool
 
 let documentEntryHref: string | undefined;
 let pixelSafeHome: boolean | undefined;
+let visitorInteracted = false; // The visitor typed or picked something in this document, or used an embedded tool.
+
+/** True when no text field in the document holds anything, even text typed before the page became interactive. */
+function fieldsUntouched(): boolean {
+  if (visitorInteracted) return false;
+  return ![...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")]
+    .some(field => !["checkbox", "radio", "hidden", "submit", "button"].includes(field.type) && field.value !== "");
+}
 /** The address this document was first loaded at (first caller wins; the root tracker calls it on mount). */
 function entryHrefOf(): string {
   return (documentEntryHref ??= window.location.href);
 }
 
 /**
- * Decided once per document and never changed afterwards: true when this document was freshly
- * loaded at the production homepage with Marketing permission and clean storage. The homepage then
+ * Decided once per document (as soon as the Marketing permission is known) and never changed
+ * afterwards: true when this document was freshly loaded at the production homepage with Marketing
+ * permission and clean storage, and nothing was typed and no chat or booking tool started before the decision. The homepage then
  * renders links instead of its form, calculator, loan finder, booking calendar and chat, and only
  * that layout may load the script. False on the server and on first render (read it in an effect).
  */
@@ -127,8 +167,11 @@ export function isPixelSafeHome(): boolean {
   if (typeof window === "undefined") return false;
   if (pixelSafeHome !== undefined) return pixelSafeHome;
   const url = new URL(window.location.href);
-  return (pixelSafeHome = url.href === entryHrefOf() && url.pathname === HAPPIER_LEADS_HOME_PATH &&
-    canLoadHappierLeads(url) && !readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY) && !hasSensitiveStorage());
+  if (url.href !== entryHrefOf() || url.pathname !== HAPPIER_LEADS_HOME_PATH || !isHappierLeadsPage(url)) return (pixelSafeHome = false);
+  const permission = happierLeadsPermission();
+  if (permission === "pending") return false; // Not decided yet: the normal layout stays until the region is known.
+  return (pixelSafeHome = permission === "granted" && fieldsUntouched() && !document.querySelector(WIDGET_SELECTOR) &&
+    !readFlag("sessionStorage", HAPPIER_LEADS_BLOCK_KEY) && !hasSensitiveStorage());
 }
 
 type Deps = { reload: () => void; assign: (href: string) => void };
@@ -153,8 +196,9 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
   let leaving = false;
   let disposed = false;
   let consentChanged = false; // The visitor answered or changed the Marketing choice in this document.
-  let interacted = false; // The visitor typed or picked something in a field in this document.
-  const markInteracted = () => { interacted = true; };
+  const markInteracted = () => { visitorInteracted = true; };
+  // Typing inside an embedded tool (booking calendar) never reaches this document; focus moving into its frame does.
+  const onBlur = () => { if (document.activeElement?.tagName === "IFRAME") visitorInteracted = true; };
 
   const blockReason = (url: URL): BlockReason | null => {
     if (!isHappierLeadsPage(url)) return "page";
@@ -176,9 +220,11 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     if (disposed || leaving) return;
     if (window.location.href !== entryHref) navigated = true;
     const url = new URL(window.location.href);
-    const permitted = readChoice("advertising") === "granted";
-    if (!permitted) clearHappierLeadsStorage();
+    const permission = happierLeadsPermission();
+    const permitted = permission === "granted";
+    if (permission === "denied") clearHappierLeadsStorage();
     if (loaded) {
+      if (permission === "pending") return;
       // Withdrawal, GPC, expiry, or the document stopped being clean: only a new document stops the script.
       const reason = permitted ? blockReason(url) : null;
       if (permitted && !reason) return;
@@ -190,7 +236,7 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     }
     if (!permitted || attemptedDocuments.has(document)) return;
     const reason = blockReason(url);
-    if (reason === "home-layout" && consentChanged && !interacted) {
+    if (reason === "home-layout" && consentChanged && !visitorInteracted) {
       // Yes was given on the homepage's normal layout, whose form and chat are already in this
       // document. Nothing has been typed, so start a new document in the pixel-safe layout.
       // Only a consent change in this document triggers it, so it cannot repeat.
@@ -211,6 +257,8 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     document.head.appendChild(script);
   };
   const unsubscribe = onConsentChange(() => { consentChanged = true; refresh(); });
+  const unsubscribePermission = onHappierLeadsPermissionChange(() => refresh());
+  window.addEventListener("blur", onBlur);
   document.addEventListener("input", markInteracted, true);
   document.addEventListener("change", markInteracted, true);
   window.addEventListener("focus", refresh);
@@ -245,6 +293,8 @@ export function createHappierLeadsController(deps: Deps = browserDeps) {
     dispose() {
       disposed = true;
       unsubscribe();
+      unsubscribePermission();
+      window.removeEventListener("blur", onBlur);
       document.removeEventListener("input", markInteracted, true);
       document.removeEventListener("change", markInteracted, true);
       window.clearInterval(timer);

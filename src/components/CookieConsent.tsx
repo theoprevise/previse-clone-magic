@@ -6,6 +6,11 @@ import { Link } from "@/lib/router-compat";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/lib/adConsent";
 import { needsAnswer, onConsentChange, readChoice, saveChoices } from "@/lib/consent";
 
+const NOTICE_DISMISSED_KEY = "cookie_notice_dismissed";
+function noticeDismissed(): boolean {
+  try { return localStorage.getItem(NOTICE_DISMISSED_KEY) !== null; } catch { return false; }
+}
+
 const CookieConsent = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
@@ -24,7 +29,7 @@ const CookieConsent = () => {
       setPreferences({ analytics: readChoice("analytics") === "granted", marketing: readChoice("advertising") === "granted" });
       // The first view asks about marketing only; analytics is answered under Manage.
       void needsAnswer(["advertising"]).then(required => {
-        if (!cancelled) setIsVisible(!gpc && (required || readChoice("advertising") === null));
+        if (!cancelled) setIsVisible(!gpc && !noticeDismissed() && (required || readChoice("advertising") === null));
       });
     };
     refresh();
@@ -62,6 +67,12 @@ const CookieConsent = () => {
     saveConsent(preferences.analytics, preferences.marketing);
   };
 
+  // Remembers only that the notice was closed; it is not an answer and grants nothing.
+  const dismiss = () => {
+    try { localStorage.setItem(NOTICE_DISMISSED_KEY, String(Date.now())); } catch { /* Shown again next page. */ }
+    setIsVisible(false);
+  };
+
   if (!isVisible) return null;
 
   return (
@@ -77,7 +88,7 @@ const CookieConsent = () => {
           <div className="flex items-start gap-2">
             <Cookie className="w-3.5 h-3.5 mt-0.5 shrink-0 text-accent" />
             <p className="flex-1 text-[11px] text-muted-foreground leading-4">
-              Optional cookies measure visits and support marketing. Allow marketing cookies? Closing grants no permission.{" "}
+              Optional cookies measure visits and support marketing. Use Manage to choose. Closing this notice changes nothing and grants no permission.{" "}
               <Link to="/privacy-policy" className="text-accent underline">
                 Privacy Policy
               </Link>
@@ -85,7 +96,7 @@ const CookieConsent = () => {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsVisible(false)}
+              onClick={dismiss}
               className="-mr-1 -mt-1 h-6 w-6 shrink-0 p-0 text-muted-foreground hover:text-foreground"
               aria-label="Close"
             >
@@ -97,7 +108,7 @@ const CookieConsent = () => {
 
           {showDetails && (
             <div className="mt-2 p-2.5 bg-muted/30 rounded-md space-y-2 animate-fade-in border border-border/50">
-              <p className="text-[11px] leading-4 text-muted-foreground">LeadPost uses an isolated pixel on selected public investor pages; it cannot access our forms, borrower information, or page query strings and fragments. Happier Leads loads directly on our homepage and a few Learning Center guide pages; there it can read the page, our site’s cookies and browser storage, and may record activity such as scrolling and clicks. While it runs, the homepage links to its inquiry form, calculator, loan finder and booking calendar on separate pages where Happier Leads does not load, and the chat is not shown. Both are for visitor identification and marketing and start only after explicit Marketing permission. Turning Marketing off stops both (the page reloads to stop Happier Leads) and removes what Happier Leads stored in your browser; your browser’s Global Privacy Control also blocks them. RB2B is a separate visitor-identification tool that currently loads independently of these choices. You can also <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of Retention.com partner advertising</a>.</p>
+              <p className="text-[11px] leading-4 text-muted-foreground">LeadPost uses an isolated pixel on selected public investor pages; it cannot access our forms, borrower information, or page query strings and fragments. Happier Leads loads directly on our homepage and a few Learning Center guide pages; there it can read the page, our site’s cookies and browser storage, and may record activity such as scrolling and clicks. While it runs, the homepage links to its inquiry form, calculator, loan finder and booking calendar on separate pages where Happier Leads does not load, and the chat is not shown. Both are for visitor identification and marketing. LeadPost starts only after you turn Marketing on here. Happier Leads follows our regional rule: in the European Economic Area, the United Kingdom, Switzerland and Canada, and when we cannot tell your region, it starts only after you turn Marketing on; elsewhere it starts unless you turn Marketing off. Turning Marketing off stops both (the page reloads to stop Happier Leads) and removes what Happier Leads stored in your browser; your browser’s Global Privacy Control also blocks them. RB2B is a separate visitor-identification tool that currently loads independently of these choices. You can also <a href="https://app.retention.com/optout" target="_blank" rel="noopener noreferrer" className="text-accent underline">opt out of Retention.com partner advertising</a>.</p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Shield className="w-3 h-3 text-accent" />
@@ -151,24 +162,6 @@ const CookieConsent = () => {
               </>
             ) : (
               <>
-                <Button
-                  onClick={() => saveConsent(null, true)}
-                  disabled={privacySignal}
-                  size="sm"
-                  aria-label="Yes, allow marketing cookies"
-                  className="h-7 bg-accent px-4 text-[11px] text-accent-foreground hover:bg-accent/90"
-                >
-                  Yes
-                </Button>
-                <Button
-                  onClick={() => saveConsent(null, false)}
-                  size="sm"
-                  variant="outline"
-                  aria-label="No, do not allow marketing cookies"
-                  className="h-7 border-white/60 bg-transparent px-4 text-[11px] text-white hover:bg-white/10 hover:text-white"
-                >
-                  No
-                </Button>
                 <Button
                   onClick={() => setShowDetails(true)}
                   size="sm"

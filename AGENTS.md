@@ -18,8 +18,7 @@
 - Investor forms pass `investorDeal` to UnifiedLeadForm; deal fields are validated by `src/lib/investor-deal.ts` and saved into existing `leads.state`/`leads.notes` plus a `deal_details` object forwarded to Zapier — no schema change needed.
 - State DSCR pages are flat routes `/dscr-loans-<state>` rendered by `src/components/StateDscrPage.tsx` with per-state content in the route file; add each to `public/sitemap.xml` and `PAGES_WITH_FORMS` — one template keeps state pages consistent and crawlable.
 
-- Third-party chat (GoHighLevel) loads on first visitor interaction or after 5s idle — keeps tap responsiveness (INP/TBT) low.
-- Meta Pixel has one shared head bootstrap in src/lib/meta-pixel.ts, requires explicit Marketing permission and production public URLs, and reports PageView only with automatic configuration disabled; tracking.ts must not send mortgage inquiry events to Meta — protects borrower information and prevents duplicate initialization.
+- Third-party chat (GoHighLevel) loads on first visitor interaction or after 5s idle, and the Facebook pixel script is injected after window load (its fbq queue stub stays immediate) — keeps tap responsiveness (INP/TBT) low.
 
 - Displayed images use small web-sized copies (`*-web.webp`) of the originals; originals stay for structured-data/share images — keeps mobile downloads light.
 
